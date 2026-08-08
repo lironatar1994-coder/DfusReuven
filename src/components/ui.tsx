@@ -4,6 +4,8 @@ import Link from "next/link";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { site, waLink } from "@/lib/site";
 import { getOpenState, type OpenState } from "@/lib/hours";
+import { breadcrumbSchema, faqSchema } from "@/lib/schema";
+import JsonLd from "./JsonLd";
 import { PhoneIcon, PressStrip, WhatsAppIcon } from "./icons";
 
 /* ---------- Reveal on scroll ---------- */
@@ -163,6 +165,14 @@ export function SpecLine({ items }: { items: string[] }) {
 }
 
 /* ---------- Breadcrumbs ---------- */
+/**
+ * The visible trail and its BreadcrumbList markup, from one array.
+ *
+ * They are emitted together deliberately. Breadcrumb markup that describes a
+ * trail the page does not actually display is the one breadcrumb mistake
+ * Google acts on, and the only durable way to prevent it is to make the two
+ * impossible to write separately.
+ */
 export function Crumbs({ trail }: { trail: { label: string; href?: string }[] }) {
   return (
     <nav className="crumbs" aria-label="מיקום בעמוד">
@@ -174,6 +184,7 @@ export function Crumbs({ trail }: { trail: { label: string; href?: string }[] })
           <li key={item.label}>{item.href ? <Link href={item.href}>{item.label}</Link> : item.label}</li>
         ))}
       </ol>
+      <JsonLd data={breadcrumbSchema(trail)} />
     </nav>
   );
 }
@@ -213,6 +224,12 @@ export function CtaBand({
 }
 
 /* ---------- FAQ ---------- */
+/**
+ * Same bargain as `Crumbs`: the questions on screen and the questions in the
+ * markup come from one array, so they cannot disagree. `<details>` collapses
+ * the answers, which means an answer engine reading the rendered page sees
+ * hidden text; the FAQPage block is how the answers stay legible to it.
+ */
 export function Faq({ items }: { items: { q: string; a: string }[] }) {
   return (
     <div className="faq">
@@ -222,6 +239,7 @@ export function Faq({ items }: { items: { q: string; a: string }[] }) {
           <p>{item.a}</p>
         </details>
       ))}
+      <JsonLd data={faqSchema(items)} />
     </div>
   );
 }

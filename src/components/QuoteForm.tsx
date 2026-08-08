@@ -51,6 +51,13 @@ export default function QuoteForm({
   const urlProduct = params.get("product") ?? "";
   const urlQty = params.get("qty") ?? "";
   const urlSpec = params.get("spec") ?? "";
+  /**
+   * A configuration chosen in the price panel above. Forwarded verbatim and
+   * never interpreted here — the server recomputes the price from it and
+   * rejects the request if the two disagree, so nothing this component does
+   * with it could change what anyone is charged.
+   */
+  const urlConfig = params.get("cfg") ?? "";
   const carriedSpec = [
     urlSpec ? `מפרט: ${urlSpec}` : "",
   ]
@@ -215,6 +222,8 @@ export default function QuoteForm({
           <input type="hidden" name="source" value="homepage-short" />
         </>
       ) : null}
+
+      {urlConfig ? <input type="hidden" name="configuration" value={urlConfig} /> : null}
 
       {/* Bot trap. route.ts has always checked `company` and silently discarded
           any submission that fills it — but no component ever rendered the

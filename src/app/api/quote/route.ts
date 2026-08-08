@@ -3,6 +3,7 @@ import { mkdir, appendFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { randomUUID } from "node:crypto";
 import { notifyShop } from "@/lib/notify";
+import { verifyClientPrice } from "@/lib/pricing/compute";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -63,6 +64,44 @@ function fail(message: string, status = 400) {
 }
 
 type ArtworkHint = { file: string; level: string; headline: string };
+
+type ClientConfiguration = {
+  slug: string;
+  version: number;
+  tierId: string;
+  selection: Record<string, string>;
+  /** Sent only so the server can disagree with it. */
+  netAgorot: number;
+};
+
+/** Untrusted in every field, including whether it is JSON at all. */
+function parseConfiguration(raw: FormDataEntryValue): ClientConfiguration | null {
+  try {
+    const parsed: unknown = JSON.parse(String(raw));
+    if (!parsed || typeof parsed !== "object") return null;
+    const c = parsed as Record<string, unknown>;
+
+    if (typeof c.slug !== "string" || typeof c.tierId !== "string") return null;
+    if (!Number.isInteger(c.version) || !Number.isInteger(c.netAgorot)) return null;
+    if (!c.selection || typeof c.selection !== "object" || Array.isArray(c.selection)) return null;
+
+    const selection: Record<string, string> = {};
+    for (const [key, value] of Object.entries(c.selection as Record<string, unknown>)) {
+      if (typeof value !== "string") return null;
+      selection[clean(key, 40)] = clean(value, 40);
+    }
+
+    return {
+      slug: clean(c.slug, 80),
+      version: c.version as number,
+      tierId: clean(c.tierId, 40),
+      selection,
+      netAgorot: c.netAgorot as number,
+    };
+  } catch {
+    return null;
+  }
+}
 
 /**
  * The browser sends these as JSON. Everything about that is untrusted — the
@@ -158,6 +197,9 @@ export async function POST(request: Request) {
      * never used for a decision.
      */
     artworkHints: parseArtworkHints(form.get("artworkHints")),
+    /** Set only when the request carried a configuration, and only ever from
+     *  the server-recomputed price. Never from the client. */
+    configuration: undefined as undefined | Record<string, unknown>,
     ip,
     files: [] as { original: string; stored: string; size: number }[],
   };
@@ -173,6 +215,65 @@ export async function POST(request: Request) {
   }
   if (!submission.product) {
     return fail("נא לבחור את סוג המוצר.");
+  }
+
+  /**
+   * If the request carries a configuration, the price is recomputed here and
+   * the client's number is only ever compared, never believed.
+   *
+   * There is no payment yet, so nothing is at stake today — which is exactly
+   * why the rule goes in now. Phase 2's checkout inherits a server that has
+   * always been the authority on price, instead of one that has to be
+   * retrofitted into distrusting a client it previously trusted.
+   */
+  const configRaw = form.get("configuration");
+  if (configRaw) {
+    const parsed = parseConfiguration(configRaw);
+    if (!parsed) return fail("לא הצלחנו לקרוא את המפרט שנבחר. רעננו את העמוד ונסו שוב.");
+
+    const { agreed, outcome } = verifyClientPrice({
+      slug: parsed.slug,
+      tierId: parsed.tierId,
+      selection: parsed.selection,
+      version: parsed.version,
+      claimedNetAgorot: parsed.netAgorot,
+    });
+
+    if (!outcome.ok) {
+      // A price change while the tab was open. Answer with the new number
+      // rather than a bare rejection: the customer did nothing wrong.
+      const message =
+        outcome.error.kind === "version-mismatch"
+          ? "המחיר עודכן מאז שפתחתם את העמוד. רעננו את העמוד כדי לראות את המחיר הנוכחי."
+          : "המפרט שנבחר אינו זמין. רעננו את העמוד ונסו שוב.";
+      return NextResponse.json({ ok: false, message }, { status: 409 });
+    }
+
+    if (!agreed) {
+      console.warn(
+        "[quote] price mismatch",
+        { slug: parsed.slug, claimed: parsed.netAgorot, actual: outcome.price.netAgorot },
+      );
+      return NextResponse.json(
+        { ok: false, message: "המחיר עודכן מאז שפתחתם את העמוד. רעננו את העמוד ונסו שוב." },
+        { status: 409 },
+      );
+    }
+
+    // The server's number, never the client's, and the full breakdown so the
+    // quote can be reproduced exactly without re-deriving anything.
+    submission.configuration = {
+      slug: outcome.price.slug,
+      version: outcome.price.version,
+      tierId: outcome.price.tierId,
+      units: outcome.price.units,
+      selection: outcome.price.selection,
+      labels: outcome.price.labels,
+      netAgorot: outcome.price.netAgorot,
+      vatBp: outcome.price.vatBp,
+      vatAgorot: outcome.price.vatAgorot,
+      grossAgorot: outcome.price.grossAgorot,
+    };
   }
 
   const uploads = form.getAll("files").filter((f): f is File => f instanceof File && f.size > 0);

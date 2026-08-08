@@ -4,9 +4,13 @@ import { notFound } from "next/navigation";
 import ProductCard from "@/components/ProductCard";
 import ProductGallery from "@/components/ProductGallery";
 import QuoteForm from "@/components/QuoteForm";
+import PricePanel from "@/components/PricePanel";
+import { getPricedProduct } from "@/data/pricing";
 import { Crumbs, Marker, Reveal, SectionHead, SpecLine } from "@/components/ui";
 import { TruckIcon } from "@/components/icons";
+import JsonLd from "@/components/JsonLd";
 import { getProduct, products, relatedProducts } from "@/data/catalog";
+import { productSchema } from "@/lib/schema";
 import { absoluteUrl, site } from "@/lib/site";
 
 type Params = { params: Promise<{ slug: string }> };
@@ -36,22 +40,9 @@ export default async function ProductPage({ params }: Params) {
   const { slug } = await params;
   const product = getProduct(slug);
   if (!product) notFound();
+  const priced = getPricedProduct(slug);
 
   const related = relatedProducts(slug);
-
-  const schema = {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    name: product.name,
-    description: product.description,
-    image: absoluteUrl(product.image),
-    category: product.categoryLabel,
-    brand: { "@type": "Brand", name: site.name },
-    // No `offers`. It used to declare an AggregateOffer with priceCurrency ILS,
-    // InStock and no price at all — lowPrice is required, so Google rejects the
-    // rich result outright. A site that deliberately publishes no prices has no
-    // business emitting an offer; the honest markup is a Product without one.
-  };
 
   return (
     <>
@@ -71,6 +62,13 @@ export default async function ProductPage({ params }: Params) {
             <Marker label={product.categoryLabel} />
             <h1 style={{ fontSize: "clamp(1.9rem, 5vw, 2.8rem)" }}>הדפסת {product.name}</h1>
             <p style={{ color: "var(--ink-soft)", fontSize: "1.05rem" }}>{product.description}</p>
+
+            {/* Three of seventeen products have a price the shop actually
+                published. The other fourteen render exactly as they always
+                have — the spec chips below — and never learn this exists.
+                Priced or not is derived from whether a file in data/pricing
+                claims the slug, so there is no flag to keep in sync. */}
+            {priced ? <PricePanel product={priced} quoteHref="#quote-form" /> : null}
 
             <h2 className="pd-spec-heading">מפרט המוצר</h2>
 
@@ -121,12 +119,20 @@ export default async function ProductPage({ params }: Params) {
         </div>
       </section>
 
-      <section className="section section--tint">
+      <section className="section section--tint" id="quote-form">
         <div className="container container--narrow">
           <Reveal>
             <SectionHead
               title={`בקשת הצעת מחיר ל${product.name}`}
-              lead="מלאו כמה פרטים ונחזור אליכם עם מחיר מדויק לעבודה שלכם."
+              // A product with a published price is not being asked for one —
+              // it is being ordered, and the form is where the file and the
+              // details arrive. Saying "נחזור אליכם עם מחיר" under a printed
+              // price would read as though the number above were provisional.
+              lead={
+                priced
+                  ? "שלחו את הפרטים והקובץ, ונחזור אליכם לאישור המפרט ומועד האספקה."
+                  : "מלאו כמה פרטים ונחזור אליכם עם מחיר מדויק לעבודה שלכם."
+              }
               center
             />
           </Reveal>
@@ -160,10 +166,7 @@ export default async function ProductPage({ params }: Params) {
         </div>
       </section>
 
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
-      />
+      <JsonLd data={productSchema(product)} />
     </>
   );
 }

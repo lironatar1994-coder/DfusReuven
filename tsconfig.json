@@ -11,6 +11,11 @@
     "moduleResolution": "bundler",
     "resolveJsonModule": true,
     "isolatedModules": true,
+    /* The pricing module and its tests import each other with explicit .ts
+       specifiers so `node --experimental-strip-types --test` can resolve them
+       without a loader, a bundler or a test framework. Safe with noEmit: tsc
+       never writes the paths out, and Next's bundler resolves them fine. */
+    "allowImportingTsExtensions": true,
     "jsx": "preserve",
     "incremental": true,
     "plugins": [{ "name": "next" }],

@@ -4,7 +4,8 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { MobileBar } from "@/components/ui";
 import { absoluteUrl, allowIndexing, site } from "@/lib/site";
-import { openingHoursSchema } from "@/lib/hours";
+import { siteGraph } from "@/lib/schema";
+import JsonLd from "@/components/JsonLd";
 import "./globals.css";
 
 // Miriam Libre: the sturdy Hebrew workhorse — ink presence for a print house.
@@ -80,26 +81,6 @@ export const metadata: Metadata = {
   },
 };
 
-const businessSchema = {
-  "@context": "https://schema.org",
-  "@type": "PrintShop",
-  name: site.name,
-  description: site.description,
-  image: absoluteUrl(site.socialImage),
-  url: site.domain,
-  telephone: site.phoneHref,
-  email: site.email,
-  priceRange: "₪₪",
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: site.addressShort,
-    addressLocality: site.city,
-    addressCountry: "IL",
-  },
-  // Derived from lib/hours.ts so structured data never drifts from the site.
-  openingHoursSpecification: openingHoursSchema,
-};
-
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="he" dir="rtl" className={`${display.variable} ${body.variable}`}>
@@ -111,10 +92,11 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <main id="main">{children}</main>
         <Footer />
         <MobileBar />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(businessSchema) }}
-        />
+        {/* Organization + PrintShop + WebSite, cross-referenced by @id. Every
+            other schema block on the site points back into this graph rather
+            than restating the business, which is what keeps the shop a single
+            entity to a crawler instead of one anonymous seller per page. */}
+        <JsonLd data={siteGraph} />
       </body>
     </html>
   );

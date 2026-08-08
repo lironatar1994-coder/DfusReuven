@@ -1552,6 +1552,54 @@ body.no-scroll { overflow: hidden; }
   .reveal { opacity: 1; transform: none; }
 }
 
+/* ---------- Price box ----------
+   Only three of seventeen products have one. It has to read as a fact the shop
+   stands behind rather than a widget, so: a sheet with a rule at the top, the
+   ex-VAT figure carrying the weight, and everything qualifying it visible in
+   the same glance rather than in a tooltip. */
+.pricebox {
+  background: #fff;
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--blue);
+  border-radius: var(--trim);
+  padding: 22px 24px 24px;
+  margin: 26px 0 30px;
+}
+.pricebox__title {
+  font-family: var(--ff-body);
+  font-size: .78rem; font-weight: 700; word-spacing: .18em;
+  color: var(--muted); margin: 0 0 14px;
+}
+.pricebox__axis { border: 0; padding: 0; margin: 0 0 16px; }
+.pricebox__axis legend { font-size: .88rem; color: var(--muted); padding: 0; margin-bottom: 8px; }
+.pricebox__options { display: flex; flex-wrap: wrap; gap: 8px; }
+.pricebox__option {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 9px 14px; min-height: 44px;
+  border: 1px solid var(--rule); border-radius: var(--trim);
+  cursor: pointer; font-size: .95rem;
+  transition: border-color .18s, background-color .18s;
+}
+.pricebox__option:has(input:checked) { border-color: var(--blue); background: var(--blue-tint); }
+.pricebox__option:has(input:focus-visible) { outline: 3px solid var(--blue); outline-offset: 2px; }
+
+.pricebox__amount { margin-bottom: 12px; }
+.pricebox__qty { margin: 0; font-size: .9rem; color: var(--muted); }
+.pricebox__net {
+  margin: 2px 0 0;
+  font-family: var(--ff-display); font-weight: 700;
+  font-size: clamp(2rem, 6vw, 2.6rem); line-height: 1.1; color: var(--ink);
+}
+.pricebox__exvat { font-family: var(--ff-body); font-size: 1rem; font-weight: 500; color: var(--muted); }
+/* Secondary, but never absent: a private customer should not have to compute
+   18% to learn what they will actually pay. */
+.pricebox__gross { margin: 4px 0 0; font-size: .95rem; color: var(--muted); }
+
+.pricebox__spec { margin: 0 0 4px; font-size: .92rem; color: var(--ink-soft); }
+.pricebox__excludes { margin: 0 0 18px; font-size: .88rem; color: var(--muted); }
+.pricebox__cta { width: 100%; }
+.pricebox__terms { margin: 12px 0 0; font-size: .82rem; color: var(--muted); line-height: 1.5; }
+
 /* ==========================================================================
    Admin
    Not part of the design system and deliberately not styled like the site.
