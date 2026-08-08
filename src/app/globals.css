@@ -1145,7 +1145,10 @@ fieldset { border: 0; margin: 0; padding: 0; }
 .footer-inner { padding-block: 56px 0; }
 .footer-grid { display: grid; gap: 34px; }
 @media (min-width: 700px) { .footer-grid { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 1024px) { .footer-grid { grid-template-columns: 1.6fr 1fr 1fr 1.2fr; gap: 44px; } }
+/* Five columns since the service pages got an אזורי שירות list of their own.
+   The about column keeps the largest share and contact the second largest —
+   they carry prose and the NAP block; the three link lists are single words. */
+@media (min-width: 1024px) { .footer-grid { grid-template-columns: 1.5fr .9fr 1fr .9fr 1.15fr; gap: 36px; } }
 
 .site-footer h2 { color: #fff; font-family: var(--ff-body); font-size: .82rem; word-spacing: .18em; margin-bottom: 18px; }
 .site-footer ul { display: grid; gap: 11px; }
@@ -1474,7 +1477,12 @@ fieldset { border: 0; margin: 0; padding: 0; }
      Every link survives; only the height does not. */
   .footer-inner { padding-block: 32px 0; }
   .footer-grid { grid-template-columns: 1fr 1fr; gap: 24px 20px; }
-  .footer-about, .footer-col--contact { grid-column: 1 / -1; }
+  /* Five columns divide badly into two: nav and services pair up, and areas
+     was left stranded in a half-width column with dead space beside it. It
+     spans instead, and its four city links flow two-up so spanning does not
+     just make a tall single-file list. */
+  .footer-about, .footer-col--contact, .footer-col--areas { grid-column: 1 / -1; }
+  .footer-col--areas ul { grid-template-columns: 1fr 1fr; }
   .footer-about p { display: none; }
   .footer-brand { margin-bottom: 14px; }
   .socials { margin-top: 0; }

@@ -5,9 +5,10 @@ import { products } from "@/data/catalog";
 import { productFaq } from "@/data/content";
 
 export const metadata: Metadata = {
-  title: "קטלוג מוצרי דפוס",
+  title: "קטלוג מוצרי דפוס בבני ברק",
   description:
     "קטלוג מוצרי הדפוס שלנו: כרטיסי ביקור, פליירים, הזמנות, מדבקות, פנקסי קבלות, רולאפים, שמשוניות ושלטים לעסקים.",
+  alternates: { canonical: "/products" },
 };
 
 export default function ProductsPage() {

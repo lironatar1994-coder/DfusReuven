@@ -9,6 +9,19 @@ import { absoluteUrl, site } from "@/lib/site";
 
 type Params = { params: Promise<{ slug: string }> };
 
+/**
+ * First complete sentence, for meta descriptions.
+ *
+ * Hebrew has no word-boundary hint a naive character slice can use, so cutting
+ * at 160 produced snippets ending mid-word. Cutting at the first full stop
+ * always ends on a real sentence. If there is no full stop in range the whole
+ * string comes back and the caller's suffix keeps it under length.
+ */
+function firstSentence(text: string): string {
+  const end = text.indexOf(". ");
+  return end === -1 ? text : text.slice(0, end + 1);
+}
+
 export function generateStaticParams() {
   return situations.map((s) => ({ slug: s.slug }));
 }
@@ -20,11 +33,16 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 
   return {
     title: `${situation.title} — ${situation.tagline}`,
-    description: situation.intro.slice(0, 160),
+    // `intro.slice(0, 160)` cut mid-word here too. The first sentence of the
+    // intro is a complete thought and is what a reader should see; the tagline
+    // carries the rest.
+    description: `${firstSentence(situation.intro)} ${situation.tagline} — ${site.name}, ${site.city}.`,
     alternates: { canonical: `/for/${situation.slug}` },
     openGraph: {
       title: `${situation.title} | ${site.name}`,
       description: situation.tagline,
+      url: absoluteUrl(`/for/${situation.slug}`),
+      type: "website",
       images: [{ url: absoluteUrl(situation.image), width: 800, height: 600, alt: situation.alt }],
     },
   };

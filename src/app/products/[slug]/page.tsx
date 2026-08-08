@@ -25,12 +25,22 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   if (!product) return { title: "המוצר לא נמצא" };
 
   return {
-    title: `הדפסת ${product.name}`,
-    description: product.description.slice(0, 160),
+    // The city goes in the title because that is what the query contains.
+    // "הדפסת כרטיסי ביקור" is a national head term this shop will not win;
+    // "הדפסת כרטיסי ביקור בבני ברק" is one it can.
+    title: `הדפסת ${product.name} ב${site.city}`,
+    // Was `product.description.slice(0, 160)`, which cut a Hebrew sentence
+    // mid-word — the snippet Google showed ended on half a word with no
+    // ellipsis. `short` is already a written, complete sentence of the right
+    // length, so it is used whole and the specifics are appended rather than
+    // a longer string being chopped.
+    description: `${product.short} ${product.sizes.length} מידות, הדפסה דיגיטלית ואופסט. הצעת מחיר מ${site.name} ב${site.city}.`,
     alternates: { canonical: `/products/${product.slug}` },
     openGraph: {
       title: `הדפסת ${product.name} | ${site.name}`,
       description: product.short,
+      url: absoluteUrl(`/products/${product.slug}`),
+      type: "website",
       images: [{ url: absoluteUrl(product.image), width: 800, height: 600, alt: product.alt }],
     },
   };
@@ -48,7 +58,18 @@ export default async function ProductPage({ params }: Params) {
     <>
       <section className="section" style={{ paddingBlock: "28px 0" }}>
         <div className="container">
-          <Crumbs trail={[{ label: "מוצרים", href: "/products" }, { label: product.name }]} />
+          {/* The category step is a link now, not just a label. `category` is
+              the service slug, so every product page passes authority up to
+              its service page and a visitor on "פנקסי קבלות" has a one-click
+              route to the rest of דפוס לעסקים. Both the visible trail and the
+              BreadcrumbList markup get it, because Crumbs emits both. */}
+          <Crumbs
+            trail={[
+              { label: "מוצרים", href: "/products" },
+              { label: product.categoryLabel, href: `/services/${product.category}` },
+              { label: product.name },
+            ]}
+          />
         </div>
       </section>
 

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { services } from "@/data/catalog";
+import { areas } from "@/data/areas";
 import { navLinks, site, waLink } from "@/lib/site";
 import { BrandLogo } from "./Header";
 import {
@@ -62,15 +63,37 @@ export default function Footer() {
               <li>
                 <Link href="/reorder">הזמנה חוזרת</Link>
               </li>
+              {/* The column below links the four cities directly, which leaves
+                  the index itself reachable only from a breadcrumb. One link
+                  here is what keeps it off the orphan list. */}
+              <li>
+                <Link href="/areas">אזורי שירות</Link>
+              </li>
             </ul>
           </nav>
 
+          {/* These pointed at `/services#slug` — an anchor on the hub page —
+              for as long as the hub was the only page there was. Now each
+              service has its own URL, and a site-wide footer link is the
+              single strongest internal signal available to it, so the links
+              go to the pages rather than to a scroll position. */}
           <div className="footer-col footer-col--services">
             <h2>השירותים שלנו</h2>
             <ul>
               {services.map((service) => (
                 <li key={service.slug}>
-                  <Link href={`/services#${service.slug}`}>{service.title}</Link>
+                  <Link href={`/services/${service.slug}`}>{service.title}</Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="footer-col footer-col--areas">
+            <h2>אזורי שירות</h2>
+            <ul>
+              {areas.map((area) => (
+                <li key={area.slug}>
+                  <Link href={`/areas/${area.slug}`}>{`דפוס ב${area.city}`}</Link>
                 </li>
               ))}
             </ul>

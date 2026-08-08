@@ -6,9 +6,10 @@ import { services } from "@/data/catalog";
 import { processSteps } from "@/data/content";
 
 export const metadata: Metadata = {
-  title: "שירותי דפוס ועיצוב",
+  title: "שירותי דפוס ועיצוב בבני ברק",
   description:
     "דפוס לעסקים, הזמנות לאירועים, שילוט ומיתוג, מדבקות ואריזות, מוצרי פרסום ועיצוב גרפי — בבית דפוס אחד בבני ברק.",
+  alternates: { canonical: "/services" },
 };
 
 export default function ServicesPage() {
@@ -28,67 +29,62 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      {services.map((service, i) => (
-        <section
-          className={`section${i % 2 === 1 ? " section--paper" : ""}`}
-          id={service.slug}
-          key={service.slug}
-        >
-          <div className="container split">
-            <Reveal className={i % 2 === 1 ? "media-stack" : undefined}>
-              {i % 2 === 1 ? (
-                <Image src={service.image} alt={service.alt} width={800} height={500} />
-              ) : (
-                <div>
-                  <Marker label={service.title} num={String(i + 1).padStart(2, "0")} />
-                  <h2>{service.title}</h2>
-                  <p style={{ color: "var(--muted)", fontSize: "1.04rem" }}>{service.short}</p>
-                  <p>{service.body}</p>
-                  <ul className="chips" style={{ margin: "20px 0 26px" }}>
-                    {service.chips.map((chip) => (
-                      <li key={chip}>{chip}</li>
-                    ))}
-                  </ul>
-                  <div className="btn-row">
-                    <Link className="btn btn--primary" href="/quote">
-                      בקשת הצעת מחיר
-                    </Link>
-                    <Link className="btn btn--secondary" href="/products">
-                      לקטלוג המוצרים
-                    </Link>
-                  </div>
-                </div>
-              )}
-            </Reveal>
+      {/* This page is now the hub, not the destination. Each block links to the
+          service's own page, which is where that service actually competes —
+          "שילוט לעסקים" and "הזמנות לחתונה" are different queries and cannot
+          both be won by one URL with six anchors on it.
 
-            <Reveal delay={100} className={i % 2 === 1 ? undefined : "media-stack"}>
-              {i % 2 === 1 ? (
-                <div>
-                  <Marker label={service.title} num={String(i + 1).padStart(2, "0")} />
-                  <h2>{service.title}</h2>
-                  <p style={{ color: "var(--muted)", fontSize: "1.04rem" }}>{service.short}</p>
-                  <p>{service.body}</p>
-                  <ul className="chips" style={{ margin: "20px 0 26px" }}>
-                    {service.chips.map((chip) => (
-                      <li key={chip}>{chip}</li>
-                    ))}
-                  </ul>
-                  <div className="btn-row">
-                    <Link className="btn btn--primary" href="/quote">
-                      בקשת הצעת מחיר
-                    </Link>
-                    <Link className="btn btn--secondary" href="/portfolio">
-                      לדוגמאות
-                    </Link>
-                  </div>
-                </div>
-              ) : (
-                <Image src={service.image} alt={service.alt} width={800} height={500} />
-              )}
-            </Reveal>
+          The copy block used to be written out twice, once per side of the
+          alternating layout, so every edit had to be made in two places or the
+          two halves drifted. It is one variable now and the layout decides
+          which column it lands in. */}
+      {services.map((service, i) => {
+        const flipped = i % 2 === 1;
+        const media = <Image src={service.image} alt={service.alt} width={800} height={500} />;
+        const copy = (
+          <div>
+            <Marker label={service.title} num={String(i + 1).padStart(2, "0")} />
+            <h2>
+              <Link href={`/services/${service.slug}`}>{service.title}</Link>
+            </h2>
+            <p style={{ color: "var(--muted)", fontSize: "1.04rem" }}>{service.short}</p>
+            <p>{service.body}</p>
+            <ul className="chips" style={{ margin: "20px 0 26px" }}>
+              {service.chips.map((chip) => (
+                <li key={chip}>{chip}</li>
+              ))}
+            </ul>
+            <div className="btn-row">
+              {/* Descriptive anchor text, not "קראו עוד" six times. The link
+                  text is the only thing telling a crawler what sits on the
+                  other end. */}
+              <Link className="btn btn--primary" href={`/services/${service.slug}`}>
+                הכול על {service.title}
+              </Link>
+              <Link className="btn btn--secondary" href="/quote">
+                בקשת הצעת מחיר
+              </Link>
+            </div>
           </div>
-        </section>
-      ))}
+        );
+
+        return (
+          <section
+            className={`section${flipped ? " section--paper" : ""}`}
+            id={service.slug}
+            key={service.slug}
+          >
+            <div className="container split">
+              <Reveal className={flipped ? "media-stack" : undefined}>
+                {flipped ? media : copy}
+              </Reveal>
+              <Reveal delay={100} className={flipped ? undefined : "media-stack"}>
+                {flipped ? copy : media}
+              </Reveal>
+            </div>
+          </section>
+        );
+      })}
 
       <section className="section section--tint">
         <div className="container">
