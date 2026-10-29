@@ -623,6 +623,29 @@ a.card:hover { color: inherit; }
   padding: 6px 12px; font-variant-numeric: tabular-nums;
 }
 
+/* ---------- Term list ----------
+   Term on its own line above the explanation, not beside it. A two-column
+   dl at 375px gives the detail about 220px of measure, which wraps every
+   entry to five ragged lines — worse than the paragraph it replaced. The
+   blue rule down the start edge is what makes the set read as one list
+   rather than as three stacked paragraphs. */
+.term-list { margin: 18px 0 0; display: grid; gap: 16px; }
+.term-list > div { padding-inline-start: 14px; border-inline-start: 2px solid var(--blue-line); }
+.term-list dt {
+  font-family: var(--ff-display); font-weight: 700;
+  font-size: 1.02rem; color: var(--ink); margin-bottom: 2px;
+}
+.term-list dd { margin: 0; color: var(--muted); font-size: .97rem; line-height: 1.65; }
+@media (min-width: 768px) {
+  .term-list > div { border-inline-start-width: 3px; padding-inline-start: 18px; }
+}
+
+/* Service cards share the product card's stretched-link behaviour: the whole
+   tile is the target, and the accessible name is the service, not "קראו עוד". */
+.service-card { position: relative; }
+.service-card .card__body h2 { font-size: 1.24rem; margin: 0 0 2px; }
+.service-card:has(.card__link:focus-visible) { outline: 3px solid var(--blue); outline-offset: 3px; }
+
 .product-card { position: relative; }
 .product-card .card__media { aspect-ratio: 4 / 3; }
 .product-card .card__body { padding: 26px 18px 18px; gap: 4px; }
@@ -1348,7 +1371,10 @@ fieldset { border: 0; margin: 0; padding: 0; }
     border: 1px solid var(--rule);
   }
   .services-list .card__body { padding: 0; gap: 2px; }
-  .services-list .card__body h3 { font-size: 1.06rem; }
+  /* h2 as well as h3: the service name is a top-level section of this page, so
+     it is an h2 in the markup even though it is card-sized on screen. */
+  .services-list .card__body h2,
+  .services-list .card__body h3 { font-size: 1.06rem; margin: 0; }
   .services-list .card__body > p {
     font-size: .9rem;
     display: -webkit-box;

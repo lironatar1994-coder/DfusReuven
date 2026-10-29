@@ -246,6 +246,7 @@ export default function QuoteForm({
           <input
             type="text"
             id="fullname"
+            dir="auto"
             name="fullname"
             autoComplete="name"
             placeholder="ישראל ישראלי"
@@ -264,6 +265,7 @@ export default function QuoteForm({
           <input
             type="tel"
             id="phone"
+            dir="auto"
             name="phone"
             autoComplete="tel"
             inputMode="tel"
@@ -368,6 +370,7 @@ export default function QuoteForm({
           <label htmlFor="details">{short ? "מה אתם צריכים?" : "תיאור הבקשה"}</label>
           <textarea
             id="details"
+            dir="auto"
             name="details"
             defaultValue={carriedSpec}
             placeholder={

@@ -12,6 +12,9 @@ import { absoluteUrl, site } from "@/lib/site";
 
 type Params = { params: Promise<{ slug: string }> };
 
+/** The two adjacent cities the shop delivers across as one zone. */
+const LOCAL_DELIVERY = ["bnei-brak", "ramat-gan"];
+
 export function generateStaticParams() {
   return areas.map((area) => ({ slug: area.slug }));
 }
@@ -73,13 +76,13 @@ export default async function AreaPage({ params }: Params) {
       <section className="section">
         <div className="container">
           <Reveal>
-            <SectionHead
-              title={`מה מזמינים אצלנו מ${area.city}`}
-              lead="לכל מוצר יש עמוד עם המידות, החומרים והגימורים הזמינים."
-              ruled
-            />
+            {/* Lead removed — it described the links rather than the work, and
+                sat on nine of the ten service and area pages. See the note on
+                the same cut in services/[slug]/page.tsx. */}
+            <SectionHead title={`מה מזמינים אצלנו מ${area.city}`} ruled />
           </Reveal>
-          <div className="grid grid--3">
+          {/* Scroll row on phones — see the note in services/[slug]. */}
+          <div className="grid grid--catalog">
             {items.map((product, i) => (
               <Reveal key={product.slug} delay={(i % 3) * 70}>
                 <ProductCard product={product} />
@@ -119,9 +122,17 @@ export default async function AreaPage({ params }: Params) {
         </div>
       </section>
 
+      {/* בני ברק and רמת גן are the local delivery zone — adjacent cities on
+          the same street — so both pages name the zone rather than the one
+          city. The templated line offered בני ברק "משלוח לבני ברק", the same
+          city on both sides of the או; the replacement first tried "ממילא אתם
+          במרחק הליכה", which was an invented fact about a whole city and got
+          corrected by the owner. The cities further out keep the per-city line. */}
       <CtaBand
         title={`עובדים מ${area.city}?`}
-        text="ספרו לנו מה אתם צריכים, באיזו כמות ולמתי — ונחזור אליכם עם הצעה מדויקת."
+        text={`כמות, מידה ותאריך — ונחזור אליכם עם מחיר. איסוף מז'בוטינסקי 84 או משלוח ל${
+          LOCAL_DELIVERY.includes(area.slug) ? "רחבי בני ברק ורמת גן" : area.city
+        }.`}
       />
 
       <JsonLd data={areaServedSchema(area)} />

@@ -37,7 +37,19 @@ export type ServicePage = {
    * has to make — which press, which material, what the file has to look
    * like — not a benefits list.
    */
-  sections: { heading: string; body: string }[];
+  sections: {
+    heading: string;
+    body: string;
+    /**
+     * Where the body is really a list, it renders as one.
+     *
+     * Several of these blocks were a comparison or an enumeration written out
+     * as a 60-word paragraph — nine lines of solid text on a 375px phone, for
+     * content whose whole shape is "there are three of these and here is when
+     * each applies". The facts are unchanged; only the format is.
+     */
+    bullets?: { term: string; detail: string }[];
+  }[];
   /** Grounded in facts already published elsewhere on the site. */
   faq: { q: string; a: string }[];
 };
@@ -53,7 +65,17 @@ export const servicePages: ServicePage[] = [
     sections: [
       {
         heading: "אופסט או דיגיטלי — איך בוחרים",
-        body: "ההבדל הוא כמות. בדפוס אופסט יש עלות הכנה קבועה, ולכן ככל שהכמות עולה המחיר ליחידה יורד — זו הבחירה לאלף יחידות ומעלה, וגם כשצריך התאמת צבע מדויקת או צבע פנטון. דפוס דיגיטלי מתחיל לעבוד מיד בלי הכנה, ולכן הוא עדיף לכמויות קטנות ולזמן ביצוע קצר. אם אתם לא בטוחים לאן הכמות שלכם נופלת, תגידו לנו את המספר ואת התאריך ונגיד לכם באיזו שיטה זה יוצא נכון.",
+        body: "ההבדל הוא כמות.",
+        bullets: [
+          {
+            term: "אופסט",
+            detail: "עלות הכנה קבועה, ולכן המחיר ליחידה יורד ככל שהכמות עולה. מאלף יחידות ומעלה, וכשצריך צבע פנטון מדויק.",
+          },
+          {
+            term: "דיגיטלי",
+            detail: "מתחיל לעבוד בלי הכנה. לכמויות קטנות ולזמן ביצוע קצר.",
+          },
+        ],
       },
       {
         heading: "ניירות וגימורים",
@@ -61,7 +83,15 @@ export const servicePages: ServicePage[] = [
       },
       {
         heading: "מה צריך לשלוח",
-        body: "הקובץ המועדף הוא PDF להדפסה עם בליד של 3 מ״מ, צבעי CMYK ורזולוציה של 300dpi. אנחנו מקבלים גם AI, PSD, EPS, TIFF ו-JPG באיכות גבוהה. כל קובץ נבדק אצלנו לפני שהוא נכנס לדפוס, ואם משהו לא תקין — רזולוציה נמוכה, טקסט קרוב מדי לקו החיתוך, צבע שיצא אחרת בדפוס — נגיד לכם לפני ההדפסה ולא אחריה. אין לכם קובץ מוכן? מחלקת העיצוב מכינה אותו.",
+        body: "הקובץ המועדף: PDF להדפסה, בליד 3 מ״מ, CMYK, 300dpi.",
+        bullets: [
+          { term: "מקבלים גם", detail: "AI, PSD, EPS, TIFF ו-JPG באיכות גבוהה." },
+          {
+            term: "בודקים כל קובץ",
+            detail: "רזולוציה נמוכה, טקסט קרוב מדי לקו החיתוך, צבע שיֵצא אחרת בדפוס — תדעו לפני ההדפסה, לא אחריה.",
+          },
+          { term: "אין קובץ מוכן", detail: "מחלקת העיצוב מכינה אותו." },
+        ],
       },
     ],
     faq: [
@@ -197,7 +227,16 @@ export const servicePages: ServicePage[] = [
     sections: [
       {
         heading: "שיטת ההדפסה נגזרת מהמוצר",
-        body: "אותו לוגו יוצא אחרת על כל חומר. הדפסת משי מתאימה לחולצות ולשקיות בד בכמות, ונותנת צבע מלא ועמיד בכביסה. רקמה יוצאת על כובעים ועל פולו והיא הגימור שנראה הכי יקר. צריבת לייזר מתאימה למתכת — בקבוקים, עטים, מחזיקי מפתחות — ונשארת לתמיד כי היא לא שכבה על המוצר אלא חריטה בו. הדפסה דיגיטלית מתאימה לכמויות קטנות ולעיצובים מרובי צבעים.",
+        body: "אותו לוגו יוצא אחרת על כל חומר.",
+        bullets: [
+          { term: "הדפסת משי", detail: "חולצות ושקיות בד בכמות. צבע מלא, עמיד בכביסה." },
+          { term: "רקמה", detail: "כובעים ופולו. הגימור שנראה הכי יקר." },
+          {
+            term: "צריבת לייזר",
+            detail: "מתכת — בקבוקים, עטים, מחזיקי מפתחות. חריטה בגוף המוצר ולא שכבה עליו, ולכן לא נמחקת.",
+          },
+          { term: "הדפסה דיגיטלית", detail: "כמויות קטנות ועיצובים מרובי צבעים." },
+        ],
       },
       {
         heading: "מה לבחור",

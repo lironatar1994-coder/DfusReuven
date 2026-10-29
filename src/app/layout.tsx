@@ -6,7 +6,6 @@ import { MobileBar } from "@/components/ui";
 import { absoluteUrl, allowIndexing, site } from "@/lib/site";
 import { siteGraph } from "@/lib/schema";
 import JsonLd from "@/components/JsonLd";
-import VisitorSignal from "@/components/VisitorSignal";
 import "./globals.css";
 
 // Miriam Libre: the sturdy Hebrew workhorse — ink presence for a print house.
@@ -20,7 +19,7 @@ const display = Miriam_Libre({
 // Heebo: clean and highly readable for body copy and UI.
 const body = Heebo({
   subsets: ["hebrew", "latin"],
-  weight: ["400", "500", "700"],
+  weight: ["400", "500", "700", "800", "900"],
   variable: "--font-body",
   display: "swap",
 });
@@ -86,7 +85,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="he" dir="rtl" className={`${display.variable} ${body.variable}`}>
       <body>
-        <VisitorSignal />
         <a className="skip-link" href="#main">
           דילוג לתוכן הראשי
         </a>

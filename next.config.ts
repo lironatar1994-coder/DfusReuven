@@ -50,17 +50,34 @@ const nextConfig: NextConfig = {
              geolocation, so it says so. */
         source: "/:path*",
         headers: [
-          {
-            key: "Strict-Transport-Security",
-            value: "max-age=63072000; includeSubDomains; preload",
-          },
-          { key: "X-Content-Type-Options", value: "nosniff" },
-          { key: "Content-Security-Policy", value: "frame-ancestors 'none'" },
-          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          /* HSTS, without `preload` and without `includeSubDomains`.
+
+             Both were here and both are traps for a site this size. `preload`
+             is a request to be compiled into the browsers themselves, and
+             getting back off that list takes months — it should never be sent
+             before anyone has decided to submit the domain. `includeSubDomains`
+             binds every future subdomain to HTTPS for two years, so the first
+             `staging.` or `mail.` host that goes up without a certificate is
+             simply unreachable, with no way to click through.
+
+             The header itself stays: the site is HTTPS-only and this stops the
+             first request of a session going out in the clear. What it costs is
+             worth knowing — a browser that saw a certificate error here during
+             the window before the certificate existed will refuse to let anyone
+             click past it, and a reload will not clear it. */
+          { key: "Strict-Transport-Security", value: "max-age=63072000" },
           {
             key: "Permissions-Policy",
             value: "camera=(), microphone=(), geolocation=(), interest-cohort=()",
           },
+          /* X-Content-Type-Options, Referrer-Policy and Content-Security-Policy
+             are deliberately NOT set here. nginx already sends all three, and
+             two `Content-Security-Policy` headers do not merge — a browser
+             enforces the intersection of every policy it receives. The app was
+             sending `frame-ancestors 'none'` while nginx sent a permissive
+             policy, so the strict one won and the site could not be rendered in
+             any frame at all. The nginx policy now carries frame-ancestors
+             itself, in both deploy scripts, so there is exactly one. */
         ],
       },
     ];

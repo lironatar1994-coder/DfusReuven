@@ -16,8 +16,6 @@ FRONTEND_PORT="${FRONTEND_PORT:-3106}"
 ROOT_DOMAIN="dfusreuven.co.il"
 CANONICAL_DOMAIN="www.dfusreuven.co.il"
 PUBLIC_SITE_URL="https://$CANONICAL_DOMAIN"
-VISITOR_SIGNAL_KEY_FILE="${VISITOR_SIGNAL_KEY_FILE:-/root/.visitor-signal-key}"
-SERVER_MONITOR_SIGNAL_URL="${SERVER_MONITOR_SIGNAL_URL:-http://127.0.0.1:4010/serve-monitor/api/browser-signals/site}"
 # Quote submissions and customer artwork live outside the release directory so
 # the staged swap below never takes them with it.
 QUOTE_STORAGE_DIR="${QUOTE_STORAGE_DIR:-/var/lib/dfus-reuven/quotes}"
@@ -120,7 +118,6 @@ start_app() {
     fi
     PORT="$FRONTEND_PORT" NEXT_BASE_PATH="" NEXT_PUBLIC_BASE_PATH="" \
         NEXT_PUBLIC_SITE_URL="$PUBLIC_SITE_URL" NEXT_PUBLIC_ALLOW_INDEXING=true \
-        VISITOR_SIGNAL_KEY_FILE="$VISITOR_SIGNAL_KEY_FILE" SERVER_MONITOR_SIGNAL_URL="$SERVER_MONITOR_SIGNAL_URL" SITE_URL="$PUBLIC_SITE_URL" \
         QUOTE_STORAGE_DIR="$QUOTE_STORAGE_DIR" \
         QUOTE_WEBHOOK_URL="$QUOTE_WEBHOOK_URL" \
         pm2 start npm --name "$PROCESS_NAME" --cwd "$APP_ROOT" -- start
@@ -261,7 +258,7 @@ server {
         add_header X-Frame-Options "SAMEORIGIN" always;
         add_header X-Content-Type-Options "nosniff" always;
         add_header Referrer-Policy "strict-origin-when-cross-origin" always;
-        add_header Content-Security-Policy "default-src 'self' http: https: data: blob: 'unsafe-inline'; script-src 'self' http: https: data: blob: 'unsafe-inline'" always;
+        add_header Content-Security-Policy "default-src 'self' http: https: data: blob: 'unsafe-inline'; script-src 'self' http: https: data: blob: 'unsafe-inline'; frame-ancestors 'none'" always;
     }
 }
 NGINX

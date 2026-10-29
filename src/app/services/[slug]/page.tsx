@@ -99,6 +99,20 @@ export default async function ServicePage({ params }: Params) {
             <Reveal>
               <h2>{block.heading}</h2>
               <p>{block.body}</p>
+              {/* A definition list, because that is what this content is: a
+                  term and the case it applies to. Rendering it as a paragraph
+                  cost nine lines on a phone to say something whose whole shape
+                  is "here are three options and when to pick each". */}
+              {block.bullets?.length ? (
+                <dl className="term-list">
+                  {block.bullets.map((item) => (
+                    <div key={item.term}>
+                      <dt>{item.term}</dt>
+                      <dd>{item.detail}</dd>
+                    </div>
+                  ))}
+                </dl>
+              ) : null}
             </Reveal>
           </div>
         </section>
@@ -108,13 +122,21 @@ export default async function ServicePage({ params }: Params) {
         <section className="section">
           <div className="container">
             <Reveal>
-              <SectionHead
-                title={`מוצרים ב${service.title}`}
-                lead="לכל מוצר יש עמוד עם המידות, החומרים והגימורים הזמינים."
-                ruled
-              />
+              {/* The lead here read "לכל מוצר יש עמוד עם המידות, החומרים
+                  והגימורים הזמינים" — a sentence explaining what a link does,
+                  placed directly above a grid of product cards that visibly
+                  link to product pages. It appeared on nine of the ten service
+                  and area pages. Copy that describes the interface instead of
+                  the work is the definition of filler. */}
+              <SectionHead title={`מוצרים ב${service.title}`} ruled />
             </Reveal>
-            <div className="grid grid--3">
+            {/* grid--catalog, not grid--3. Related products are secondary
+                content, and grid--3 stacks them one-up full-width on a phone —
+                1,970px of it here, a third of the page, to show six thumbnails.
+                grid--catalog is the scroll-snapped row the homepage catalogue
+                already uses: same three columns on desktop, one swipe on a
+                phone, and a cut-off card at the edge saying there are more. */}
+            <div className="grid grid--catalog">
               {related.map((product, i) => (
                 <Reveal key={product.slug} delay={(i % 3) * 70}>
                   <ProductCard product={product} />
@@ -136,9 +158,13 @@ export default async function ServicePage({ params }: Params) {
         </div>
       </section>
 
+      {/* The ask names the three things we actually need in order to answer.
+          It used to be "ספרו לנו מה אתם צריכים, באיזו כמות ולמתי — ונחזור
+          אליכם עם הצעה מדויקת", identically on six pages; saying the same
+          sentence six times does not make it six asks, it makes it wallpaper. */}
       <CtaBand
         title={`צריכים ${service.title}?`}
-        text="ספרו לנו מה אתם צריכים, באיזו כמות ולמתי — ונחזור אליכם עם הצעה מדויקת."
+        text="כמות, מידה ותאריך — עם שלושת אלה נחזור אליכם עם מחיר, לא עם שאלות."
       />
 
       <JsonLd data={serviceSchema(service)} />
