@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" width="640" height="640">
+  <!-- Stand-in until a photo of real branding work: a logo sketch with its colours, a business card and a stamp -->
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="70%"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#EEF0FA"/></radialGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#1E2D3D" flood-opacity=".24"/></filter>
+  </defs>
+  <rect width="640" height="640" fill="url(#bg)"/>
+  <g transform="translate(300 290) rotate(-4)" filter="url(#sh)">
+    <rect x="-180" y="-150" width="360" height="300" rx="3" fill="#FFFFFF"/>
+    <g fill="none" stroke="#C9CED4" stroke-width="1" stroke-dasharray="4 5"><circle cx="0" cy="-30" r="78"/><path d="M-120 -30 H120 M0 -150 V90"/></g>
+    <circle cx="-22" cy="-42" r="46" fill="#33C3F5" fill-opacity=".9"/>
+    <circle cx="22" cy="-18" r="46" fill="#FF3DA8" fill-opacity=".85" style="mix-blend-mode:multiply"/>
+    <rect x="-70" y="62" width="140" height="18" rx="5" fill="#1F2A37"/>
+    <rect x="-44" y="90" width="88" height="7" rx="3.5" fill="#8A939E"/>
+    <g transform="translate(-150 120)"><circle r="12" fill="#33C3F5"/><circle cx="32" r="12" fill="#FF3DA8"/><circle cx="64" r="12" fill="#1F2A37"/><circle cx="96" r="12" fill="#FFEA4D"/></g>
+  </g>
+  <g transform="translate(450 470) rotate(8)" filter="url(#sh)">
+    <rect x="-110" y="-62" width="220" height="124" rx="3" fill="#1F2A37"/>
+    <circle cx="-56" cy="-8" r="20" fill="#33C3F5" fill-opacity=".95"/><circle cx="-40" cy="2" r="20" fill="#FF3DA8" fill-opacity=".85"/>
+    <rect x="-6" y="-16" width="90" height="12" rx="3" fill="#FFFFFF"/><rect x="18" y="4" width="66" height="7" rx="3" fill="#FFFFFF" fill-opacity=".55"/>
+  </g>
+  <g transform="translate(150 500) rotate(-10)" filter="url(#sh)">
+    <rect x="-44" y="-26" width="88" height="70" rx="10" fill="#33303A"/>
+    <rect x="-56" y="40" width="112" height="22" rx="6" fill="#4A4652"/>
+  </g>
+</svg>

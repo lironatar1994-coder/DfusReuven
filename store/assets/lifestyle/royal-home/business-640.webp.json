@@ -1,0 +1,10 @@
+{
+  "file": "assets/lifestyle/royal-home/business-640.webp",
+  "source": "C:\\Users\\User\\.codex\\generated_images\\01a17917-e6c2-7cb2-9b4f-2cce29e5be87\\exec-a105ccf4-4296-429a-9ee3-e0f58f3e7dcb.png",
+  "width": 640,
+  "height": 305,
+  "bytes": 25042,
+  "tool": "built-in image_gen",
+  "prompt": "Use case: precise-object-edit. Input is the approved Dfus Reuven website mockup. Extract and faithfully reconstruct the specified PHOTOGRAPH ONLY as a crisp production photographic asset. Match the exact approved product design, colors, white marble/table, cool natural daylight, photographic realism, not a new creative direction. NO webpage elements, UI labels, badge, buttons or headings. Only text physically printed on actual products may remain. NO people. Produce ONLY the category photograph of stacked business cards from top LEFT category card. Landscape 2.1:1 approx1260x600. White business cards in perspective, sharp stacked paper edges, authentic exact Hebrew wordmark 'דפוס ראובן' with rainbow R like input and restrained overlapping cyan/magenta/yellow/blue curves at card corners, on neutral white marble. Keep the approved photograph composition and not a new design. Remove all webpage labels and badge.",
+  "reference": "C:\\Users\\User\\.codex\\generated_images\\01a17917-e6c2-7cb2-9b4f-2cce29e5be87\\exec-f66a46e2-6d37-400a-aef1-ad11147b5266.png"
+}

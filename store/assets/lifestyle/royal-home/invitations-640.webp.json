@@ -1,0 +1,10 @@
+{
+  "file": "assets/lifestyle/royal-home/invitations-640.webp",
+  "source": "C:\\Users\\User\\.codex\\generated_images\\01a17917-e6c2-7cb2-9b4f-2cce29e5be87\\exec-21dd110c-6138-4c18-960f-22feb22e1261.png",
+  "width": 640,
+  "height": 305,
+  "bytes": 36824,
+  "tool": "built-in image_gen",
+  "prompt": "Use case: precise-object-edit. Input is the approved Dfus Reuven website mockup. Extract and faithfully reconstruct the specified PHOTOGRAPH ONLY as a crisp production photographic asset. Match the exact approved product design, colors, white marble/table, cool natural daylight, photographic realism, not a new creative direction. NO webpage elements, UI labels, badge, buttons or headings. Only text physically printed on actual products may remain. NO people. Produce ONLY the category photo of white-and-gold Hebrew wedding invitations and dark envelope from the top RIGHT category card. Landscape 2.1:1, approx1260x600. Close view white invitation with fine gold leaf frame, gold Hebrew names 'נטע ואלון' and 'מתחתנים' (no need small date), dark navy envelope on white marble, tiny white flowers at upper right. Fill frame with product, not empty room. Remove badge/UI. Keep the same approved photograph composition and material.",
+  "reference": "C:\\Users\\User\\.codex\\generated_images\\01a17917-e6c2-7cb2-9b4f-2cce29e5be87\\exec-f66a46e2-6d37-400a-aef1-ad11147b5266.png"
+}

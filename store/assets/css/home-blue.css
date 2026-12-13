@@ -1,0 +1,64 @@
+/* Approved light-blue homepage, 26 October 2026. Other routes keep their own palette. */
+.hv-blue-home {
+  --primary: #0878bd; --primary-hover: #08649c; --primary-ink: #086ba8;
+  --primary-tint: #edf7fd; --primary-tint-2: #d9effb; --on-primary: #fff;
+  --ink: #193a53; --ink-soft: #526979; --page: #fff;
+}
+.hv-blue-home .announce { background: #e2f3fc; color: #193a53; }
+.hv-blue-home .hv-catalog { background: #fff; }
+.hv-blue-home .hv-hero { min-block-size: 0; max-block-size: none; background: #e5f4fc; }
+.hv-blue-home .hv-hero__inner { min-block-size: clamp(370px, 31vw, 480px); padding-block: 40px; }
+.hv-blue-home .hv-hero__copy { inline-size: 48%; }
+.hv-blue-home .hv-hero__image { object-position: center; opacity: 1; }
+.hv-blue-home .hv-hero h1 { max-inline-size: none; font-size: clamp(36px, 5.2vw, 80px); line-height: 1.18; text-shadow: none; }
+.hv-blue-home .hv-hero h1 span { display: block; color: #0878bd; }
+.hv-blue-home .hv-hero__subtitle { color: #193a53; font-size: clamp(17px, 1.85vw, 28px); margin-block-start: 18px; }
+.hv-blue-home .hv-hero .btn { margin-block-start: 24px; min-block-size: 52px; padding-inline: 30px; font-size: 18px; color: #fff; background: #0878bd; box-shadow: none; }
+.hv-blue-home .hv-hero .btn:hover { background: #08649c; }
+.hv-blue-home .hv-hero__note, .hv-blue-home .hv-image-note { font-size: 12px; }
+@media (min-width: 701px) and (max-width: 1000px) {
+  .hv-blue-home .hv-hero__inner { min-block-size: 340px; }
+  .hv-blue-home .hv-hero__copy { inline-size: 49%; }
+  .hv-blue-home .hv-hero h1 { font-size: clamp(30px, 3.8vw, 38px); }
+}
+.hv-blue-home .hv-hero picture, .hv-blue-home .hv-category__image picture { display: contents; }
+/* phones: the designer's mockup (26 October 2026): the words sit on the photo's sky, a quieter header, 16px gutters */
+@media (max-width: 700px) {
+  .hv-blue-home { --ink: #0e1d3a; }
+  .hv-blue-home .announce { min-block-size: 28px; border-top: 0; border-image: none; background: #dff2fe; }
+  .hv-blue-home .announce__inner { height: 28px; }
+  .hv-blue-home .header__inner { height: 51px; min-height: 51px; padding-inline: 8px; }
+  .hv-blue-home .brand img { height: 30px; }
+  .hv-blue-home .header .iconbtn { width: 40px; height: 40px; }
+  .hv-blue-home .header .iconbtn .i { width: 21px; height: 21px; }
+  .hv-blue-home .header__actions { margin-inline-end: 0; }
+
+  .hv-blue-home .hv-hero { display: block; aspect-ratio: 904 / 728; min-block-size: 0; background: #dff2fe; }
+  .hv-blue-home .hv-hero__image { position: absolute; inset: 0; z-index: -1; inline-size: 100%; block-size: 100%; object-fit: cover; object-position: center top; opacity: 1; }
+  .hv-blue-home .hv-hero__inner { display: block; min-block-size: 0; inline-size: 100%; padding: 3.7vw 16px 0; }
+  .hv-blue-home .hv-hero__copy { display: flex; flex-direction: column; align-items: flex-start; inline-size: 100%; }
+  .hv-blue-home .hv-hero h1 { max-inline-size: none; font-size: clamp(24px, 6.75vw, 34px); font-weight: 800; line-height: 1.17; letter-spacing: -.015em; color: var(--ink); text-shadow: none; }
+  .hv-blue-home .hv-hero h1 span { color: #0870b8; }
+  .hv-blue-home .hv-hero__subtitle { margin-block-start: 1.9vw; font-size: clamp(13px, 3.26vw, 16px); line-height: 1.35; color: var(--ink); }
+  .hv-blue-home .hv-hero .btn { margin-block-start: 2.6vw; block-size: clamp(34px, 8.3vw, 40px); min-block-size: 0; padding-inline: 3.6vw 3.3vw; gap: 10px; font-size: clamp(13px, 3.3vw, 15px); font-weight: 600; background: #0274c1; }
+  .hv-blue-home .hv-hero .btn .i { width: 15px; height: 15px; }
+  .hv-blue-home .hv-hero__note { inset-inline-end: 10px; inset-block-end: 10px; z-index: 1; padding: 3px 7px; border-radius: 6px; background: rgba(255, 255, 255, .94); color: #37434e; font-size: 10px; }
+
+  .hv-blue-home .hv-main .wrap:not(.hv-hero__inner) { padding-inline: 0; }
+  .hv-blue-home .hv-catalog { padding-block-start: 17px; }
+  .hv-blue-home .hv-catalog .hv-section__head { gap: 7px; margin-block-end: 11px; }
+  .hv-blue-home .hv-catalog h2 { font-size: 23px; font-weight: 800; color: var(--ink); }
+  .hv-blue-home .hv-search { padding-inline: 18px 6px; border-color: #bbc5cc; }
+  .hv-blue-home .hv-search input { block-size: 35px; }
+  .hv-blue-home .hv-search button { inline-size: 34px; block-size: 34px; }
+  .hv-blue-home .hv-search input::placeholder { color: #4a5764; }
+  .hv-blue-home .hv-categories { gap: 10px; }
+  .hv-blue-home .hv-category { border-color: #e5e9e8; border-radius: 9px; }
+  .hv-blue-home .hv-category__image:has(.hv-image-note) { block-size: auto; aspect-ratio: 2 / 1; }
+  .hv-blue-home .hv-category__body { padding: 5px 14px 6px; }
+  .hv-blue-home .hv-category__body strong { font-size: 14px; font-weight: 700; line-height: 1.3; color: var(--ink); }
+  .hv-blue-home .hv-category__body small { margin-block-start: 1px; font-size: 11.5px; line-height: 1.4; color: #36434e; }
+  .hv-blue-home .hv-category__body > .i { display: none; }
+  .hv-blue-home .hv-category__image:has(.hv-image-note) { container-type: inline-size; }
+  .hv-blue-home .hv-category .hv-image-note { inset-inline-end: 2.7cqi; inset-block-end: 2.7cqi; padding: .2em .6em; border-radius: .45em; font-size: max(8px, 4.7cqi); line-height: 1.3; color: #37434e; }
+}

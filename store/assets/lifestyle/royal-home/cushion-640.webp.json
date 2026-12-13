@@ -1,0 +1,10 @@
+{
+  "file": "assets/lifestyle/royal-home/cushion-640.webp",
+  "source": "C:\\Users\\User\\.codex\\generated_images\\01a17917-e6c2-7cb2-9b4f-2cce29e5be87\\exec-45e40794-2780-4ae7-833e-13f817fea5e8.png",
+  "width": 640,
+  "height": 305,
+  "bytes": 42324,
+  "tool": "built-in image_gen",
+  "prompt": "Use case: precise-object-edit. Input is approved Dfus Reuven mobile webpage mockup. Reconstruct ONLY the specified product photograph at production resolution, matching approved product appearance, colors, realistic materials and cool natural daylight on white marble. No webpage/UI, no badges, no labels outside real product printing, no people. This is an asset for exact implementation, not a new concept. Extract the bottom LEFT category photo ONLY, landscape2.1:1 about1260x600. Plump white square personalized cushion on light gray sofa, printed bold navy Hebrew 'מזל טוב' in two lines with pink heart below and small cyan/magenta/yellow confetti dots and curling ribbons around. Exact approved card composition, realistic white cotton cloth folds, all Hebrew correct, no human portrait. Cushion fills height and centered at65%image width. Cool daylight neutral white interior, no beige styling. No outside text or badge.",
+  "reference": "C:\\Users\\User\\.codex\\generated_images\\01a17917-e6c2-7cb2-9b4f-2cce29e5be87\\exec-f66a46e2-6d37-400a-aef1-ad11147b5266.png"
+}

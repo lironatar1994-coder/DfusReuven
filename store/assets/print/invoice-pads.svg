@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" width="640" height="640">
+  <!-- Stand-in until a photo of real pads (design/print-ai-20261016): a numbered invoice pad with its pink and yellow copies -->
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="70%"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E4F5FD"/></radialGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#1E2D3D" flood-opacity=".25"/></filter>
+  </defs>
+  <rect width="640" height="640" fill="url(#bg)"/>
+  <g filter="url(#sh)">
+    <rect x="200" y="96" width="270" height="390" rx="2" fill="#FFF2B8" transform="rotate(7 335 291)"/>
+    <rect x="196" y="100" width="270" height="390" rx="2" fill="#FBDCE8" transform="rotate(3 331 295)"/>
+  </g>
+  <g transform="translate(320 320) rotate(-3)" filter="url(#sh)">
+    <rect x="-135" y="-195" width="270" height="390" rx="2" fill="#FFFFFF"/>
+    <rect x="-135" y="-195" width="270" height="12" fill="#23303D"/>
+    <rect x="30" y="-170" width="90" height="14" rx="4" fill="#1F2A37"/>
+    <rect x="50" y="-150" width="70" height="6" rx="3" fill="#8A939E"/><rect x="40" y="-140" width="80" height="6" rx="3" fill="#8A939E"/>
+    <circle cx="-96" cy="-150" r="18" fill="#E4F5FD"/>
+    <rect x="-120" y="-122" width="240" height="2" fill="#1F2A37"/>
+    <rect x="-40" y="-108" width="80" height="11" rx="3" fill="#1F2A37"/>
+    <rect x="-120" y="-108" width="40" height="11" rx="3" fill="#C8102E"/>
+    <rect x="-120" y="-80" width="240" height="16" fill="#EEF0F2"/>
+    <g fill="#C9CED4">
+      <rect x="-120" y="-64" width="240" height="1"/><rect x="-120" y="-48" width="240" height="1"/><rect x="-120" y="-32" width="240" height="1"/><rect x="-120" y="-16" width="240" height="1"/><rect x="-120" y="0" width="240" height="1"/><rect x="-120" y="16" width="240" height="1"/><rect x="-120" y="32" width="240" height="1"/><rect x="-120" y="48" width="240" height="1"/><rect x="-120" y="64" width="240" height="1"/><rect x="-120" y="80" width="240" height="1"/>
+      <rect x="-12" y="-80" width="1" height="176"/><rect x="-50" y="-80" width="1" height="176"/><rect x="-86" y="-80" width="1" height="176"/>
+    </g>
+    <rect x="-120" y="-80" width="240" height="176" fill="none" stroke="#8E979F" stroke-width="1"/>
+    <rect x="-120" y="118" width="70" height="1.5" fill="#8E979F"/><rect x="-120" y="136" width="70" height="1.5" fill="#8E979F"/><rect x="-120" y="154" width="70" height="1.5" fill="#8E979F"/>
+    <rect x="40" y="166" width="80" height="1.5" fill="#8E979F"/>
+  </g>
+</svg>

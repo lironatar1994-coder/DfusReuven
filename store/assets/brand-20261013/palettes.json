@@ -1,0 +1,8 @@
+{
+  "recommended": "ink-teal",
+  "palettes": [
+    {"id":"ink-teal","name":"דיו וטורקיז","description":"מקצועי, בהיר וחם. משאיר את הטורקיז המוכר ומוסיף עומק ונגיעה של נחושת.","colors":{"ink":"#153047","primary":"#007F86","canvas":"#F7F4ED","accent":"#DE7656"},"roles":{"ink":"טקסט, לוגו וכותרות","primary":"כפתורים וקישורים","canvas":"רקע האתר","accent":"פרטי מותג והדגשות קטנות"}},
+    {"id":"cobalt-print","name":"כחול קובלט ודפוס","description":"אנרגטי ובולט. כחול עשיר עם ורוד דפוס, על רקע לבן חם.","colors":{"ink":"#162647","primary":"#2453C4","canvas":"#F8F9FD","accent":"#C8327B"},"roles":{"ink":"טקסט וכותרות","primary":"פעולות מרכזיות","canvas":"רקע האתר","accent":"פרטי מותג והדגשות"}},
+    {"id":"forest-paper","name":"ירוק ונייר","description":"שקט ואלגנטי. ירוק יער, גוון נייר ונחושת חמה.","colors":{"ink":"#20372F","primary":"#246B55","canvas":"#F5F1E7","accent":"#AE633B"},"roles":{"ink":"טקסט וכותרות","primary":"פעולות מרכזיות","canvas":"רקע האתר","accent":"פרטי מותג והדגשות"}}
+  ]
+}

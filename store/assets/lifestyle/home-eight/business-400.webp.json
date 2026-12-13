@@ -1,0 +1,12 @@
+{
+  "name": "business",
+  "prompt": "Production category photograph ONLY for approved Dfus Reuven storefront, 4:3 landscape. Recompose the reference photograph to 4:3, preserve actual merchandise identity, materials and printed design. Keep exact CMYK Dfus Reuven business cards and logo. Entire stack visible. Bright natural daylight on pale white marble, restrained out of focus white flowers and pale blue background consistent with reference. Subject occupies roughly75% image, centered with 8% safe margins. No people, no UI, no webpage, no labels or text except existing product printing. Highquality photoreal. This is a faithful aspect-ratio reframe, not a new product.",
+  "reference": "C:/Users/User/Desktop/Liron/Work/DfusReuven2/assets/lifestyle/royal-home/business-640.webp",
+  "source": "C:\\Users\\User\\.codex\\generated_images\\01a1645c-0e3c-7903-bc20-04326e24b11e\\exec-4647d6ce-401a-4a19-85d7-0edc30438c09.png",
+  "tool": "image_gen",
+  "width": 400,
+  "height": 300,
+  "bytes": 17886,
+  "illustrative": true,
+  "export": "WebP quality 86; centered ratio-preserving resize"
+}

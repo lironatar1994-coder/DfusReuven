@@ -1,0 +1,12 @@
+{
+  "name": "awards",
+  "prompt": "Production photographic asset for Dfus Reuven approved responsive homepage. 4:3 landscape lifestyle product photo. Preserve exact four sublimation trophy/plaque shapes and darkwoodbases inreference (rectangle, shield, tapereddiamond, star). Arrange attractively on brightmarble counter, entire shapes visible. White printedfaces with small restrained gold/navy botanical and simple תודה רבה on centralshield, othersmostlyblank. No inventedlogos/credentials. Brightnaturaldaylight, pale neutral whites with subtle blue andCMYKdetails, photorealistic materials. NO webpage/UI/headings/buttons/badges/watermarks. No people, storefront or realcustomer context. Any Hebrew printedonproducts must be exact and legible. Highresolution, consistent visualfamily with providedreference.",
+  "reference": "C:/Users/User/Desktop/Liron/Work/DfusReuven2/assets/products/plaque-desk.jpg",
+  "source": "C:\\Users\\User\\.codex\\generated_images\\01a1645c-0e3c-7903-bc20-04326e24b11e\\exec-49e0c63d-0e23-4b35-bfc3-b2f2dd966e42.png",
+  "tool": "image_gen",
+  "width": 400,
+  "height": 300,
+  "bytes": 22134,
+  "illustrative": true,
+  "export": "WebP quality 86; centered ratio-preserving resize"
+}

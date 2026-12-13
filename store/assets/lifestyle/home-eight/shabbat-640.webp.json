@@ -1,0 +1,12 @@
+{
+  "name": "shabbat",
+  "prompt": "Production photographic asset for Dfus Reuven approved responsive homepage. 4:3 landscape category photo. Faithfully recompose this exact gold embroidered שבת שלום cloth with challah and silvercandlesticks in background. Entirecloth meaningfuldesignvisible. Brightnaturaldaylight, pale neutral whites with subtle blue andCMYKdetails, photorealistic materials. NO webpage/UI/headings/buttons/badges/watermarks. No people, storefront or realcustomer context. Any Hebrew printedonproducts must be exact and legible. Highresolution, consistent visualfamily with providedreference.",
+  "reference": "C:/Users/User/Desktop/Liron/Work/DfusReuven2/assets/lifestyle/royal-home/shabbat-640.webp",
+  "source": "C:\\Users\\User\\.codex\\generated_images\\01a1645c-0e3c-7903-bc20-04326e24b11e\\exec-9289a52f-e46d-409b-a7ab-03e14ad80f8f.png",
+  "tool": "image_gen",
+  "width": 640,
+  "height": 480,
+  "bytes": 75826,
+  "illustrative": true,
+  "export": "WebP quality 86; centered ratio-preserving resize"
+}
