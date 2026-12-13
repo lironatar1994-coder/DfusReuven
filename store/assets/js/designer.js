@@ -372,7 +372,7 @@
           <ol class="dz__steps">${steps.map(([id, label], i) => `<li data-step="${id}"><span>${i + 1}</span>${label}</li>`).join('')}</ol>
           <a class="dz__help" href="help.html#photo" target="_blank" rel="noopener" aria-label="טיפים לתמונה שתודפס יפה (נפתח בלשונית חדשה)">${icon('i-help', 'i i--sm')}<span>עזרה</span></a>
         </header>
-        ${viewOnly ? `<div class="dz-viewbar" role="note"><b>${esc(config.view.label || 'תצוגת ניהול')}</b><span>כך הלקוח ראה את העיצוב. אפשר לעבור בין השלבים; שום שינוי לא נשמר.</span></div>` : ''}
+        ${viewOnly ? `<div class="dz-viewbar" role="note"><b>${esc(config.view.label || 'תצוגת ניהול')}</b><span>${esc(config.view.note || 'כך הלקוח ראה את העיצוב. אפשר לעבור בין השלבים; שום שינוי לא נשמר.')}</span></div>` : ''}
         <div class="dz__body" data-dz-body></div>
         <footer class="dz__foot" data-dz-foot></footer>
         <input type="file" accept="image/jpeg,image/png,image/webp" multiple hidden data-dz-file>`;

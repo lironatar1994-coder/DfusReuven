@@ -2004,9 +2004,15 @@ html.theme-dark .toast__action { background: rgba(0, 0, 0, .08); }
 }
 
 /* "כך הלקוח ראה את זה באתר" under each line of an order (admin.js viewAsLink) */
-.items > li > .view-as { grid-column: 1 / -1; justify-self: start; margin: 4px 0 6px; color: var(--brand-ink); border-color: var(--brand-line); background: var(--brand-soft); }
-.items > li > .view-as:hover { border-color: var(--brand); }
-@media (max-width: 760px) { .items > li > .view-as { justify-self: stretch; justify-content: center; height: 44px; } }
+.items > li > .view-as-row { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 6px; }
+.items > li > .share-open { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 0 0 6px; padding: 8px 12px; border-radius: 8px; background: var(--green-soft); color: var(--green); font-size: var(--fs-2); font-weight: 600; }
+.share-open .ic { width: var(--ic-1); height: var(--ic-1); }
+.share-open span { flex: 1 1 auto; }
+.share-open .link { font-size: var(--fs-2); }
+.share-open .link--danger { color: var(--red); }
+.view-as-row .view-as { color: var(--brand-ink); border-color: var(--brand-line); background: var(--brand-soft); }
+.view-as-row .view-as:hover { border-color: var(--brand); }
+@media (max-width: 760px) { .view-as-row > .btn { flex: 1 1 100%; justify-content: center; height: 44px; } .share-open .link { min-height: 36px; } }
 
 /* a computer: the side bar fits a laptop's height (it ran past the bottom at 800px, out of reach of יציאה), and scrolls if it must */
 @media (min-width: 901px) {

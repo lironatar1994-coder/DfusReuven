@@ -87,7 +87,8 @@
   const cardImage = (p, w) => String(p?.image||'').replace(/^assets\/products\/([\w.-]+)\.jpg$/, `assets/products/card/$1-${w}.webp`);
   const thumb = p => String(p?.image||'').replace('assets/products/','assets/products/thumbs/').replace(/^(assets\/print\/[\w-]+)\.webp$/,'$1-480.webp');
   const plural = (n, one, many) => n===1 ? one : `${n} ${many}`;
-  const fileUrl = file => `/files/${encodeURIComponent(file.id)}?token=${encodeURIComponent(file.token)}`;
+  // a file seen through a share link opens through the link (/v/<link>/file/<id>), never with its own token
+  const fileUrl = file => /^\/v\/[0-9a-f]{48}\/file\/[0-9a-f]{48}$/.test(file.url || '') ? file.url : `/files/${encodeURIComponent(file.id)}?token=${encodeURIComponent(file.token)}`;
   const currentProduct = id => catalog.find(p=>p.id===id);
   const CATEGORIES = window.DR_CATEGORIES || [];
   const categoryName = id => CATEGORIES.find(c=>c.id===id)?.name || '';
@@ -1472,6 +1473,8 @@
      visit counted. A change to how the product page or the designer reads a cart line must keep this working (see
      README, "תצוגת ניהול"). */
   const adminOrder = params.get('admin-order');
+  // the same view from a share link (/v/<link> → ?shared-view=<link>), for someone outside the admin: one line, no way back into the order
+  const sharedView = params.get('shared-view');
   // the designer's own state, rebuilt from what the order kept (lib/store.mjs designData): the photos, where each one sits, the texts
   async function editorStateOf(item) {
     const d = item.design; if (!d) return null;
@@ -1494,14 +1497,18 @@
   function adminViewBar(v) {
     const bar = document.createElement('div'); bar.className = 'admin-view-bar'; bar.setAttribute('role', 'note');
     const link = n => `product.html?${new URLSearchParams({id: v.lines[n].productId, 'admin-order': v.id, 'admin-line': n})}`;
-    bar.innerHTML = `<div class="admin-view-bar__in"><b>תצוגת ניהול · הזמנה ${v.number ? `#${escape(v.number)}` : escape(v.id)}</b><span>כך הלקוח ראה את ${escape(v.item.name)} באתר. שום שינוי כאן לא נשמר.</span>${v.count > 1 ? `<nav aria-label="פריטים בהזמנה">${v.lines.map((l, n) => n === v.line ? `<span aria-current="page">${n + 1}</span>` : `<a href="${escape(link(n))}" title="${escape(l.name)}">${n + 1}</a>`).join('')}</nav>` : ''}<a class="admin-view-bar__back" href="/admin#${encodeURIComponent(v.id)}">חזרה להזמנה</a></div>`;
+    if (v.shared) { const robots = document.createElement('meta'); robots.name = 'robots'; robots.content = 'noindex, nofollow'; document.head.append(robots);
+      bar.innerHTML = `<div class="admin-view-bar__in"><b>${escape(viewTitle(v))}</b><span>כך נראה העיצוב של ${escape(v.item.name)} באתר. אפשר להסתכל; שום שינוי לא נשמר. הקישור פעיל עד ${escape(new Date(v.expiresAt).toLocaleDateString('he-IL', {day: 'numeric', month: 'numeric'}))}.</span></div>`;
+      document.body.prepend(bar); document.body.classList.add('is-admin-view'); return; }
+    bar.innerHTML = `<div class="admin-view-bar__in"><b>${escape(viewTitle(v))}</b><span>כך הלקוח ראה את ${escape(v.item.name)} באתר. שום שינוי כאן לא נשמר.</span>${v.count > 1 ? `<nav aria-label="פריטים בהזמנה">${v.lines.map((l, n) => n === v.line ? `<span aria-current="page">${n + 1}</span>` : `<a href="${escape(link(n))}" title="${escape(l.name)}">${n + 1}</a>`).join('')}</nav>` : ''}<a class="admin-view-bar__back" href="/admin#${encodeURIComponent(v.id)}">חזרה להזמנה</a></div>`;
     document.body.prepend(bar); document.body.classList.add('is-admin-view');
   }
+  const viewTitle = v => v.shared ? 'תצוגת עיצוב · דפוס ראובן' : `תצוגת ניהול · הזמנה ${v.number ? `#${v.number}` : v.id}`;
   async function adminViewPage() {
     const stop = waitR($('.pdp'), 'פותחים את ההזמנה');
     let v;
-    try { v = await api(`/api/admin/orders/view?${new URLSearchParams({id: adminOrder, line: params.get('admin-line') || '0'})}`); }
-    catch (error) { stop(); $('.pdp').innerHTML = `<div class="store-empty"><h2>${escape(error.message)}</h2><a class="btn btn--primary" href="/admin-login?next=${encodeURIComponent(location.pathname + location.search)}">כניסה לניהול</a></div>`; return; }
+    try { v = await api(sharedView ? `/api/view/${encodeURIComponent(sharedView)}` : `/api/admin/orders/view?${new URLSearchParams({id: adminOrder, line: params.get('admin-line') || '0'})}`); }
+    catch (error) { stop(); $('.pdp').innerHTML = sharedView ? `<div class="store-empty"><h2>${escape(error.message)}</h2><a class="btn btn--primary" href="index.html">לאתר של דפוס ראובן</a></div>` : `<div class="store-empty"><h2>${escape(error.message)}</h2><a class="btn btn--primary" href="/admin-login?next=${encodeURIComponent(location.pathname + location.search)}">כניסה לניהול</a></div>`; return; }
     const item = v.item, view = {id: 'admin-view', adminView: v, options: item.options, quantity: item.quantity};
     if (item.kind === 'print') Object.assign(view, {printState: printStateOf(item), ...(item.print?.sample ? {sample: true} : {})});
     else Object.assign(view, {editorState: await editorStateOf(item), exported: await previewOf(item)});
@@ -1509,7 +1516,7 @@
     productPage(view);
   }
   function productPage(view) {
-    if (adminOrder && !view) return adminViewPage();
+    if ((adminOrder || sharedView) && !view) return adminViewPage();
     const product=currentProduct(params.get('id')||'mug-classic'); const editing=view||cart.find(l=>l.id===params.get('edit'));
     if(product&&!view)try{write('viewed',[product.id,...read('viewed',[]).filter(id=>id!==product.id)].slice(0,12));}catch{}
     if(product&&product.kind!=='print')markNav('gifts');
@@ -1534,7 +1541,7 @@
     const addons=(product.addons||[]).map(currentProduct).filter(Boolean);const specs=[['מספר קטלוגי',product.sku],...product.specs].filter(([,v])=>v);
     // the product's own noun on the button and in the steps ("לעיצוב הספל"), the general word for the rest
     const noun={'ספל':'הספל','מאג':'הספל','כוס':'הכוס','בקבוק':'הבקבוק','תרמוס':'התרמוס','תיק':'התיק','שעון':'השעון','מסגרת':'המסגרת','כרית':'הכרית','חולצה':'החולצה','מגבת':'המגבת','פאזל':'הפאזל','מחברת':'המחברת','סינר':'הסינר','קלמר':'הקלמר','מגנט':'המגנט','כובע':'הכובע','צלחת':'הצלחת'}[product.name.split(' ')[0]]||'המוצר';
-    const ctaLabel=()=>editing?.adminView?'לעיצוב של הלקוח':editing?'עריכת העיצוב':draft?'המשך העיצוב':`לעיצוב ${noun}`;
+    const ctaLabel=()=>editing?.adminView?(editing.adminView.shared?'לצפייה בעיצוב':'לעיצוב של הלקוח'):editing?'עריכת העיצוב':draft?'המשך העיצוב':`לעיצוב ${noun}`;
     const qtyBlock=`<div class="gift-quantity"><div><label class="opt__label" for="product-qty">כמות</label><div class="qty" role="group" aria-label="כמות"><button type="button" data-step="+" aria-label="הוספת יחידה"><svg class="i"><use href="#i-plus"/></svg></button><input type="number" id="product-qty" min="${product.minQty}" max="999" step="1" inputmode="numeric" value="${quantity}" aria-label="כמות"><button type="button" data-step="-" aria-label="הפחתת יחידה"><svg class="i"><use href="#i-minus"/></svg></button></div></div>${product.tiers?.length?'<button type="button" class="gift-tier-link" data-show-tiers aria-controls="gift-tiers" aria-expanded="false">מחירים לפי כמות <svg class="i"><use href="#i-chev-down"/></svg></button>':''}</div>`;
     const priceBlock=`<div class="gift-price" aria-live="polite" aria-atomic="true"><strong data-unit-price></strong><span data-unit-context></span><p id="buy-total"></p></div>`;
     const favorite=`<button class="wishbtn" data-toggle aria-pressed="false" aria-label="הוספה למועדפים"><svg class="i"><use href="#i-heart"/></svg></button>`;
@@ -1566,11 +1573,11 @@
       sync();
       window.DRDesigner.open({
         product, options:{...options}, quantity, editing:!!editing, startStep:editing?.adminView?'summary':editing?'design':undefined,
-        view: editing?.adminView ? {exported: editing.exported, label: `תצוגת ניהול · הזמנה ${editing.adminView.number ? '#' + editing.adminView.number : editing.adminView.id}`} : null,
+        view: editing?.adminView ? {exported: editing.exported, label: viewTitle(editing.adminView), note: editing.adminView.shared ? 'כך נראה העיצוב באתר. אפשר לעבור בין השלבים; שום שינוי לא נשמר.' : ''} : null,
         state: (params.get('photo')==='last'||params.has('name'))&&!editing ? null : editing?.editorState || draft?.state || null,
         seedText: !editing ? (params.get('name')||'').trim().slice(0,40) : '',
         // photos stay available for the next product, and "your photo on…" opens with the same photo
-        recentPhotos: ()=>read('photos',[]), seedPhoto: params.get('photo')==='last'&&!editing ? read('photos',[])[0] : null,
+        recentPhotos: ()=>editing?.adminView?[]:read('photos',[]), seedPhoto: params.get('photo')==='last'&&!editing ? read('photos',[])[0] : null,
         rememberPhoto: ph=>{if(editing?.adminView)return;try{write('photos',[ph,...read('photos',[]).filter(x=>x?.ref?.id!==ph.ref.id)].slice(0,12));}catch{}},
         photoProducts: current=>['glass-wall','clock-glass-round','crystal-heart','bottle-steel','mdf-block','magic-mirror','insta-board','mug-classic','teddy','pillow-square','acrylic-photo','button-pin'].map(currentProduct).filter(x=>x&&x.category!==current.category&&x.id!==current.id).slice(0,4),
         fileUrl, currency, pricing:PRICING, toast, productById:currentProduct, related:related(),
@@ -2219,7 +2226,7 @@
     // Invalidate an old idempotency key whenever the request payload changes.
     const signature=JSON.stringify({cart,delivery,coupon});if(read('checkout-signature','')!==signature){write('checkout-key','');write('checkout-signature',signature);}
     document.body.dataset.page=page.replace('.html','');
-    if(!params.has('admin-order')){track('visit');if(page==='product.html'&&params.get('id'))track('product',params.get('id'));if(page==='checkout.html')track('checkout');}
+    if(!params.has('admin-order')&&!params.has('shared-view')){track('visit');if(page==='product.html'&&params.get('id'))track('product',params.get('id'));if(page==='checkout.html')track('checkout');}
     // on phones the floating buttons step aside while someone is typing
     document.addEventListener('focusin',e=>{if(e.target.matches('input:not([type=checkbox]):not([type=radio]),textarea,select'))document.body.classList.add('is-typing');});document.addEventListener('focusout',()=>document.body.classList.remove('is-typing'));
     menuDetails();

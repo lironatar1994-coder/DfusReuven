@@ -1022,7 +1022,25 @@
   /* "כך הלקוח ראה": the product page on the site, opened on this line as the customer left it (store.js adminViewPage).
      A product the site no longer has (removed from the catalog) has nothing to open. */
   const orderViewUrl = (order, line) => `/product.html?${new URLSearchParams({id: order.items[line].productId, 'admin-order': order.id, 'admin-line': line})}`;
-  const viewAsLink = (order, item, line) => products[item.productId] || isPrint(item) ? `<a class="btn btn--sm view-as" href="${escape(orderViewUrl(order, line))}" target="_blank" rel="noopener">${icon('external')}כך הלקוח ראה את זה באתר</a>` : '';
+  /* …and the same view for someone outside the admin: a share link per line (server.mjs SHARE_DAYS), sent from the
+     phone's share sheet or copied, shown under the line while it is open, and closed from here */
+  const openShares = (order, line) => (order.viewShares || []).filter(s => s.line === line && !s.revokedAt && new Date(s.expiresAt) > new Date());
+  const shareDate = iso => new Date(iso).toLocaleDateString('he-IL', {day: 'numeric', month: 'numeric'});
+  const viewAsLink = (order, item, line) => !(products[item.productId] || isPrint(item)) ? '' : `<div class="view-as-row"><a class="btn btn--sm view-as" href="${escape(orderViewUrl(order, line))}" target="_blank" rel="noopener">${icon('external')}כך הלקוח ראה את זה באתר</a><button class="btn btn--sm" type="button" data-share-line="${line}">${icon('share')}שיתוף קישור</button></div>${openShares(order, line).map(s => `<p class="share-open">${icon('share')}<span>קישור לצפייה פעיל עד ${shareDate(s.expiresAt)}</span><button class="link" type="button" data-share-copy="${escape(s.token)}">העתקה</button><button class="link link--danger" type="button" data-share-close="${escape(s.token)}">סגירת הקישור</button></p>`).join('')}`;
+  document.addEventListener('click', async event => {
+    const b = event.target.closest('[data-share-line], [data-share-copy], [data-share-close]'); if (!b || !openId) return;
+    const order = data.orders.find(o => o.id === openId); if (!order) return;
+    const update = entry => { data.orders = data.orders.map(o => o.id === entry.id ? entry : o); if (openId === entry.id) openOrder(entry); };
+    b.disabled = true;
+    try {
+      if (b.dataset.shareClose) { update((await api('/api/admin/orders/unshare', {id: order.id, token: b.dataset.shareClose})).entry); toast('הקישור נסגר. מי שינסה לפתוח אותו יראה שהוא כבר לא פעיל'); return; }
+      let url = b.dataset.shareCopy ? `${location.origin}/v/${b.dataset.shareCopy}` : '', line = Number(b.dataset.shareLine);
+      if (!url) { const result = await api('/api/admin/orders/share', {id: order.id, line}); update(result.entry); url = result.share.url; }
+      if (!b.dataset.shareCopy && navigator.share) { try { await navigator.share({title: `העיצוב: ${order.items[line]?.name || ''} · דפוס ראובן`, url}); return; } catch (error) { if (error.name === 'AbortError') return; } }
+      toast(await copyText(url) ? 'הקישור הועתק. הוא פתוח לצפייה בלבד, 14 יום' : url);
+    } catch (error) { toast(error.message || 'לא ניתן ליצור קישור', true); }
+    finally { b.disabled = false; }
+  });
   function openOrder(order) {
     openId = order.id;
     const options = item => [item.sku ? `מק״ט ${escape(item.sku)}` : '', ...(isPrint(item) ? printOptions(item).map(bidi) : [escape(item.options?.color || ''), bidi(item.options?.sizeLabel || '')])].filter(Boolean).join(' · ');

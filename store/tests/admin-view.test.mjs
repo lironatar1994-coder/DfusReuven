@@ -59,7 +59,8 @@ test('the product page and the designer still carry the admin view', () => {
   assert.match(store, /const printStateOf = item =>/, 'print lines: the print editor state rebuilt from order.items[n].print');
   assert.match(store, /if \(editing\?\.adminView\) return toast\(/, 'a print line in the view never reaches the cart');
   assert.match(store, /if\(editing\?\.adminView\)throw new Error\(/, 'a gift line in the view never reaches the cart');
-  assert.match(store, /if\(!params\.has\('admin-order'\)\)\{track\('visit'\)/, 'the admin is not counted as a visit');
+  assert.match(store, /if\(!params\.has\('admin-order'\)&&!params\.has\('shared-view'\)\)\{track\('visit'\)/, 'neither the admin nor a share link counts as a visit');
+  assert.match(store, /const sharedView = params\.get\('shared-view'\)/, 'store.js reads ?shared-view (a share link)');
   assert.match(designer, /const viewOnly = !!config\.view;/);
   assert.match(designer, /exported = config\.view\.exported/, "the summary starts from the customer's own print file");
   assert.match(admin, /'admin-order': order\.id, 'admin-line': line/, 'admin.js links each order line to the view');

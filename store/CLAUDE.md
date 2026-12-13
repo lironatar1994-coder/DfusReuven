@@ -17,7 +17,12 @@ designer.js; `GET /api/admin/orders/view` in server.mjs; `viewAsLink` in admin.j
 no cart, no draft, no upload, no visit counted. If the stored shape of `design` or `print` changes, the rebuild
 functions must handle it, and must still read orders saved in the old shape.
 
-After such a change: run `npm test` (`tests/admin-view.test.mjs`), then open a flat gift, a mug and a print product
+The same view opens for outsiders through a share link (`/v/<link>` → `?shared-view=`, `sharedLine`/`shareByToken` in
+server.mjs, README "קישור שיתוף לעיצוב"). It must never carry the customer's details, other lines or the shop's files, and its
+files open only through the link (`/v/<link>/file/<id>`), so closing the link closes them. A new file field in an order line
+is mapped through the link automatically; a new field with personal data must be removed in `sharedLine`.
+
+After such a change: run `npm test` (`tests/admin-view.test.mjs`, `tests/share-view.test.mjs`), then open a flat gift, a mug and a print product
 from an order in the admin locally, and compare each with the designer's summary.
 
 ## Working here

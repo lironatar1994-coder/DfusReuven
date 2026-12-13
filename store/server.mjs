@@ -81,7 +81,7 @@ const whoNow = () => requestContext.getStore()?.user || null;
 function capabilityOf(p) {
   if (/^\/api\/admin\/(?:me|people|alerts|push(?:\/subscribe|\/unsubscribe|\/prefs)?|logout|qr)$/.test(p)) return 'any';
   if (/^\/api\/admin\/requests$/.test(p)) return ['orders', 'customers'];
-  if (/^\/api\/admin\/orders\/view$/.test(p)) return ['orders', 'designs'];
+  if (/^\/api\/admin\/orders\/(?:view|share|unshare)$/.test(p)) return ['orders', 'designs'];
   if (/^\/api\/admin\/(?:orders\/(?:status|note|note-delete|paid|test|create|preview|print-extra|assign)|contacts\/(?:status|note|note-delete)|legacy\/.+)$/.test(p)) return ['orders'];
   if (/^\/api\/admin\/customers$/.test(p)) return ['orders', 'customers'];
   if (/^\/api\/admin\/designs(?:\/.+)?$/.test(p)) return ['designs'];
@@ -154,6 +154,31 @@ function notify(flag, build, alert = null) {
 // and the customer, when the order has an email
 const notifyCustomer = (order, build) => { if (order.customer?.email) notify('customers', build); };
 const adminUser = () => whoNow()?.name || process.env.ADMIN_USER || 'admin';
+/* A link to one order line's design for someone outside the admin (README, "קישור שיתוף לעיצוב"): /v/<link> opens the
+   product page read-only, like the admin's "כך הלקוח ראה". 48 random hex characters, one line only, open for SHARE_DAYS
+   and closed from the order at any time; once closed or expired, its page, its data and its files all stop. It carries
+   nothing about the customer (name, phone, address, the guests' addresses) and none of the shop's own files, and the
+   photos open through the link itself, never with their /files tokens, so closing the link closes them too. */
+const SHARE_DAYS = 14;
+const shareOpen = (s, now = new Date()) => !!s && !s.revokedAt && new Date(s.expiresAt) > now;
+function shareByToken(link) {
+  if (!/^[0-9a-f]{48}$/.test(link || '')) return null;
+  for (const order of Object.values(state.orders)) for (const share of order.viewShares || [])
+    if (share.token === link) return shareOpen(share) && order.items[share.line] ? {order, share} : null;
+  return null;
+}
+function sharedLine({order, share}) {
+  const files = new Map(), item = structuredClone(order.items[share.line]);
+  delete item.print?.extras; delete item.print?.addresses; delete item.print?.addressCount;
+  // every file in the line (photos, the approved print file, a logo) becomes a file of the link
+  const swap = value => {
+    if (Array.isArray(value)) return value.map(swap);
+    if (!value || typeof value !== 'object') return value;
+    if (typeof value.id === 'string' && typeof value.token === 'string') { files.set(value.id, value); return {id: value.id, name: value.name, type: value.type, url: `/v/${share.token}/file/${value.id}`}; }
+    return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, swap(v)]));
+  };
+  return {files, view: {shared: true, number: order.number || null, line: 0, count: 1, expiresAt: share.expiresAt, item: swap(item), lines: [{productId: item.productId, name: item.name}]}};
+}
 const researchFile = path.join(ROOT,'pricing-research.json');
 const categories = loadBrowserList(path.join(ROOT,'assets/js/categories.js'),'DR_CATEGORIES');
 const occasions = loadBrowserList(path.join(ROOT,'assets/js/occasions.js'),'DR_OCCASIONS');
@@ -167,7 +192,7 @@ const orderedUnits = () => { const units = {}; for (const o of realOrders()) if 
 // the customer's view of an order: no internal notes and no status history (who moved it, the shop or a supplier, stays inside)
 // a design task goes out with its private link and the hours, not its inner history
 // what the customer's own pages get: no internal notes, no admin user names, nothing about suppliers or test marks
-const forCustomer = ({notes, history, designs, shippedBy, shippedMailDue, createdBy, test, source, paid, ...order}) => ({...order, paid: !!paid, ...(designs?.length ? {designs: designs.map(d => ({line: d.line, status: d.status, token: d.token, hours: d.hours, cost: designCost(d)}))} : {})});
+const forCustomer = ({notes, history, designs, shippedBy, shippedMailDue, createdBy, test, source, paid, viewShares, ...order}) => ({...order, paid: !!paid, ...(designs?.length ? {designs: designs.map(d => ({line: d.line, status: d.status, token: d.token, hours: d.hours, cost: designCost(d)}))} : {})});
 const productsAdmin = () => { const units = orderedUnits(); return {revision:settings.revision,updatedAt:settings.updatedAt,history:settings.history(300),
   products:allProducts().map(p=>({id:p.id,sku:p.sku||'',name:p.name,category:p.category,subtype:p.subtype||'',image:p.image,description:p.description,price:p.price,sizes:p.kind==='print'?(p.print.groups.find(g=>g.id==='size')?.choices.length||0):(p.sizes||[]).length,colors:p.kind==='print'?(p.print.palette||[]).length:p.colors.length,catalogBadge:p.badge||'',badge:settings.badgeOf(p),hidden:settings.isHidden(p.id),design:p.design!==false,kind:p.kind||'',ordered:units[p.id]||{units:0,orders:0},edited:productEdits.edited(p.id),copiedFrom:p.copiedFrom||''}))}; };
 // Items ordered per product in the last N days (cancelled left out): what the supplier coverage is measured against.
@@ -476,6 +501,8 @@ function describe(p, raw, value) {
   if (p === '/api/admin/contacts/status') return {what: `בקשת הצעת מחיר: ${STATUS_NAME[raw.status] || raw.status}`, ref: raw.id};
   if (/\/(orders|contacts)\/note$/.test(p)) return {what: 'הערה', ref: p.includes('orders') ? order(raw.id) : raw.id};
   if (/\/(orders|contacts)\/note-delete$/.test(p)) return {what: 'מחיקת הערה', ref: p.includes('orders') ? order(raw.id) : raw.id};
+  if (p === '/api/admin/orders/share') return {what: `קישור שיתוף לעיצוב (פריט ${Number(raw.line) + 1})`, ref: order(raw.id)};
+  if (p === '/api/admin/orders/unshare') return {what: 'סגירת קישור שיתוף לעיצוב', ref: order(raw.id)};
   if (p === '/api/admin/orders/paid') return {what: raw.paid ? 'סומן ששולם' : 'בוטל סימון התשלום', ref: order(raw.id)};
   if (p === '/api/admin/orders/assign') return {what: raw.to ? `שיוך ל${team.people().find(x => x.username === raw.to)?.name || raw.to}` : 'ביטול שיוך', ref: order(raw.id)};
   if (p === '/api/admin/orders/test') return {what: raw.test ? 'סומנה כהזמנת בדיקה' : 'בוטל סימון הבדיקה', ref: order(raw.id)};
@@ -753,6 +780,22 @@ async function handle(req, res) {
           if (push.count) push.notify({kind: 'orders', count: waitingCount(), ...m}, {filter: s => s.user === to.username || (!s.user && to.username === process.env.ADMIN_USER)}).catch(() => {});
         }
         return json(res,{ok:true,entry:order});
+      }
+      // a share link to one line's design (SHARE_DAYS), or closing one; an open link for the same line is given again
+      if (pathname==='/api/admin/orders/share' || pathname==='/api/admin/orders/unshare') {
+        const order = typeof raw.id==='string' && Object.hasOwn(state.orders,raw.id) ? state.orders[raw.id] : null;
+        if (!order) throw new StoreError('ההזמנה לא נמצאה',404);
+        const now = new Date(); order.viewShares = order.viewShares || [];
+        if (pathname.endsWith('/unshare')) {
+          const share = order.viewShares.find(s => s.token === raw.token && !s.revokedAt);
+          if (!share) throw new StoreError('הקישור כבר סגור',404);
+          Object.assign(share, {revokedAt: now.toISOString(), revokedBy: adminUser()}); order.updatedAt = now.toISOString(); save();
+          return json(res,{ok:true,entry:order});
+        }
+        if (!Number.isInteger(raw.line) || !order.items[raw.line]) throw new StoreError('הפריט לא נמצא בהזמנה',404);
+        let share = order.viewShares.find(s => s.line === raw.line && shareOpen(s, now));
+        if (!share) { share = {token: token(), line: raw.line, createdAt: now.toISOString(), expiresAt: new Date(now.getTime() + SHARE_DAYS * 864e5).toISOString(), by: adminUser()}; order.viewShares.push(share); order.updatedAt = now.toISOString(); save(); }
+        return json(res,{ok:true,entry:order,share:{...share,url:`${publicUrl}/v/${share.token}`}});
       }
       // a test order: out of the lists, counts and reports, and never sent to a supplier on its own; reversible
       if (pathname==='/api/admin/orders/test') {
@@ -1184,6 +1227,9 @@ async function handle(req, res) {
     if (cartGet) return json(res, drafts.getCart(cartGet[1]));
     const proofGet = pathname.match(/^\/api\/proof\/([0-9a-f]{48})$/);
     if (proofGet) { const {order, design} = designByToken(Object.values(state.orders), proofGet[1]); return json(res, proofView(order, design, business)); }
+    // a share link's line, for the product page (store.js adminViewPage with ?shared-view=)
+    const viewGet = pathname.match(/^\/api\/view\/([0-9a-f]{48})$/);
+    if (viewGet) { rate(req,'view',60); const found = shareByToken(viewGet[1]); if (!found) throw new StoreError('הקישור הזה כבר לא פעיל. בקשו מדפוס ראובן קישור חדש',404); return json(res,sharedLine(found).view); }
     /* "כך הלקוח ראה": one line of an order, for the product page to open exactly as the customer left it (store.js
        adminView). Only what that page needs: the line itself (its files carry their own tokens), not the customer's details. */
     if (pathname==='/api/admin/orders/view') {
@@ -1205,7 +1251,7 @@ async function handle(req, res) {
       res.writeHead(200,{'Content-Type':'application/octet-stream','Content-Disposition':`attachment; filename*=UTF-8''${encodeURIComponent(attachment.original||match[2])}`,'Cache-Control':'no-store'});
       return fs.createReadStream(target).pipe(res);
     }
-    if (pathname==='/robots.txt') {res.writeHead(200,{'Content-Type':'text/plain; charset=utf-8'});return res.end(`User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api/\nDisallow: /files/\nDisallow: /proof/\nDisallow: /orders.html\nDisallow: /checkout.html\nDisallow: /cart.html\nDisallow: /favorites.html\nSitemap: ${publicUrl}/sitemap.xml\n`);}
+    if (pathname==='/robots.txt') {res.writeHead(200,{'Content-Type':'text/plain; charset=utf-8'});return res.end(`User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api/\nDisallow: /files/\nDisallow: /proof/\nDisallow: /v/\nDisallow: /orders.html\nDisallow: /checkout.html\nDisallow: /cart.html\nDisallow: /favorites.html\nSitemap: ${publicUrl}/sitemap.xml\n`);}
     // the product feed for Google Merchant Center (Shopping): every product at its "from" price
     if (pathname==='/merchant-feed.xml') {
       const x = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
@@ -1247,6 +1293,19 @@ async function handle(req, res) {
       if (portalPage[2]==='portal.js') return send(res,200,{...headers,'Content-Type':MIME['.js']},staticText(path.join(ROOT,'assets','js','portal.js')));
       if (portalPage[2]==='admin.css') return send(res,200,{...headers,'Content-Type':MIME['.css']},staticText(path.join(ROOT,'assets','css','admin.css')));
       return send(res,200,{...headers,'Content-Type':MIME['.html']},fs.readFileSync(path.join(ROOT,'supplier.html'),'utf8').replace('/assets/css/admin.css',`/supplier/${portalPage[1]}/admin.css`).replace('/assets/js/portal.js',`/supplier/${portalPage[1]}/portal.js`));
+    }
+    // a share link: /v/<link> goes to the product page in its read-only view; /v/<link>/file/<id> is one of that line's files
+    const sharePage = pathname.match(/^\/v\/([0-9a-f]{48})(?:\/file\/([0-9a-f]{48}))?$/);
+    if (sharePage) {
+      rate(req,'view',120);
+      const found = shareByToken(sharePage[1]); if (!found) return notFound();
+      const headers = {'Cache-Control':'private, no-store','X-Robots-Tag':'noindex, nofollow'};
+      if (sharePage[2]) {
+        const file = sharedLine(found).files.get(sharePage[2]), saved = file && Object.hasOwn(state.uploads, file.id) ? state.uploads[file.id] : null;
+        if (!saved || saved.token !== file.token) return notFound();
+        res.writeHead(200,{...headers,'Content-Type':saved.type}); return fs.createReadStream(path.join(storage.folder,'uploads',file.id)).pipe(res);
+      }
+      res.writeHead(302,{...headers,Location:`/product.html?${new URLSearchParams({id: found.order.items[found.share.line].productId, 'shared-view': sharePage[1]})}`}); return res.end();
     }
     // the customer's design page: the same page for every design, filled from /api/proof/<link>
     const proofPage = pathname.match(/^\/proof\/([0-9a-f]{48})$/);
