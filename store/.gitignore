@@ -1,5 +1,0 @@
-# local test server (scripts/dev.mjs): its data and its test admin
-/.dev-data/
-/.dev-admin.env
-/data/
-/.deployment/

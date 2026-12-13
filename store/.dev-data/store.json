@@ -1,0 +1,343 @@
+{
+  "uploads": {
+    "3d281ea5a20321d0c0813418c8e1c705cfc8b3184098fe6a": {
+      "name": "1001011948.jpg",
+      "type": "image/jpeg",
+      "bytes": 125852,
+      "token": "f45bf208b01ecd3540e15a83cb8a5a98dc2f96c698d40a40",
+      "createdAt": "2026-12-13T15:57:08.146Z"
+    },
+    "b69f92f707601a17d5c6e7c0b4ad2d2b5bd50957d3ded3ad": {
+      "name": "עיצוב-8677.jpg",
+      "type": "image/jpeg",
+      "bytes": 130972,
+      "token": "1c04e4a4b6bba930b271c404cea3d6051eac8a4a1474b190",
+      "createdAt": "2026-12-13T15:57:24.328Z"
+    },
+    "6dec392e3ff628dacc00adbb8aec0bcadab74bd43bf21319": {
+      "name": "wedding-invitations-חזית.jpg",
+      "type": "image/jpeg",
+      "bytes": 116594,
+      "token": "562a85dd82e151dee88657a8959f0b101463d7348f3bf7d9",
+      "createdAt": "2026-12-13T15:58:03.634Z"
+    },
+    "143c984f3add94d40aa8e8275be0256c536dfae64ce523d7": {
+      "name": "wedding-invitations-גב.jpg",
+      "type": "image/jpeg",
+      "bytes": 98284,
+      "token": "8f99782dfe2b3978ca30a2a52b0862c5cb3da63cfa8835d0",
+      "createdAt": "2026-12-13T15:58:04.648Z"
+    },
+    "81d34fc4b20c1fed15e9b76a6a6f37846e73e1d7984a5f07": {
+      "name": "mug.jpg",
+      "type": "image/jpeg",
+      "bytes": 125852,
+      "token": "4baf7e03d82dd86e1d2b48fa2008c6cc0788f396c60a1c1b",
+      "createdAt": "2026-12-13T16:07:45.406Z"
+    },
+    "c9ff62ad2e56938e4f3339812a36953fdb0d5d473efc9434": {
+      "name": "עיצוב-8501.jpg",
+      "type": "image/jpeg",
+      "bytes": 271960,
+      "token": "f2230d9ec24da845ab83e9fcec5ff201d603003475d775f9",
+      "createdAt": "2026-12-13T16:07:51.649Z"
+    }
+  },
+  "orders": {
+    "DR-MXM12WGY-4F6368": {
+      "id": "DR-MXM12WGY-4F6368",
+      "number": 101,
+      "token": "b622b3fedf62ddb7392228eb8158724faf90c7e4935e6171",
+      "idempotencyKey": "c3921786-54df-48c2-bf5d-3d8e193dc727",
+      "createdAt": "2026-12-13T15:58:18.082Z",
+      "status": "request_saved",
+      "paid": false,
+      "customer": {
+        "name": "לקוחת בדיקה",
+        "phone": "050-0000000",
+        "email": "",
+        "address": "רחוב בדיקה 1, בני ברק",
+        "city": "בני ברק",
+        "notes": "",
+        "neededBy": "2026-12-16"
+      },
+      "items": [
+        {
+          "productId": "luggage-tag",
+          "sku": "8677",
+          "name": "תג מזוודה מעור",
+          "image": "assets/products/luggage-tag.jpg",
+          "quantity": 5,
+          "options": {
+            "color": "חום כהה",
+            "size": "",
+            "sizeLabel": "",
+            "layout": "cover"
+          },
+          "text": "בשבילי נברא העולם",
+          "files": [
+            {
+              "id": "3d281ea5a20321d0c0813418c8e1c705cfc8b3184098fe6a",
+              "token": "f45bf208b01ecd3540e15a83cb8a5a98dc2f96c698d40a40",
+              "name": "1001011948.jpg",
+              "type": "image/jpeg"
+            }
+          ],
+          "design": {
+            "v": 1,
+            "preview": {
+              "id": "b69f92f707601a17d5c6e7c0b4ad2d2b5bd50957d3ded3ad",
+              "token": "1c04e4a4b6bba930b271c404cea3d6051eac8a4a1474b190",
+              "name": "עיצוב-8677.jpg",
+              "type": "image/jpeg"
+            },
+            "print": {
+              "w": 11.5,
+              "h": 6,
+              "shape": "rect",
+              "turned": false
+            },
+            "layout": 1,
+            "bg": "#FFFFFF",
+            "cells": [
+              {
+                "file": 0,
+                "x": 0,
+                "y": 0,
+                "zoom": 1,
+                "fit": "fill",
+                "rotate": 0
+              }
+            ],
+            "texts": [
+              {
+                "text": "בשבילי נברא העולם",
+                "font": "rubik",
+                "color": "#FFFFFF",
+                "size": 0.16,
+                "x": 0.5,
+                "y": 0.82,
+                "effect": "shadow"
+              }
+            ]
+          },
+          "listPrice": 39,
+          "quantityDiscount": 5,
+          "price": 37,
+          "total": 185
+        },
+        {
+          "productId": "wedding-invitations",
+          "kind": "print",
+          "sku": "8003",
+          "name": "הזמנות לחתונה",
+          "image": "assets/print/wedding-invitations.webp",
+          "quantity": 200,
+          "options": {
+            "wording": "classic",
+            "wordingLabel": "נוסח כללי",
+            "size": "12x18",
+            "sizeLabel": "12×18 ס״מ",
+            "paper": "matte",
+            "paperLabel": "כרומו מט 300",
+            "envelope": "white",
+            "envelopeLabel": "מעטפה לבנה",
+            "color": "",
+            "layout": "contain"
+          },
+          "text": "",
+          "files": [
+            {
+              "id": "6dec392e3ff628dacc00adbb8aec0bcadab74bd43bf21319",
+              "token": "562a85dd82e151dee88657a8959f0b101463d7348f3bf7d9",
+              "name": "wedding-invitations-חזית.jpg",
+              "type": "image/jpeg"
+            },
+            {
+              "id": "143c984f3add94d40aa8e8275be0256c536dfae64ce523d7",
+              "token": "8f99782dfe2b3978ca30a2a52b0862c5cb3da63cfa8835d0",
+              "name": "wedding-invitations-גב.jpg",
+              "type": "image/jpeg"
+            }
+          ],
+          "print": {
+            "method": "template",
+            "template": "classic",
+            "color": "#A8844F",
+            "fields": {
+              "bsd": "1",
+              "invite": "שמחים להזמינכם לחתונת ילדינו",
+              "names": "נועה ויוסף",
+              "date": "2029-04-04",
+              "greg": "1",
+              "venue": "אולמי הגן",
+              "verse": "קול ששון וקול שמחה, קול חתן וקול כלה"
+            }
+          },
+          "listPrice": 1.7,
+          "quantityDiscount": 0,
+          "price": 1.7,
+          "total": 340
+        }
+      ],
+      "subtotal": 525,
+      "discount": 0,
+      "delivery": "standard",
+      "shipping": 0,
+      "coupon": "",
+      "total": 525,
+      "currency": "ILS",
+      "estimated": true,
+      "viewShares": [
+        {
+          "token": "bce9c4355d8028d7ee3f4b37fdf6b88b32502b61a60fa799",
+          "line": 0,
+          "createdAt": "2026-12-13T16:26:33.391Z",
+          "expiresAt": "2026-12-27T16:26:33.391Z",
+          "by": "dev",
+          "revokedAt": "2026-12-13T16:27:04.137Z",
+          "revokedBy": "dev"
+        }
+      ],
+      "updatedAt": "2026-12-13T16:43:06.079Z"
+    },
+    "DR-MXM1FEJF-746D0A": {
+      "id": "DR-MXM1FEJF-746D0A",
+      "number": 102,
+      "token": "e5fd6c0bd14d701165a1a354e7c94769fda1903bcbde3105",
+      "idempotencyKey": "2dae3ba1-d744-4725-9b4e-ce3e018b8a4d",
+      "createdAt": "2026-12-13T16:08:01.372Z",
+      "status": "request_saved",
+      "paid": false,
+      "customer": {
+        "name": "בדיקה ספל",
+        "phone": "050-0000001",
+        "email": "",
+        "address": "",
+        "notes": ""
+      },
+      "items": [
+        {
+          "productId": "mug-classic",
+          "sku": "8501",
+          "name": "ספל לבן קלאסי",
+          "image": "assets/products/mug-classic.jpg",
+          "quantity": 1,
+          "options": {
+            "color": "לבן",
+            "size": "",
+            "sizeLabel": "",
+            "layout": "cover"
+          },
+          "text": "לסבתא באהבה",
+          "files": [
+            {
+              "id": "81d34fc4b20c1fed15e9b76a6a6f37846e73e1d7984a5f07",
+              "token": "4baf7e03d82dd86e1d2b48fa2008c6cc0788f396c60a1c1b",
+              "name": "mug.jpg",
+              "type": "image/jpeg"
+            }
+          ],
+          "design": {
+            "v": 1,
+            "preview": {
+              "id": "c9ff62ad2e56938e4f3339812a36953fdb0d5d473efc9434",
+              "token": "f2230d9ec24da845ab83e9fcec5ff201d603003475d775f9",
+              "name": "עיצוב-8501.jpg",
+              "type": "image/jpeg"
+            },
+            "print": {
+              "w": 20,
+              "h": 9.5,
+              "shape": "rect",
+              "turned": false
+            },
+            "layout": 1,
+            "bg": "#FFFFFF",
+            "cells": [
+              {
+                "file": 0,
+                "x": 0,
+                "y": 0,
+                "zoom": 1,
+                "fit": "fill",
+                "rotate": 0
+              }
+            ],
+            "texts": [
+              {
+                "text": "לסבתא באהבה",
+                "font": "rubik",
+                "color": "#FFFFFF",
+                "size": 0.16,
+                "x": 0.5,
+                "y": 0.82,
+                "effect": "shadow"
+              }
+            ]
+          },
+          "listPrice": 49,
+          "quantityDiscount": 0,
+          "price": 49,
+          "total": 49
+        }
+      ],
+      "subtotal": 49,
+      "discount": 0,
+      "delivery": "pickup",
+      "shipping": 0,
+      "coupon": "",
+      "total": 49,
+      "currency": "ILS",
+      "estimated": true
+    },
+    "DR-MXM1L5MS-351B4C": {
+      "id": "DR-MXM1L5MS-351B4C",
+      "number": 103,
+      "token": "c5b946524cbba51ad5462da326edb4714eb8f1e6dc59ee6a",
+      "idempotencyKey": "278f7e66-ab6d-4eb7-b350-a0bc858d9a03",
+      "createdAt": "2026-12-13T16:12:29.764Z",
+      "status": "request_saved",
+      "paid": false,
+      "customer": {
+        "name": "בדיקה תודה",
+        "phone": "050-0000002",
+        "email": "",
+        "address": "",
+        "notes": "",
+        "neededBy": "2026-12-16"
+      },
+      "items": [
+        {
+          "productId": "mug-gift-box",
+          "sku": "9431",
+          "name": "קופסת מתנה לספל",
+          "image": "assets/products/mug-gift-box.jpg",
+          "quantity": 1,
+          "options": {
+            "color": "לבן",
+            "size": "",
+            "sizeLabel": "",
+            "layout": "cover"
+          },
+          "text": "",
+          "files": [],
+          "listPrice": 9,
+          "quantityDiscount": 0,
+          "price": 9,
+          "total": 9
+        }
+      ],
+      "subtotal": 9,
+      "discount": 0,
+      "delivery": "pickup",
+      "shipping": 0,
+      "coupon": "",
+      "total": 9,
+      "currency": "ILS",
+      "estimated": true
+    }
+  },
+  "contacts": {},
+  "subscriptions": {}
+}

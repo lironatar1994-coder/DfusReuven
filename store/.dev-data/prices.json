@@ -1,0 +1,6941 @@
+{
+ "revision": 1,
+ "updatedAt": "2026-12-13T15:56:39.129Z",
+ "products": {
+  "mug-classic": {
+   "price": 49,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 30
+    },
+    {
+     "min": 100,
+     "off": 40
+    },
+    {
+     "min": 250,
+     "off": 50
+    }
+   ],
+   "minQty": 1
+  },
+  "mug-glitter": {
+   "price": 55,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 30
+    },
+    {
+     "min": 100,
+     "off": 40
+    },
+    {
+     "min": 250,
+     "off": 50
+    }
+   ],
+   "minQty": 1
+  },
+  "mug-round": {
+   "price": 55,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 30
+    },
+    {
+     "min": 100,
+     "off": 40
+    },
+    {
+     "min": 250,
+     "off": 50
+    }
+   ],
+   "minQty": 1
+  },
+  "mug-enamel-look": {
+   "price": 55,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 30
+    },
+    {
+     "min": 100,
+     "off": 40
+    },
+    {
+     "min": 250,
+     "off": 50
+    }
+   ],
+   "minQty": 1
+  },
+  "mug-inner-color": {
+   "price": 55,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 30
+    },
+    {
+     "min": 100,
+     "off": 40
+    },
+    {
+     "min": 250,
+     "off": 50
+    }
+   ],
+   "minQty": 1
+  },
+  "mug-spoon": {
+   "price": 59,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 30
+    },
+    {
+     "min": 100,
+     "off": 40
+    },
+    {
+     "min": 250,
+     "off": 50
+    }
+   ],
+   "minQty": 1
+  },
+  "mug-neon": {
+   "price": 55,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 30
+    },
+    {
+     "min": 100,
+     "off": 40
+    },
+    {
+     "min": 250,
+     "off": 50
+    }
+   ],
+   "minQty": 1
+  },
+  "mug-silver-gold": {
+   "price": 55,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 30
+    },
+    {
+     "min": 100,
+     "off": 40
+    },
+    {
+     "min": 250,
+     "off": 50
+    }
+   ],
+   "minQty": 1
+  },
+  "mug-metallic": {
+   "price": 55,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 30
+    },
+    {
+     "min": 100,
+     "off": 40
+    },
+    {
+     "min": 250,
+     "off": 50
+    }
+   ],
+   "minQty": 1
+  },
+  "mug-gradient": {
+   "price": 55,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 30
+    },
+    {
+     "min": 100,
+     "off": 40
+    },
+    {
+     "min": 250,
+     "off": 50
+    }
+   ],
+   "minQty": 1
+  },
+  "mug-magic": {
+   "price": 59,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 30
+    },
+    {
+     "min": 100,
+     "off": 40
+    },
+    {
+     "min": 250,
+     "off": 50
+    }
+   ],
+   "minQty": 1
+  },
+  "mug-magic-heart": {
+   "price": 65,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 30
+    },
+    {
+     "min": 100,
+     "off": 40
+    },
+    {
+     "min": 250,
+     "off": 50
+    }
+   ],
+   "minQty": 1
+  },
+  "mug-uv": {
+   "price": 55,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 30
+    },
+    {
+     "min": 100,
+     "off": 40
+    },
+    {
+     "min": 250,
+     "off": 50
+    }
+   ],
+   "minQty": 1
+  },
+  "mug-latte": {
+   "price": 55,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 30
+    },
+    {
+     "min": 100,
+     "off": 40
+    },
+    {
+     "min": 250,
+     "off": 50
+    }
+   ],
+   "minQty": 1
+  },
+  "espresso-set": {
+   "price": 229,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    }
+   ],
+   "minQty": 1
+  },
+  "espresso-cup": {
+   "sizes": {
+    "s1": 45,
+    "s2": 49
+   },
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 30
+    },
+    {
+     "min": 100,
+     "off": 40
+    },
+    {
+     "min": 250,
+     "off": 50
+    }
+   ],
+   "minQty": 1
+  },
+  "enamel-mug": {
+   "price": 49,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    },
+    {
+     "min": 50,
+     "off": 20
+    },
+    {
+     "min": 100,
+     "off": 25
+    }
+   ],
+   "minQty": 1
+  },
+  "kids-plastic-mug": {
+   "price": 45,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 30
+    },
+    {
+     "min": 100,
+     "off": 40
+    },
+    {
+     "min": 250,
+     "off": 50
+    }
+   ],
+   "minQty": 1
+  },
+  "kids-cup": {
+   "price": 35,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 30
+    },
+    {
+     "min": 100,
+     "off": 40
+    },
+    {
+     "min": 250,
+     "off": 50
+    }
+   ],
+   "minQty": 1
+  },
+  "kids-small-mug": {
+   "price": 35,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 30
+    },
+    {
+     "min": 100,
+     "off": 40
+    },
+    {
+     "min": 250,
+     "off": 50
+    }
+   ],
+   "minQty": 1
+  },
+  "kids-cutlery": {
+   "sizes": {
+    "s1": 49,
+    "s2": 19,
+    "s3": 19,
+    "s4": 19
+   },
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 30
+    },
+    {
+     "min": 100,
+     "off": 40
+    },
+    {
+     "min": 250,
+     "off": 50
+    }
+   ],
+   "minQty": 1
+  },
+  "beer-glass": {
+   "price": 79,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    },
+    {
+     "min": 50,
+     "off": 20
+    },
+    {
+     "min": 100,
+     "off": 25
+    }
+   ],
+   "minQty": 1
+  },
+  "beer-stein": {
+   "price": 85,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    },
+    {
+     "min": 50,
+     "off": 20
+    },
+    {
+     "min": 100,
+     "off": 25
+    }
+   ],
+   "minQty": 1
+  },
+  "chaser": {
+   "price": 35,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 30
+    },
+    {
+     "min": 100,
+     "off": 40
+    },
+    {
+     "min": 250,
+     "off": 50
+    }
+   ],
+   "minQty": 1
+  },
+  "shot-glass": {
+   "price": 35,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 30
+    },
+    {
+     "min": 100,
+     "off": 40
+    },
+    {
+     "min": 250,
+     "off": 50
+    }
+   ],
+   "minQty": 1
+  },
+  "mug-bamboo-lid": {
+   "price": 25,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 30
+    },
+    {
+     "min": 100,
+     "off": 40
+    },
+    {
+     "min": 250,
+     "off": 50
+    }
+   ],
+   "minQty": 1
+  },
+  "mug-gift-box": {
+   "price": 9,
+   "tiers": [],
+   "minQty": 1
+  },
+  "bottle-alu-straw": {
+   "price": 69,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    },
+    {
+     "min": 50,
+     "off": 20
+    },
+    {
+     "min": 100,
+     "off": 25
+    }
+   ],
+   "minQty": 1
+  },
+  "bottle-alu-sport": {
+   "price": 65,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    },
+    {
+     "min": 50,
+     "off": 20
+    },
+    {
+     "min": 100,
+     "off": 25
+    }
+   ],
+   "minQty": 1
+  },
+  "bottle-steel": {
+   "price": 85,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    },
+    {
+     "min": 50,
+     "off": 20
+    },
+    {
+     "min": 100,
+     "off": 25
+    }
+   ],
+   "minQty": 1
+  },
+  "bottle-glitter": {
+   "price": 89,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    },
+    {
+     "min": 50,
+     "off": 20
+    },
+    {
+     "min": 100,
+     "off": 25
+    }
+   ],
+   "minQty": 1
+  },
+  "thermos-cup": {
+   "price": 109,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    },
+    {
+     "min": 50,
+     "off": 20
+    },
+    {
+     "min": 100,
+     "off": 25
+    }
+   ],
+   "minQty": 1
+  },
+  "thermos-slim": {
+   "price": 89,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    },
+    {
+     "min": 50,
+     "off": 20
+    },
+    {
+     "min": 100,
+     "off": 25
+    }
+   ],
+   "minQty": 1
+  },
+  "thermos-big": {
+   "price": 109,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    },
+    {
+     "min": 50,
+     "off": 20
+    },
+    {
+     "min": 100,
+     "off": 25
+    }
+   ],
+   "minQty": 1
+  },
+  "tumbler-straw": {
+   "price": 79,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    },
+    {
+     "min": 50,
+     "off": 20
+    },
+    {
+     "min": 100,
+     "off": 25
+    }
+   ],
+   "minQty": 1
+  },
+  "thermal-mug": {
+   "price": 79,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    },
+    {
+     "min": 50,
+     "off": 20
+    },
+    {
+     "min": 100,
+     "off": 25
+    }
+   ],
+   "minQty": 1
+  },
+  "travel-mug": {
+   "price": 85,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    },
+    {
+     "min": 50,
+     "off": 20
+    },
+    {
+     "min": 100,
+     "off": 25
+    }
+   ],
+   "minQty": 1
+  },
+  "wine-goblet": {
+   "price": 85,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    },
+    {
+     "min": 50,
+     "off": 20
+    },
+    {
+     "min": 100,
+     "off": 25
+    }
+   ],
+   "minQty": 1
+  },
+  "bottle-wide": {
+   "price": 69,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    },
+    {
+     "min": 50,
+     "off": 20
+    },
+    {
+     "min": 100,
+     "off": 25
+    }
+   ],
+   "minQty": 1
+  },
+  "challah-cover-round": {
+   "price": 69,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    },
+    {
+     "min": 50,
+     "off": 20
+    },
+    {
+     "min": 100,
+     "off": 25
+    }
+   ],
+   "minQty": 1
+  },
+  "challah-cover": {
+   "sizes": {
+    "s1": 69,
+    "s2": 59,
+    "s3": 89
+   },
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 30
+    },
+    {
+     "min": 100,
+     "off": 40
+    },
+    {
+     "min": 250,
+     "off": 50
+    }
+   ],
+   "minQty": 1
+  },
+  "kippah": {
+   "price": 15,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 30
+    },
+    {
+     "min": 100,
+     "off": 40
+    },
+    {
+     "min": 250,
+     "off": 50
+    }
+   ],
+   "minQty": 1
+  },
+  "wine-box": {
+   "price": 89,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    },
+    {
+     "min": 50,
+     "off": 20
+    },
+    {
+     "min": 100,
+     "off": 25
+    }
+   ],
+   "minQty": 1
+  },
+  "wine-bag": {
+   "price": 29,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 30
+    },
+    {
+     "min": 100,
+     "off": 40
+    },
+    {
+     "min": 250,
+     "off": 50
+    }
+   ],
+   "minQty": 1
+  },
+  "coaster-leather": {
+   "price": 25,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 30
+    },
+    {
+     "min": 100,
+     "off": 40
+    },
+    {
+     "min": 250,
+     "off": 50
+    }
+   ],
+   "minQty": 1
+  },
+  "coaster-leather-square": {
+   "price": 25,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 30
+    },
+    {
+     "min": 100,
+     "off": 40
+    },
+    {
+     "min": 250,
+     "off": 50
+    }
+   ],
+   "minQty": 1
+  },
+  "coaster-cork": {
+   "price": 19,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 30
+    },
+    {
+     "min": 100,
+     "off": 40
+    },
+    {
+     "min": 250,
+     "off": 50
+    }
+   ],
+   "minQty": 1
+  },
+  "coaster-wood": {
+   "sizes": {
+    "s1": 25,
+    "s2": 25
+   },
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 30
+    },
+    {
+     "min": 100,
+     "off": 40
+    },
+    {
+     "min": 250,
+     "off": 50
+    }
+   ],
+   "minQty": 1
+  },
+  "coaster-wood-round": {
+   "sizes": {
+    "s1": 25,
+    "s2": 25
+   },
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 30
+    },
+    {
+     "min": 100,
+     "off": 40
+    },
+    {
+     "min": 250,
+     "off": 50
+    }
+   ],
+   "minQty": 1
+  },
+  "coaster-linen": {
+   "price": 19,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 30
+    },
+    {
+     "min": 100,
+     "off": 40
+    },
+    {
+     "min": 250,
+     "off": 50
+    }
+   ],
+   "minQty": 1
+  },
+  "placemat": {
+   "price": 55,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 30
+    },
+    {
+     "min": 100,
+     "off": 40
+    },
+    {
+     "min": 250,
+     "off": 50
+    }
+   ],
+   "minQty": 1
+  },
+  "placemat-round": {
+   "price": 59,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 30
+    },
+    {
+     "min": 100,
+     "off": 40
+    },
+    {
+     "min": 250,
+     "off": 50
+    }
+   ],
+   "minQty": 1
+  },
+  "table-runner": {
+   "sizes": {
+    "s1": 89,
+    "s2": 59,
+    "s3": 79
+   },
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 30
+    },
+    {
+     "min": 100,
+     "off": 40
+    },
+    {
+     "min": 250,
+     "off": 50
+    }
+   ],
+   "minQty": 1
+  },
+  "apron": {
+   "sizes": {
+    "s1": 55,
+    "s2": 69
+   },
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 30
+    },
+    {
+     "min": 100,
+     "off": 40
+    },
+    {
+     "min": 250,
+     "off": 50
+    }
+   ],
+   "minQty": 1
+  },
+  "apron-canvas": {
+   "sizes": {
+    "s1": 69,
+    "s2": 89,
+    "s3": 99,
+    "s4": 79
+   },
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    },
+    {
+     "min": 50,
+     "off": 20
+    },
+    {
+     "min": 100,
+     "off": 25
+    }
+   ],
+   "minQty": 1
+  },
+  "apron-color": {
+   "price": 79,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    },
+    {
+     "min": 50,
+     "off": 20
+    },
+    {
+     "min": 100,
+     "off": 25
+    }
+   ],
+   "minQty": 1
+  },
+  "oven-mitt": {
+   "price": 49,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 30
+    },
+    {
+     "min": 100,
+     "off": 40
+    },
+    {
+     "min": 250,
+     "off": 50
+    }
+   ],
+   "minQty": 1
+  },
+  "pot-holder": {
+   "price": 35,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 30
+    },
+    {
+     "min": 100,
+     "off": 40
+    },
+    {
+     "min": 250,
+     "off": 50
+    }
+   ],
+   "minQty": 1
+  },
+  "bottle-opener-leather": {
+   "sizes": {
+    "s1": 39,
+    "s2": 45,
+    "s3": 49
+   },
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 30
+    },
+    {
+     "min": 100,
+     "off": 40
+    },
+    {
+     "min": 250,
+     "off": 50
+    }
+   ],
+   "minQty": 1
+  },
+  "bottle-opener-metal": {
+   "sizes": {
+    "s1": 45,
+    "s2": 45,
+    "s3": 49
+   },
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 30
+    },
+    {
+     "min": 100,
+     "off": 40
+    },
+    {
+     "min": 250,
+     "off": 50
+    }
+   ],
+   "minQty": 1
+  },
+  "cutting-board": {
+   "price": 89,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    },
+    {
+     "min": 50,
+     "off": 20
+    },
+    {
+     "min": 100,
+     "off": 25
+    }
+   ],
+   "minQty": 1
+  },
+  "cutting-board-round": {
+   "price": 99,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    },
+    {
+     "min": 50,
+     "off": 20
+    },
+    {
+     "min": 100,
+     "off": 25
+    }
+   ],
+   "minQty": 1
+  },
+  "lunch-box": {
+   "price": 59,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 30
+    },
+    {
+     "min": 100,
+     "off": 40
+    },
+    {
+     "min": 250,
+     "off": 50
+    }
+   ],
+   "minQty": 1
+  },
+  "glass-wall": {
+   "sizes": {
+    "s1": 159,
+    "s2": 229,
+    "s3": 299
+   },
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    }
+   ],
+   "minQty": 1
+  },
+  "glass-thick": {
+   "sizes": {
+    "s1": 129,
+    "s2": 159,
+    "s3": 189
+   },
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    },
+    {
+     "min": 50,
+     "off": 20
+    },
+    {
+     "min": 100,
+     "off": 25
+    }
+   ],
+   "minQty": 1
+  },
+  "glass-mirror-frame": {
+   "price": 129,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    },
+    {
+     "min": 50,
+     "off": 20
+    },
+    {
+     "min": 100,
+     "off": 25
+    }
+   ],
+   "minQty": 1
+  },
+  "glass-acrylic-stand": {
+   "sizes": {
+    "s1": 99,
+    "s2": 119
+   },
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    },
+    {
+     "min": 50,
+     "off": 20
+    },
+    {
+     "min": 100,
+     "off": 25
+    }
+   ],
+   "minQty": 1
+  },
+  "crystal-block": {
+   "sizes": {
+    "s1": 129,
+    "s2": 159,
+    "s3": 189
+   },
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    },
+    {
+     "min": 50,
+     "off": 20
+    },
+    {
+     "min": 100,
+     "off": 25
+    }
+   ],
+   "minQty": 1
+  },
+  "crystal-heart": {
+   "price": 149,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    },
+    {
+     "min": 50,
+     "off": 20
+    },
+    {
+     "min": 100,
+     "off": 25
+    }
+   ],
+   "minQty": 1
+  },
+  "crystal-rounded": {
+   "price": 139,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    },
+    {
+     "min": 50,
+     "off": 20
+    },
+    {
+     "min": 100,
+     "off": 25
+    }
+   ],
+   "minQty": 1
+  },
+  "glass-ornament": {
+   "price": 49,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 30
+    },
+    {
+     "min": 100,
+     "off": 40
+    },
+    {
+     "min": 250,
+     "off": 50
+    }
+   ],
+   "minQty": 1
+  },
+  "basalt-stone": {
+   "sizes": {
+    "s1": 89,
+    "s2": 99,
+    "s3": 119,
+    "s4": 129,
+    "s5": 159,
+    "s6": 149
+   },
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    },
+    {
+     "min": 50,
+     "off": 20
+    },
+    {
+     "min": 100,
+     "off": 25
+    }
+   ],
+   "minQty": 1
+  },
+  "acrylic-photo": {
+   "price": 109,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    },
+    {
+     "min": 50,
+     "off": 20
+    },
+    {
+     "min": 100,
+     "off": 25
+    }
+   ],
+   "minQty": 1
+  },
+  "acrylic-stand": {
+   "price": 89,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    },
+    {
+     "min": 50,
+     "off": 20
+    },
+    {
+     "min": 100,
+     "off": 25
+    }
+   ],
+   "minQty": 1
+  },
+  "mdf-block": {
+   "sizes": {
+    "s1": 49,
+    "s2": 59,
+    "s3": 69,
+    "s4": 89,
+    "s5": 109,
+    "s6": 129
+   },
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    },
+    {
+     "min": 50,
+     "off": 20
+    },
+    {
+     "min": 100,
+     "off": 25
+    }
+   ],
+   "minQty": 1
+  },
+  "wood-block-natural": {
+   "sizes": {
+    "s1": 119,
+    "s2": 139
+   },
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    },
+    {
+     "min": 50,
+     "off": 20
+    },
+    {
+     "min": 100,
+     "off": 25
+    }
+   ],
+   "minQty": 1
+  },
+  "block-stand": {
+   "price": 79,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    },
+    {
+     "min": 50,
+     "off": 20
+    },
+    {
+     "min": 100,
+     "off": 25
+    }
+   ],
+   "minQty": 1
+  },
+  "insta-kit": {
+   "price": 329,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    }
+   ],
+   "minQty": 1
+  },
+  "insta-board": {
+   "sizes": {
+    "s1": 99,
+    "s2": 179,
+    "s3": 199,
+    "s4": 349
+   },
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    }
+   ],
+   "minQty": 1
+  },
+  "wood-nickel-foot": {
+   "sizes": {
+    "s1": 55,
+    "s2": 69,
+    "s3": 69,
+    "s4": 79,
+    "s5": 99
+   },
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    },
+    {
+     "min": 50,
+     "off": 20
+    },
+    {
+     "min": 100,
+     "off": 25
+    }
+   ],
+   "minQty": 1
+  },
+  "wood-triptych": {
+   "price": 119,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    },
+    {
+     "min": 50,
+     "off": 20
+    },
+    {
+     "min": 100,
+     "off": 25
+    }
+   ],
+   "minQty": 1
+  },
+  "wood-cutout-word": {
+   "price": 69,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    },
+    {
+     "min": 50,
+     "off": 20
+    },
+    {
+     "min": 100,
+     "off": 25
+    }
+   ],
+   "minQty": 1
+  },
+  "oak-stand": {
+   "sizes": {
+    "s1": 79,
+    "s2": 109,
+    "s3": 129
+   },
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    },
+    {
+     "min": 50,
+     "off": 20
+    },
+    {
+     "min": 100,
+     "off": 25
+    }
+   ],
+   "minQty": 1
+  },
+  "love-frame": {
+   "price": 89,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    },
+    {
+     "min": 50,
+     "off": 20
+    },
+    {
+     "min": 100,
+     "off": 25
+    }
+   ],
+   "minQty": 1
+  },
+  "heart-mirror-frame": {
+   "price": 139,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    }
+   ],
+   "minQty": 1
+  },
+  "love-light-frame": {
+   "price": 139,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    },
+    {
+     "min": 50,
+     "off": 20
+    },
+    {
+     "min": 100,
+     "off": 25
+    }
+   ],
+   "minQty": 1
+  },
+  "letters": {
+   "price": 125,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    },
+    {
+     "min": 50,
+     "off": 20
+    },
+    {
+     "min": 100,
+     "off": 25
+    }
+   ],
+   "minQty": 1
+  },
+  "numbers": {
+   "price": 125,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    },
+    {
+     "min": 50,
+     "off": 20
+    },
+    {
+     "min": 100,
+     "off": 25
+    }
+   ],
+   "minQty": 1
+  },
+  "love-symbol": {
+   "price": 125,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    },
+    {
+     "min": 50,
+     "off": 20
+    },
+    {
+     "min": 100,
+     "off": 25
+    }
+   ],
+   "minQty": 1
+  },
+  "love-sign": {
+   "price": 149,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    },
+    {
+     "min": 50,
+     "off": 20
+    },
+    {
+     "min": 100,
+     "off": 25
+    }
+   ],
+   "minQty": 1
+  },
+  "leather-photo": {
+   "price": 89,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    },
+    {
+     "min": 50,
+     "off": 20
+    },
+    {
+     "min": 100,
+     "off": 25
+    }
+   ],
+   "minQty": 1
+  },
+  "clock-glass-round": {
+   "price": 169,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    },
+    {
+     "min": 50,
+     "off": 20
+    },
+    {
+     "min": 100,
+     "off": 25
+    }
+   ],
+   "minQty": 1
+  },
+  "clock-glass-desk": {
+   "price": 129,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    },
+    {
+     "min": 50,
+     "off": 20
+    },
+    {
+     "min": 100,
+     "off": 25
+    }
+   ],
+   "minQty": 1
+  },
+  "clock-rustic": {
+   "sizes": {
+    "s1": 129,
+    "s2": 159
+   },
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    }
+   ],
+   "minQty": 1
+  },
+  "clock-oak-desk": {
+   "price": 129,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    },
+    {
+     "min": 50,
+     "off": 20
+    },
+    {
+     "min": 100,
+     "off": 25
+    }
+   ],
+   "minQty": 1
+  },
+  "clock-alarm-wood": {
+   "price": 129,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    },
+    {
+     "min": 50,
+     "off": 20
+    },
+    {
+     "min": 100,
+     "off": 25
+    }
+   ],
+   "minQty": 1
+  },
+  "clock-cube": {
+   "price": 79,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    },
+    {
+     "min": 50,
+     "off": 20
+    },
+    {
+     "min": 100,
+     "off": 25
+    }
+   ],
+   "minQty": 1
+  },
+  "clock-wood-shapes": {
+   "price": 99,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    },
+    {
+     "min": 50,
+     "off": 20
+    },
+    {
+     "min": 100,
+     "off": 25
+    }
+   ],
+   "minQty": 1
+  },
+  "clock-rope-black": {
+   "price": 169,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    }
+   ],
+   "minQty": 1
+  },
+  "clock-metal-strap": {
+   "price": 139,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    },
+    {
+     "min": 50,
+     "off": 20
+    },
+    {
+     "min": 100,
+     "off": 25
+    }
+   ],
+   "minQty": 1
+  },
+  "magic-mirror": {
+   "price": 109,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    }
+   ],
+   "minQty": 1
+  },
+  "night-lamp": {
+   "price": 59,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    },
+    {
+     "min": 50,
+     "off": 20
+    },
+    {
+     "min": 100,
+     "off": 25
+    }
+   ],
+   "minQty": 1
+  },
+  "candle-mug": {
+   "price": 69,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 30
+    },
+    {
+     "min": 100,
+     "off": 40
+    },
+    {
+     "min": 250,
+     "off": 50
+    }
+   ],
+   "minQty": 1
+  },
+  "candle-pair": {
+   "price": 55,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 30
+    },
+    {
+     "min": 100,
+     "off": 40
+    },
+    {
+     "min": 250,
+     "off": 50
+    }
+   ],
+   "minQty": 1
+  },
+  "money-box": {
+   "price": 65,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 30
+    },
+    {
+     "min": 100,
+     "off": 40
+    },
+    {
+     "min": 250,
+     "off": 50
+    }
+   ],
+   "minQty": 1
+  },
+  "dream-box": {
+   "sizes": {
+    "s1": 89,
+    "s2": 119
+   },
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    },
+    {
+     "min": 50,
+     "off": 20
+    },
+    {
+     "min": 100,
+     "off": 25
+    }
+   ],
+   "minQty": 1
+  },
+  "tin-heart": {
+   "price": 59,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 30
+    },
+    {
+     "min": 100,
+     "off": 40
+    },
+    {
+     "min": 250,
+     "off": 50
+    }
+   ],
+   "minQty": 1
+  },
+  "tin-round": {
+   "price": 59,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 30
+    },
+    {
+     "min": 100,
+     "off": 40
+    },
+    {
+     "min": 250,
+     "off": 50
+    }
+   ],
+   "minQty": 1
+  },
+  "treasure-chest": {
+   "price": 149,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    }
+   ],
+   "minQty": 1
+  },
+  "welcome-key": {
+   "price": 119,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    },
+    {
+     "min": 50,
+     "off": 20
+    },
+    {
+     "min": 100,
+     "off": 25
+    }
+   ],
+   "minQty": 1
+  },
+  "door-sign": {
+   "price": 59,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 30
+    },
+    {
+     "min": 100,
+     "off": 40
+    },
+    {
+     "min": 250,
+     "off": 50
+    }
+   ],
+   "minQty": 1
+  },
+  "decorated-heart": {
+   "price": 79,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    },
+    {
+     "min": 50,
+     "off": 20
+    },
+    {
+     "min": 100,
+     "off": 25
+    }
+   ],
+   "minQty": 1
+  },
+  "wood-hamsa": {
+   "sizes": {
+    "s1": 49,
+    "s2": 69
+   },
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 30
+    },
+    {
+     "min": 100,
+     "off": 40
+    },
+    {
+     "min": 250,
+     "off": 50
+    }
+   ],
+   "minQty": 1
+  },
+  "iron-heart": {
+   "price": 99,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    },
+    {
+     "min": 50,
+     "off": 20
+    },
+    {
+     "min": 100,
+     "off": 25
+    }
+   ],
+   "minQty": 1
+  },
+  "wind-spinner": {
+   "price": 109,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    },
+    {
+     "min": 50,
+     "off": 20
+    },
+    {
+     "min": 100,
+     "off": 25
+    }
+   ],
+   "minQty": 1
+  },
+  "heart-mobile": {
+   "price": 109,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    },
+    {
+     "min": 50,
+     "off": 20
+    },
+    {
+     "min": 100,
+     "off": 25
+    }
+   ],
+   "minQty": 1
+  },
+  "whiteboard": {
+   "price": 129,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    }
+   ],
+   "minQty": 1
+  },
+  "planter": {
+   "price": 49,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 30
+    },
+    {
+     "min": 100,
+     "off": 40
+    },
+    {
+     "min": 250,
+     "off": 50
+    }
+   ],
+   "minQty": 1
+  },
+  "metal-frame-love": {
+   "price": 119,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    }
+   ],
+   "minQty": 1
+  },
+  "magic-mirror-heart": {
+   "price": 99,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    },
+    {
+     "min": 50,
+     "off": 20
+    },
+    {
+     "min": 100,
+     "off": 25
+    }
+   ],
+   "minQty": 1
+  },
+  "led-frame": {
+   "price": 169,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    }
+   ],
+   "minQty": 1
+  },
+  "snow-globe": {
+   "price": 49,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 30
+    },
+    {
+     "min": 100,
+     "off": 40
+    },
+    {
+     "min": 250,
+     "off": 50
+    }
+   ],
+   "minQty": 1
+  },
+  "snow-frame": {
+   "price": 55,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 30
+    },
+    {
+     "min": 100,
+     "off": 40
+    },
+    {
+     "min": 250,
+     "off": 50
+    }
+   ],
+   "minQty": 1
+  },
+  "tin-rect": {
+   "sizes": {
+    "s1": 69,
+    "s2": 79,
+    "s3": 89,
+    "s4": 199
+   },
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    },
+    {
+     "min": 50,
+     "off": 20
+    },
+    {
+     "min": 100,
+     "off": 25
+    }
+   ],
+   "minQty": 1
+  },
+  "wood-magnet": {
+   "price": 25,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 30
+    },
+    {
+     "min": 100,
+     "off": 40
+    },
+    {
+     "min": 250,
+     "off": 50
+    }
+   ],
+   "minQty": 1
+  },
+  "pillow-square": {
+   "sizes": {
+    "s1": 59,
+    "s2": 69
+   },
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 30
+    },
+    {
+     "min": 100,
+     "off": 40
+    },
+    {
+     "min": 250,
+     "off": 50
+    }
+   ],
+   "minQty": 1
+  },
+  "pillow-heart": {
+   "price": 69,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    },
+    {
+     "min": 50,
+     "off": 20
+    },
+    {
+     "min": 100,
+     "off": 25
+    }
+   ],
+   "minQty": 1
+  },
+  "pillow-heart-fur": {
+   "sizes": {
+    "s1": 79,
+    "s2": 139
+   },
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    },
+    {
+     "min": 50,
+     "off": 20
+    },
+    {
+     "min": 100,
+     "off": 25
+    }
+   ],
+   "minQty": 1
+  },
+  "seat-cushion": {
+   "sizes": {
+    "s1": 89,
+    "s2": 89
+   },
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    },
+    {
+     "min": 50,
+     "off": 20
+    },
+    {
+     "min": 100,
+     "off": 25
+    }
+   ],
+   "minQty": 1
+  },
+  "travel-pillow": {
+   "price": 69,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    },
+    {
+     "min": 50,
+     "off": 20
+    },
+    {
+     "min": 100,
+     "off": 25
+    }
+   ],
+   "minQty": 1
+  },
+  "towel": {
+   "sizes": {
+    "s1": 35,
+    "s2": 49,
+    "s3": 89
+   },
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 30
+    },
+    {
+     "min": 100,
+     "off": 40
+    },
+    {
+     "min": 250,
+     "off": 50
+    }
+   ],
+   "minQty": 1
+  },
+  "beach-towel": {
+   "price": 109,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    },
+    {
+     "min": 50,
+     "off": 20
+    },
+    {
+     "min": 100,
+     "off": 25
+    }
+   ],
+   "minQty": 1
+  },
+  "baby-towel": {
+   "price": 89,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    },
+    {
+     "min": 50,
+     "off": 20
+    },
+    {
+     "min": 100,
+     "off": 25
+    }
+   ],
+   "minQty": 1
+  },
+  "kids-poncho": {
+   "price": 59,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 30
+    },
+    {
+     "min": 100,
+     "off": 40
+    },
+    {
+     "min": 250,
+     "off": 50
+    }
+   ],
+   "minQty": 1
+  },
+  "fleece-blanket": {
+   "price": 129,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    },
+    {
+     "min": 50,
+     "off": 20
+    },
+    {
+     "min": 100,
+     "off": 25
+    }
+   ],
+   "minQty": 1
+  },
+  "crib-sheet": {
+   "price": 69,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    },
+    {
+     "min": 50,
+     "off": 20
+    },
+    {
+     "min": 100,
+     "off": 25
+    }
+   ],
+   "minQty": 1
+  },
+  "bathrobe": {
+   "sizes": {
+    "s1": 169,
+    "s2": 169,
+    "s3": 169,
+    "s4": 169,
+    "s5": 169
+   },
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    }
+   ],
+   "minQty": 1
+  },
+  "door-mat": {
+   "sizes": {
+    "s1": 99,
+    "s2": 149,
+    "s3": 139,
+    "s4": 299
+   },
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    },
+    {
+     "min": 50,
+     "off": 20
+    },
+    {
+     "min": 100,
+     "off": 25
+    }
+   ],
+   "minQty": 1
+  },
+  "pillow-insert": {
+   "sizes": {
+    "s1": 25,
+    "s2": 29
+   },
+   "tiers": [],
+   "minQty": 1
+  },
+  "teddy": {
+   "sizes": {
+    "s1": 79,
+    "s2": 129
+   },
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    }
+   ],
+   "minQty": 1
+  },
+  "plush-friends": {
+   "price": 89,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    }
+   ],
+   "minQty": 1
+  },
+  "emoji-doll": {
+   "price": 45,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 30
+    },
+    {
+     "min": 100,
+     "off": 40
+    },
+    {
+     "min": 250,
+     "off": 50
+    }
+   ],
+   "minQty": 1
+  },
+  "pencil-case": {
+   "price": 45,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 30
+    },
+    {
+     "min": 100,
+     "off": 40
+    },
+    {
+     "min": 250,
+     "off": 50
+    }
+   ],
+   "minQty": 1
+  },
+  "pencil-case-canvas": {
+   "price": 39,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 30
+    },
+    {
+     "min": 100,
+     "off": 40
+    },
+    {
+     "min": 250,
+     "off": 50
+    }
+   ],
+   "minQty": 1
+  },
+  "storage-box": {
+   "price": 65,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    },
+    {
+     "min": 50,
+     "off": 20
+    },
+    {
+     "min": 100,
+     "off": 25
+    }
+   ],
+   "minQty": 1
+  },
+  "kids-chair": {
+   "price": 89,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    }
+   ],
+   "minQty": 1
+  },
+  "lunch-bag": {
+   "price": 59,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    },
+    {
+     "min": 50,
+     "off": 20
+    },
+    {
+     "min": 100,
+     "off": 25
+    }
+   ],
+   "minQty": 1
+  },
+  "umbrella": {
+   "price": 49,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    }
+   ],
+   "minQty": 1
+  },
+  "tote-bag": {
+   "sizes": {
+    "s1": 25,
+    "s2": 29,
+    "s3": 35
+   },
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 30
+    },
+    {
+     "min": 100,
+     "off": 40
+    },
+    {
+     "min": 250,
+     "off": 50
+    }
+   ],
+   "minQty": 1
+  },
+  "glitter-pouch": {
+   "price": 55,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 30
+    },
+    {
+     "min": 100,
+     "off": 40
+    },
+    {
+     "min": 250,
+     "off": 50
+    }
+   ],
+   "minQty": 1
+  },
+  "makeup-bag": {
+   "price": 65,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 30
+    },
+    {
+     "min": 100,
+     "off": 40
+    },
+    {
+     "min": 250,
+     "off": 50
+    }
+   ],
+   "minQty": 1
+  },
+  "wrist-pouch": {
+   "price": 49,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 30
+    },
+    {
+     "min": 100,
+     "off": 40
+    },
+    {
+     "min": 250,
+     "off": 50
+    }
+   ],
+   "minQty": 1
+  },
+  "luggage-cover": {
+   "sizes": {
+    "s1": 95,
+    "s2": 109,
+    "s3": 125
+   },
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    }
+   ],
+   "minQty": 1
+  },
+  "canvas-bag": {
+   "price": 69,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    },
+    {
+     "min": 50,
+     "off": 20
+    },
+    {
+     "min": 100,
+     "off": 25
+    }
+   ],
+   "minQty": 1
+  },
+  "laundry-bag": {
+   "price": 65,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    },
+    {
+     "min": 50,
+     "off": 20
+    },
+    {
+     "min": 100,
+     "off": 25
+    }
+   ],
+   "minQty": 1
+  },
+  "dog-bandana": {
+   "sizes": {
+    "s1": 35,
+    "s2": 39,
+    "s3": 45,
+    "s4": 49
+   },
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 30
+    },
+    {
+     "min": 100,
+     "off": 40
+    },
+    {
+     "min": 250,
+     "off": 50
+    }
+   ],
+   "minQty": 1
+  },
+  "gift-pouch": {
+   "sizes": {
+    "s1": 12,
+    "s2": 15,
+    "s3": 19,
+    "s4": 25
+   },
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 30
+    },
+    {
+     "min": 100,
+     "off": 40
+    },
+    {
+     "min": 250,
+     "off": 50
+    }
+   ],
+   "minQty": 1
+  },
+  "drawstring-bag": {
+   "price": 39,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 30
+    },
+    {
+     "min": 100,
+     "off": 40
+    },
+    {
+     "min": 250,
+     "off": 50
+    }
+   ],
+   "minQty": 1
+  },
+  "kids-backpack": {
+   "price": 79,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    },
+    {
+     "min": 50,
+     "off": 20
+    },
+    {
+     "min": 100,
+     "off": 25
+    }
+   ],
+   "minQty": 1
+  },
+  "book-bag": {
+   "price": 45,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 30
+    },
+    {
+     "min": 100,
+     "off": 40
+    },
+    {
+     "min": 250,
+     "off": 50
+    }
+   ],
+   "minQty": 1
+  },
+  "shopping-bag": {
+   "price": 49,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 30
+    },
+    {
+     "min": 100,
+     "off": 40
+    },
+    {
+     "min": 250,
+     "off": 50
+    }
+   ],
+   "minQty": 1
+  },
+  "foldable-bag": {
+   "sizes": {
+    "s1": 35,
+    "s2": 45
+   },
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 30
+    },
+    {
+     "min": 100,
+     "off": 40
+    },
+    {
+     "min": 250,
+     "off": 50
+    }
+   ],
+   "minQty": 1
+  },
+  "beach-mat-bag": {
+   "price": 79,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    },
+    {
+     "min": 50,
+     "off": 20
+    },
+    {
+     "min": 100,
+     "off": 25
+    }
+   ],
+   "minQty": 1
+  },
+  "pencil-case-double": {
+   "sizes": {
+    "s1": 35,
+    "s2": 45
+   },
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 30
+    },
+    {
+     "min": 100,
+     "off": 40
+    },
+    {
+     "min": 250,
+     "off": 50
+    }
+   ],
+   "minQty": 1
+  },
+  "tshirt": {
+   "sizes": {
+    "s1": 55,
+    "s2": 55,
+    "s3": 55,
+    "s4": 55,
+    "s5": 55,
+    "s6": 55,
+    "s7": 55,
+    "s8": 55,
+    "s9": 55,
+    "s10": 59,
+    "s11": 59,
+    "s12": 59,
+    "s13": 59,
+    "s14": 59,
+    "s15": 59
+   },
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 30
+    },
+    {
+     "min": 100,
+     "off": 40
+    },
+    {
+     "min": 250,
+     "off": 50
+    }
+   ],
+   "minQty": 1
+  },
+  "tshirt-grey": {
+   "sizes": {
+    "s1": 69,
+    "s2": 69,
+    "s3": 69,
+    "s4": 69,
+    "s5": 69
+   },
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    },
+    {
+     "min": 50,
+     "off": 20
+    },
+    {
+     "min": 100,
+     "off": 25
+    }
+   ],
+   "minQty": 1
+  },
+  "tshirt-long": {
+   "sizes": {
+    "s1": 59,
+    "s2": 59,
+    "s3": 59,
+    "s4": 59,
+    "s5": 59,
+    "s6": 59,
+    "s7": 59,
+    "s8": 59,
+    "s9": 59,
+    "s10": 69,
+    "s11": 69,
+    "s12": 69,
+    "s13": 69,
+    "s14": 69,
+    "s15": 69
+   },
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 30
+    },
+    {
+     "min": 100,
+     "off": 40
+    },
+    {
+     "min": 250,
+     "off": 50
+    }
+   ],
+   "minQty": 1
+  },
+  "hoodie": {
+   "sizes": {
+    "s1": 99,
+    "s2": 99,
+    "s3": 99,
+    "s4": 99,
+    "s5": 99,
+    "s6": 99,
+    "s7": 99,
+    "s8": 99,
+    "s9": 99,
+    "s10": 109,
+    "s11": 109,
+    "s12": 109,
+    "s13": 109,
+    "s14": 109,
+    "s15": 109
+   },
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    },
+    {
+     "min": 50,
+     "off": 20
+    },
+    {
+     "min": 100,
+     "off": 25
+    }
+   ],
+   "minQty": 1
+  },
+  "tank-top": {
+   "sizes": {
+    "s1": 55,
+    "s2": 55
+   },
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 30
+    },
+    {
+     "min": 100,
+     "off": 40
+    },
+    {
+     "min": 250,
+     "off": 50
+    }
+   ],
+   "minQty": 1
+  },
+  "work-coat": {
+   "sizes": {
+    "s1": 119,
+    "s2": 119,
+    "s3": 119,
+    "s4": 119,
+    "s5": 119
+   },
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    },
+    {
+     "min": 50,
+     "off": 20
+    },
+    {
+     "min": 100,
+     "off": 25
+    }
+   ],
+   "minQty": 1
+  },
+  "socks": {
+   "sizes": {
+    "s1": 59,
+    "s2": 69,
+    "s3": 69
+   },
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 30
+    },
+    {
+     "min": 100,
+     "off": 40
+    },
+    {
+     "min": 250,
+     "off": 50
+    }
+   ],
+   "minQty": 1
+  },
+  "tie": {
+   "price": 49,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 30
+    },
+    {
+     "min": 100,
+     "off": 40
+    },
+    {
+     "min": 250,
+     "off": 50
+    }
+   ],
+   "minQty": 1
+  },
+  "onesie": {
+   "sizes": {
+    "s1": 69,
+    "s2": 69,
+    "s3": 69,
+    "s4": 69,
+    "s5": 69,
+    "s6": 69
+   },
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    },
+    {
+     "min": 50,
+     "off": 20
+    },
+    {
+     "min": 100,
+     "off": 25
+    }
+   ],
+   "minQty": 1
+  },
+  "onesie-long": {
+   "sizes": {
+    "s1": 69,
+    "s2": 69,
+    "s3": 69,
+    "s4": 69,
+    "s5": 69,
+    "s6": 69
+   },
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    },
+    {
+     "min": 50,
+     "off": 20
+    },
+    {
+     "min": 100,
+     "off": 25
+    }
+   ],
+   "minQty": 1
+  },
+  "baby-hat": {
+   "price": 39,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 30
+    },
+    {
+     "min": 100,
+     "off": 40
+    },
+    {
+     "min": 250,
+     "off": 50
+    }
+   ],
+   "minQty": 1
+  },
+  "pacifier-clip": {
+   "price": 39,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 30
+    },
+    {
+     "min": 100,
+     "off": 40
+    },
+    {
+     "min": 250,
+     "off": 50
+    }
+   ],
+   "minQty": 1
+  },
+  "puzzle": {
+   "sizes": {
+    "s1": 55,
+    "s2": 59,
+    "s3": 79,
+    "s4": 149
+   },
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 30
+    },
+    {
+     "min": 100,
+     "off": 40
+    },
+    {
+     "min": 250,
+     "off": 50
+    }
+   ],
+   "minQty": 1
+  },
+  "puzzle-wood": {
+   "sizes": {
+    "s1": 99,
+    "s2": 129
+   },
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    },
+    {
+     "min": 50,
+     "off": 20
+    },
+    {
+     "min": 100,
+     "off": 25
+    }
+   ],
+   "minQty": 1
+  },
+  "puzzle-wood-heart": {
+   "sizes": {
+    "s1": 89,
+    "s2": 129
+   },
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    },
+    {
+     "min": 50,
+     "off": 20
+    },
+    {
+     "min": 100,
+     "off": 25
+    }
+   ],
+   "minQty": 1
+  },
+  "domino": {
+   "price": 169,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    }
+   ],
+   "minQty": 1
+  },
+  "tangram": {
+   "price": 59,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 30
+    },
+    {
+     "min": 100,
+     "off": 40
+    },
+    {
+     "min": 250,
+     "off": 50
+    }
+   ],
+   "minQty": 1
+  },
+  "ludo": {
+   "price": 129,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    },
+    {
+     "min": 50,
+     "off": 20
+    },
+    {
+     "min": 100,
+     "off": 25
+    }
+   ],
+   "minQty": 1
+  },
+  "notebook": {
+   "sizes": {
+    "s1": 39,
+    "s2": 55,
+    "s3": 29
+   },
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 30
+    },
+    {
+     "min": 100,
+     "off": 40
+    },
+    {
+     "min": 250,
+     "off": 50
+    }
+   ],
+   "minQty": 1
+  },
+  "notebook-premium": {
+   "price": 79,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    },
+    {
+     "min": 50,
+     "off": 20
+    },
+    {
+     "min": 100,
+     "off": 25
+    }
+   ],
+   "minQty": 1
+  },
+  "notebook-wood": {
+   "sizes": {
+    "s1": 79,
+    "s2": 99
+   },
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    },
+    {
+     "min": 50,
+     "off": 20
+    },
+    {
+     "min": 100,
+     "off": 25
+    }
+   ],
+   "minQty": 1
+  },
+  "folder-a4": {
+   "price": 79,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    },
+    {
+     "min": 50,
+     "off": 20
+    },
+    {
+     "min": 100,
+     "off": 25
+    }
+   ],
+   "minQty": 1
+  },
+  "pencil-box": {
+   "price": 59,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 30
+    },
+    {
+     "min": 100,
+     "off": 40
+    },
+    {
+     "min": 250,
+     "off": 50
+    }
+   ],
+   "minQty": 1
+  },
+  "paint-case": {
+   "price": 45,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 30
+    },
+    {
+     "min": 100,
+     "off": 40
+    },
+    {
+     "min": 250,
+     "off": 50
+    }
+   ],
+   "minQty": 1
+  },
+  "bookmark": {
+   "price": 25,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 30
+    },
+    {
+     "min": 100,
+     "off": 40
+    },
+    {
+     "min": 250,
+     "off": 50
+    }
+   ],
+   "minQty": 1
+  },
+  "puzzle-box": {
+   "price": 9,
+   "tiers": [],
+   "minQty": 1
+  },
+  "mousepad": {
+   "sizes": {
+    "s1": 39,
+    "s2": 45,
+    "s3": 55
+   },
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 30
+    },
+    {
+     "min": 100,
+     "off": 40
+    },
+    {
+     "min": 250,
+     "off": 50
+    }
+   ],
+   "minQty": 1
+  },
+  "mousepad-round": {
+   "sizes": {
+    "s1": 39,
+    "s2": 49
+   },
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 30
+    },
+    {
+     "min": 100,
+     "off": 40
+    },
+    {
+     "min": 250,
+     "off": 50
+    }
+   ],
+   "minQty": 1
+  },
+  "mousepad-heart": {
+   "price": 45,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 30
+    },
+    {
+     "min": 100,
+     "off": 40
+    },
+    {
+     "min": 250,
+     "off": 50
+    }
+   ],
+   "minQty": 1
+  },
+  "mousepad-gel": {
+   "price": 79,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    },
+    {
+     "min": 50,
+     "off": 20
+    },
+    {
+     "min": 100,
+     "off": 25
+    }
+   ],
+   "minQty": 1
+  },
+  "gaming-mat": {
+   "sizes": {
+    "s1": 119,
+    "s2": 149,
+    "s3": 99
+   },
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    },
+    {
+     "min": 50,
+     "off": 20
+    },
+    {
+     "min": 100,
+     "off": 25
+    }
+   ],
+   "minQty": 1
+  },
+  "usb-drive": {
+   "sizes": {
+    "s1": 45,
+    "s2": 55
+   },
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 30
+    },
+    {
+     "min": 100,
+     "off": 40
+    },
+    {
+     "min": 250,
+     "off": 50
+    }
+   ],
+   "minQty": 1
+  },
+  "lit-cable": {
+   "price": 45,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 30
+    },
+    {
+     "min": 100,
+     "off": 40
+    },
+    {
+     "min": 250,
+     "off": 50
+    }
+   ],
+   "minQty": 1
+  },
+  "phone-stand": {
+   "price": 59,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 30
+    },
+    {
+     "min": 100,
+     "off": 40
+    },
+    {
+     "min": 250,
+     "off": 50
+    }
+   ],
+   "minQty": 1
+  },
+  "wireless-charger": {
+   "price": 99,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    },
+    {
+     "min": 50,
+     "off": 20
+    },
+    {
+     "min": 100,
+     "off": 25
+    }
+   ],
+   "minQty": 1
+  },
+  "power-bank": {
+   "price": 129,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    },
+    {
+     "min": 50,
+     "off": 20
+    },
+    {
+     "min": 100,
+     "off": 25
+    }
+   ],
+   "minQty": 1
+  },
+  "speaker": {
+   "price": 119,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    },
+    {
+     "min": 50,
+     "off": 20
+    },
+    {
+     "min": 100,
+     "off": 25
+    }
+   ],
+   "minQty": 1
+  },
+  "glass-scale": {
+   "price": 139,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    },
+    {
+     "min": 50,
+     "off": 20
+    },
+    {
+     "min": 100,
+     "off": 25
+    }
+   ],
+   "minQty": 1
+  },
+  "keychain-wood": {
+   "price": 35,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 30
+    },
+    {
+     "min": 100,
+     "off": 40
+    },
+    {
+     "min": 250,
+     "off": 50
+    }
+   ],
+   "minQty": 1
+  },
+  "keychain-pair": {
+   "price": 55,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 30
+    },
+    {
+     "min": 100,
+     "off": 40
+    },
+    {
+     "min": 250,
+     "off": 50
+    }
+   ],
+   "minQty": 1
+  },
+  "love-lock": {
+   "price": 55,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 30
+    },
+    {
+     "min": 100,
+     "off": 40
+    },
+    {
+     "min": 250,
+     "off": 50
+    }
+   ],
+   "minQty": 1
+  },
+  "pendant-round": {
+   "price": 45,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 30
+    },
+    {
+     "min": 100,
+     "off": 40
+    },
+    {
+     "min": 250,
+     "off": 50
+    }
+   ],
+   "minQty": 1
+  },
+  "pendant-shapes": {
+   "price": 29,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 30
+    },
+    {
+     "min": 100,
+     "off": 40
+    },
+    {
+     "min": 250,
+     "off": 50
+    }
+   ],
+   "minQty": 1
+  },
+  "bracelet": {
+   "sizes": {
+    "s1": 35,
+    "s2": 39
+   },
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 30
+    },
+    {
+     "min": 100,
+     "off": 40
+    },
+    {
+     "min": 250,
+     "off": 50
+    }
+   ],
+   "minQty": 1
+  },
+  "compact-mirror": {
+   "price": 39,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 30
+    },
+    {
+     "min": 100,
+     "off": 40
+    },
+    {
+     "min": 250,
+     "off": 50
+    }
+   ],
+   "minQty": 1
+  },
+  "dog-tag": {
+   "price": 39,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 30
+    },
+    {
+     "min": 100,
+     "off": 40
+    },
+    {
+     "min": 250,
+     "off": 50
+    }
+   ],
+   "minQty": 1
+  },
+  "dog-leash": {
+   "sizes": {
+    "s1": 89,
+    "s2": 109
+   },
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    },
+    {
+     "min": 50,
+     "off": 20
+    },
+    {
+     "min": 100,
+     "off": 25
+    }
+   ],
+   "minQty": 1
+  },
+  "bottle-opener": {
+   "price": 29,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 30
+    },
+    {
+     "min": 100,
+     "off": 40
+    },
+    {
+     "min": 250,
+     "off": 50
+    }
+   ],
+   "minQty": 1
+  },
+  "card-holder": {
+   "price": 39,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 30
+    },
+    {
+     "min": 100,
+     "off": 40
+    },
+    {
+     "min": 250,
+     "off": 50
+    }
+   ],
+   "minQty": 1
+  },
+  "hair-brush": {
+   "price": 45,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 30
+    },
+    {
+     "min": 100,
+     "off": 40
+    },
+    {
+     "min": 250,
+     "off": 50
+    }
+   ],
+   "minQty": 1
+  },
+  "jewelry-box": {
+   "sizes": {
+    "s1": 45,
+    "s2": 49,
+    "s3": 55,
+    "s4": 59
+   },
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 30
+    },
+    {
+     "min": 100,
+     "off": 40
+    },
+    {
+     "min": 250,
+     "off": 50
+    }
+   ],
+   "minQty": 1
+  },
+  "wallet-women": {
+   "price": 89,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    },
+    {
+     "min": 50,
+     "off": 20
+    },
+    {
+     "min": 100,
+     "off": 25
+    }
+   ],
+   "minQty": 1
+  },
+  "card-wallet": {
+   "price": 45,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 30
+    },
+    {
+     "min": 100,
+     "off": 40
+    },
+    {
+     "min": 250,
+     "off": 50
+    }
+   ],
+   "minQty": 1
+  },
+  "glasses-case": {
+   "price": 39,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 30
+    },
+    {
+     "min": 100,
+     "off": 40
+    },
+    {
+     "min": 250,
+     "off": 50
+    }
+   ],
+   "minQty": 1
+  },
+  "glasses-cloth": {
+   "price": 19,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 30
+    },
+    {
+     "min": 100,
+     "off": 40
+    },
+    {
+     "min": 250,
+     "off": 50
+    }
+   ],
+   "minQty": 1
+  },
+  "luggage-tag": {
+   "price": 39,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 30
+    },
+    {
+     "min": 100,
+     "off": 40
+    },
+    {
+     "min": 250,
+     "off": 50
+    }
+   ],
+   "minQty": 1
+  },
+  "hand-fan": {
+   "price": 25,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 30
+    },
+    {
+     "min": 100,
+     "off": 40
+    },
+    {
+     "min": 250,
+     "off": 50
+    }
+   ],
+   "minQty": 1
+  },
+  "tape-measure": {
+   "price": 45,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 30
+    },
+    {
+     "min": 100,
+     "off": 40
+    },
+    {
+     "min": 250,
+     "off": 50
+    }
+   ],
+   "minQty": 1
+  },
+  "car-sign": {
+   "price": 45,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 30
+    },
+    {
+     "min": 100,
+     "off": 40
+    },
+    {
+     "min": 250,
+     "off": 50
+    }
+   ],
+   "minQty": 1
+  },
+  "car-hanger": {
+   "price": 49,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 30
+    },
+    {
+     "min": 100,
+     "off": 40
+    },
+    {
+     "min": 250,
+     "off": 50
+    }
+   ],
+   "minQty": 1
+  },
+  "car-tree": {
+   "price": 35,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 30
+    },
+    {
+     "min": 100,
+     "off": 40
+    },
+    {
+     "min": 250,
+     "off": 50
+    }
+   ],
+   "minQty": 1
+  },
+  "car-freshener": {
+   "price": 29,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 30
+    },
+    {
+     "min": 100,
+     "off": 40
+    },
+    {
+     "min": 250,
+     "off": 50
+    }
+   ],
+   "minQty": 1
+  },
+  "car-sunshade": {
+   "price": 49,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    },
+    {
+     "min": 50,
+     "off": 20
+    },
+    {
+     "min": 100,
+     "off": 25
+    }
+   ],
+   "minQty": 1
+  },
+  "car-flag": {
+   "price": 35,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 30
+    },
+    {
+     "min": 100,
+     "off": 40
+    },
+    {
+     "min": 250,
+     "off": 50
+    }
+   ],
+   "minQty": 1
+  },
+  "car-heart": {
+   "price": 39,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 30
+    },
+    {
+     "min": 100,
+     "off": 40
+    },
+    {
+     "min": 250,
+     "off": 50
+    }
+   ],
+   "minQty": 1
+  },
+  "car-charger": {
+   "price": 119,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 15
+    },
+    {
+     "min": 50,
+     "off": 20
+    },
+    {
+     "min": 100,
+     "off": 25
+    }
+   ],
+   "minQty": 1
+  },
+  "plaque-certificate": {
+   "sizes": {
+    "s1": 89,
+    "s2": 105,
+    "s3": 125,
+    "s4": 149
+   },
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 25
+    }
+   ],
+   "minQty": 1
+  },
+  "plaque-quality": {
+   "sizes": {
+    "s1": 99,
+    "s2": 129,
+    "s3": 159,
+    "s4": 219
+   },
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 25
+    }
+   ],
+   "minQty": 1
+  },
+  "plaque-shield": {
+   "price": 139,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 25
+    }
+   ],
+   "minQty": 1
+  },
+  "plaque-desk": {
+   "price": 69,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 25
+    }
+   ],
+   "minQty": 1
+  },
+  "plaque-triple": {
+   "price": 139,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 25
+    }
+   ],
+   "minQty": 1
+  },
+  "basalt-plaque": {
+   "price": 129,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 25
+    }
+   ],
+   "minQty": 1
+  },
+  "alu-stand": {
+   "price": 89,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 25
+    }
+   ],
+   "minQty": 1
+  },
+  "medal": {
+   "sizes": {
+    "s1": 35,
+    "s2": 29
+   },
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 25
+    }
+   ],
+   "minQty": 1
+  },
+  "honor-plate": {
+   "sizes": {
+    "s1": 119,
+    "s2": 199
+   },
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 25
+    }
+   ],
+   "minQty": 1
+  },
+  "crystal-column": {
+   "price": 189,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 25
+    }
+   ],
+   "minQty": 1
+  },
+  "resin-trophy": {
+   "price": 169,
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 25
+    }
+   ],
+   "minQty": 1
+  },
+  "trophy": {
+   "sizes": {
+    "s1": 99,
+    "s2": 119,
+    "s3": 139
+   },
+   "tiers": [
+    {
+     "min": 5,
+     "off": 5
+    },
+    {
+     "min": 10,
+     "off": 10
+    },
+    {
+     "min": 25,
+     "off": 20
+    },
+    {
+     "min": 50,
+     "off": 25
+    }
+   ],
+   "minQty": 1
+  },
+  "patch-round": {
+   "price": 25,
+   "tiers": [
+    {
+     "min": 10,
+     "off": 24
+    },
+    {
+     "min": 25,
+     "off": 36
+    },
+    {
+     "min": 50,
+     "off": 44
+    },
+    {
+     "min": 100,
+     "off": 52
+    }
+   ],
+   "minQty": 1
+  },
+  "patch-flag": {
+   "price": 25,
+   "tiers": [
+    {
+     "min": 10,
+     "off": 24
+    },
+    {
+     "min": 25,
+     "off": 36
+    },
+    {
+     "min": 50,
+     "off": 44
+    },
+    {
+     "min": 100,
+     "off": 52
+    }
+   ],
+   "minQty": 1
+  },
+  "patch-name": {
+   "price": 25,
+   "tiers": [
+    {
+     "min": 10,
+     "off": 24
+    },
+    {
+     "min": 25,
+     "off": 36
+    },
+    {
+     "min": 50,
+     "off": 44
+    },
+    {
+     "min": 100,
+     "off": 52
+    }
+   ],
+   "minQty": 1
+  },
+  "name-tag-leather": {
+   "price": 35,
+   "tiers": [
+    {
+     "min": 10,
+     "off": 15
+    },
+    {
+     "min": 25,
+     "off": 30
+    },
+    {
+     "min": 50,
+     "off": 45
+    },
+    {
+     "min": 100,
+     "off": 55
+    }
+   ],
+   "minQty": 1
+  },
+  "name-tag-alu": {
+   "price": 29,
+   "tiers": [
+    {
+     "min": 10,
+     "off": 15
+    },
+    {
+     "min": 25,
+     "off": 30
+    },
+    {
+     "min": 50,
+     "off": 45
+    },
+    {
+     "min": 100,
+     "off": 55
+    }
+   ],
+   "minQty": 1
+  },
+  "button-pin": {
+   "sizes": {
+    "s1": 12,
+    "s2": 14
+   },
+   "tiers": [
+    {
+     "min": 25,
+     "off": 25
+    },
+    {
+     "min": 50,
+     "off": 37.5
+    },
+    {
+     "min": 100,
+     "off": 50
+    },
+    {
+     "min": 250,
+     "off": 58
+    },
+    {
+     "min": 500,
+     "off": 62.5
+    }
+   ],
+   "minQty": 10
+  },
+  "pennant": {
+   "price": 29,
+   "tiers": [
+    {
+     "min": 10,
+     "off": 15
+    },
+    {
+     "min": 25,
+     "off": 30
+    },
+    {
+     "min": 50,
+     "off": 40
+    },
+    {
+     "min": 100,
+     "off": 50
+    }
+   ],
+   "minQty": 1
+  }
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "revision": 1,
+ "codes": {
+  "WELCOME10": {
+   "code": "WELCOME10",
+   "kind": "pct",
+   "value": 10,
+   "until": "",
+   "limit": 0,
+   "active": true,
+   "note": "קוד ההרשמה לניוזלטר",
+   "createdAt": "2026-12-13T15:56:39.138Z"
+  }
+ }
+}
