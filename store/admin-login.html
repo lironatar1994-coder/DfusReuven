@@ -1,6 +1,6 @@
 <!doctype html>
-<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>כניסה לניהול | דפוס ראובן</title>
-<link rel="manifest" href="/admin-manifest.webmanifest"><meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#161E2B" media="(prefers-color-scheme: dark)"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ניהול"><link rel="apple-touch-icon" href="/assets/brand/admin-apple-touch-icon.png">
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><script>(function(){var t='light';try{t=localStorage.getItem('dr-admin-theme')||'light'}catch(e){}if(t==='dark'||(t==='auto'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('theme-dark')})()</script><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>כניסה לניהול | דפוס ראובן</title>
+<link rel="manifest" href="/admin-manifest.webmanifest"><meta name="theme-color" content="#FFFFFF"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ניהול"><link rel="apple-touch-icon" href="/assets/brand/admin-apple-touch-icon.png">
 <link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml"><link rel="preload" href="/assets/fonts/rubik-hebrew.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/rubik-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
   @font-face { font-family: "Rubik"; font-weight: 300 900; font-display: swap; src: url("/assets/fonts/rubik-hebrew.woff2") format("woff2"); unicode-range: U+0590-05FF, U+200C-2010, U+20AA, U+FB1D-FB4F; }
@@ -20,14 +20,13 @@
   button:disabled { opacity: .6; cursor: default; }
   .error { margin: 0 0 14px; padding: 10px 12px; border-radius: 10px; background: var(--red-soft); color: var(--red); font-size: 14px; font-weight: 500; }
   .error[hidden] { display: none; }
-  @media screen and (prefers-color-scheme: dark) {
-    :root { --bg: #0F1520; --surface: #161E2B; --text: #E8EDF5; --text-2: #C9D1DC; --text-3: #8F9BAE; --line: #263244; --brand: #5AB4E8; --brand-hover: #7CC4EE; --red: #F07A6E; --red-soft: #3B1A18; color-scheme: dark; }
-    form { box-shadow: 0 12px 40px rgba(0, 0, 0, .45); }
-    input { border-color: #33415A; }
-    input:focus { box-shadow: 0 0 0 3px rgba(90, 180, 232, .22); }
-    button { color: #0B1220; }
-    .brand { filter: brightness(0) invert(.92); }
-  }
+  /* dark only when chosen in the admin's settings (the head script) */
+  html.theme-dark { --bg: #0F1520; --surface: #161E2B; --text: #E8EDF5; --text-2: #C9D1DC; --text-3: #8F9BAE; --line: #263244; --brand: #5AB4E8; --brand-hover: #7CC4EE; --red: #F07A6E; --red-soft: #3B1A18; color-scheme: dark; }
+  html.theme-dark form { box-shadow: 0 12px 40px rgba(0, 0, 0, .45); }
+  html.theme-dark input { border-color: #33415A; }
+  html.theme-dark input:focus { box-shadow: 0 0 0 3px rgba(90, 180, 232, .22); }
+  html.theme-dark button { color: #0B1220; }
+  html.theme-dark .brand { filter: brightness(0) invert(.92); }
 </style></head>
 <body>
 <main>

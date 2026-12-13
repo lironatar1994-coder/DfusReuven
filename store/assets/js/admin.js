@@ -335,6 +335,18 @@
   }
   document.addEventListener('click', event => { if (event.target.closest('[data-logout]')) logout(); });
 
+  /* light, dark, or like the device (13/12/2026: light by default; dark was the phone's setting, not a choice) */
+  const THEMES = [['light', 'בהיר'], ['dark', 'כהה'], ['auto', 'כמו המכשיר']];
+  const themeNow = () => window.DRA_THEME?.get() || 'light';
+  const themePicker = () => `<div class="theme-pick" role="radiogroup" aria-label="מראה">${THEMES.map(([id, label]) => `<button type="button" role="radio" data-theme-set="${id}" aria-checked="${themeNow() === id}">${label}</button>`).join('')}</div>`;
+  const drawThemePickers = () => document.querySelectorAll('[data-theme-pick]').forEach(el => { el.innerHTML = themePicker(); });
+  document.addEventListener('click', event => {
+    const b = event.target.closest('[data-theme-set]'); if (!b) return;
+    window.DRA_THEME?.set(b.dataset.themeSet);
+    document.querySelectorAll('[data-theme-set]').forEach(x => x.setAttribute('aria-checked', String(x.dataset.themeSet === b.dataset.themeSet)));
+  });
+  drawThemePickers();
+
   /* who is signed in, and what they may use (the server checks every request; this only keeps the screens tidy):
      the menu shows their areas, a screen outside them says so, the owner alone sees "צוות" */
   const VIEW_CAP = {today: 'orders', inbox: ['orders'], customers: ['customers'], designs: ['designs'], products: ['catalog'], prices: ['catalog'], suppliers: ['suppliers'], site: ['site'], reports: ['reports'], settings: 'any', team: 'owner'};
@@ -344,7 +356,7 @@
     document.body.dataset.owner = who.owner ? '1' : '0';
     // who is signed in: their initial, name and role, under the menu (and at the top of "עוד" on a phone)
     const me = `<div class="me-chip"><span class="avatar" aria-hidden="true">${escape((who.name || '?').trim()[0] || '?')}</span><span><b>${escape(who.name || '')}</b><small>${escape(who.roleName || '')}</small></span></div>`;
-    $('.side__site')?.insertAdjacentHTML('beforebegin', me.replace('me-chip', 'me-chip side__me'));
+    ($('.side__theme') || $('.side__site'))?.insertAdjacentHTML('beforebegin', me.replace('me-chip', 'me-chip side__me'));
     $('#more-sheet .sheet__head')?.insertAdjacentHTML('afterend', me.replace('me-chip', 'me-chip sheet__me'));
     // a phone: "הזמנה חדשה" is a round button above the tabs, so the page title keeps its line
     if (mayUse(who, ['orders']) && ['today', 'inbox', 'customers'].includes(view)) document.body.insertAdjacentHTML('beforeend', `<button class="fab-new" type="button" data-new-order aria-label="הזמנה חדשה">${icon('plus')}</button>`);
@@ -354,7 +366,7 @@
     return who;
   }).catch(() => ({owner: true, caps: [], name: ''}));
 
-  window.DRA = {$, escape, bidi, money, date, when, icon, api, toast, openDrawer, closeDrawer, openModal, closeModal, downloadCsv, payModal, PAY_METHOD, duration, emptyState, copyText, typing, mailFlag, askAlerts, alertsLabel, alertsState, chime, canInstall, install, logout, me};
+  window.DRA = {$, escape, bidi, money, date, when, icon, api, toast, openDrawer, closeDrawer, openModal, closeModal, downloadCsv, payModal, PAY_METHOD, duration, emptyState, copyText, typing, mailFlag, askAlerts, alertsLabel, alertsState, chime, canInstall, install, logout, me, drawThemePickers};
   me.then(who => { if (who.owner) api('/api/admin/mail').then(mail => mailFlag(mail.configured)).catch(() => {}); });
 
   /* ---------- "מה חדש": the last things the shop was told about, for whoever missed a notification ---------- */
@@ -1007,6 +1019,10 @@
     const text = level === 'late' ? `באיחור: הלקוח צריך עד ${dayText}` : level === 'today' ? `הלקוח צריך היום, ${dayText}` : level === 'tomorrow' ? `הלקוח צריך מחר, ${dayText}` : `הלקוח צריך עד ${dayText}`;
     return `<p class="needed${level === 'late' ? ' needed--late' : level === 'today' || level === 'tomorrow' ? ' needed--soon' : ''}">${icon('history')}${text}</p>`;
   }
+  /* "כך הלקוח ראה": the product page on the site, opened on this line as the customer left it (store.js adminViewPage).
+     A product the site no longer has (removed from the catalog) has nothing to open. */
+  const orderViewUrl = (order, line) => `/product.html?${new URLSearchParams({id: order.items[line].productId, 'admin-order': order.id, 'admin-line': line})}`;
+  const viewAsLink = (order, item, line) => products[item.productId] || isPrint(item) ? `<a class="btn btn--sm view-as" href="${escape(orderViewUrl(order, line))}" target="_blank" rel="noopener">${icon('external')}כך הלקוח ראה את זה באתר</a>` : '';
   function openOrder(order) {
     openId = order.id;
     const options = item => [item.sku ? `מק״ט ${escape(item.sku)}` : '', ...(isPrint(item) ? printOptions(item).map(bidi) : [escape(item.options?.color || ''), bidi(item.options?.sizeLabel || '')])].filter(Boolean).join(' · ');
@@ -1014,7 +1030,7 @@
     const next = nextStep(order);
     openDrawer({
       title: `<div class="dhead"><div><h2>הזמנה <span class="order-no">${noHtml(order)}</span> <span class="muted" style="font-weight:400">· ${escape(order.customer.name || '')}</span>${order.test ? ' <span class="test-tag">בדיקה</span>' : ''}</h2><span class="sub">${when(order.createdAt)} · <button class="link id-copy" type="button" data-copy-id="${escape(order.id)}" title="${escape(order.id)}">${icon('copy')}<span>העתקת מזהה</span></button></span></div></div>`,
-      body: `<section class="section"><h3>פריטים <span class="muted">${order.items.length}</span></h3><ul class="items">${order.items.map((item, line) => `<li><div class="item-head">${thumb(item)}<div><b>${escape(item.name)}</b> <span class="muted">${isPrint(item) ? `· ${escape(packText(item))}` : `× ${item.quantity}`}</span><span class="sub">${options(item)}${item.quantityDiscount ? ` · הנחת כמות ${item.quantityDiscount}%` : ''}</span></div></div><b class="num">${money(item.total)}</b>${filesHtml(order, item, line)}${item.text && !item.design ? `<p class="text">${escape(item.text)}</p>` : ''}</li>`).join('')}</ul>
+      body: `<section class="section"><h3>פריטים <span class="muted">${order.items.length}</span></h3><ul class="items">${order.items.map((item, line) => `<li><div class="item-head">${thumb(item)}<div><b>${escape(item.name)}</b> <span class="muted">${isPrint(item) ? `· ${escape(packText(item))}` : `× ${item.quantity}`}</span><span class="sub">${options(item)}${item.quantityDiscount ? ` · הנחת כמות ${item.quantityDiscount}%` : ''}</span></div></div><b class="num">${money(item.total)}</b>${viewAsLink(order, item, line)}${filesHtml(order, item, line)}${item.text && !item.design ? `<p class="text">${escape(item.text)}</p>` : ''}</li>`).join('')}</ul>
           <div class="totals" style="margin-top:8px"><div><span>פריטים</span><span class="num">${money(order.subtotal || 0)}</span></div>${order.suiteDiscount ? `<div><span>הנחת סט (כלולה)</span><span class="num">${money(order.suiteDiscount)}</span></div>` : ''}${order.discount ? `<div><span>קופון</span><span class="num">−${money(order.discount)}</span></div>` : ''}<div><span>${DELIVERY[order.delivery] || 'משלוח'}</span><span class="num">${order.shipping ? money(order.shipping) : 'ללא עלות'}</span></div>${designDue(order) ? `<div><span>עבודה גרפית</span><span class="num">${money(designDue(order))}</span></div>` : ''}<div><span>סה״כ לתשלום</span><span class="num">${money(dueOf(order))}</span></div></div></section>
         <section class="section"><h3>סטטוס ${statusSelect(order)}${assignSelect(order)}</h3>${neededHtml(order)}<p class="muted" style="margin-top:8px">${DELIVERY[order.delivery] || ''}${order.coupon ? ` · קופון ${escape(order.coupon)}` : ''}${order.source ? ` · התקבלה ${SOURCE[order.source] || ''}` : ''}${order.status === 'cancelled' && order.cancelReason ? ` · בוטלה: ${escape(order.cancelReason)}` : ''}</p>${timeline(order, STATUS)}</section>
         ${paidSection(order)}

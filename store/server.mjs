@@ -81,6 +81,7 @@ const whoNow = () => requestContext.getStore()?.user || null;
 function capabilityOf(p) {
   if (/^\/api\/admin\/(?:me|people|alerts|push(?:\/subscribe|\/unsubscribe|\/prefs)?|logout|qr)$/.test(p)) return 'any';
   if (/^\/api\/admin\/requests$/.test(p)) return ['orders', 'customers'];
+  if (/^\/api\/admin\/orders\/view$/.test(p)) return ['orders', 'designs'];
   if (/^\/api\/admin\/(?:orders\/(?:status|note|note-delete|paid|test|create|preview|print-extra|assign)|contacts\/(?:status|note|note-delete)|legacy\/.+)$/.test(p)) return ['orders'];
   if (/^\/api\/admin\/customers$/.test(p)) return ['orders', 'customers'];
   if (/^\/api\/admin\/designs(?:\/.+)?$/.test(p)) return ['designs'];
@@ -1183,6 +1184,14 @@ async function handle(req, res) {
     if (cartGet) return json(res, drafts.getCart(cartGet[1]));
     const proofGet = pathname.match(/^\/api\/proof\/([0-9a-f]{48})$/);
     if (proofGet) { const {order, design} = designByToken(Object.values(state.orders), proofGet[1]); return json(res, proofView(order, design, business)); }
+    /* "כך הלקוח ראה": one line of an order, for the product page to open exactly as the customer left it (store.js
+       adminView). Only what that page needs: the line itself (its files carry their own tokens), not the customer's details. */
+    if (pathname==='/api/admin/orders/view') {
+      const order = Object.hasOwn(state.orders, url.searchParams.get('id') || '') ? state.orders[url.searchParams.get('id')] : null;
+      const line = Number(url.searchParams.get('line'));
+      if (!order || !Number.isInteger(line) || !order.items[line]) throw new StoreError('הפריט לא נמצא בהזמנה',404);
+      return json(res,{id:order.id,number:order.number||null,createdAt:order.createdAt,line,count:order.items.length,item:order.items[line],lines:order.items.map(i=>({productId:i.productId,name:i.name}))});
+    }
     // autoSend: approving a new order sends it to a supplier by email (automatic mode with the site's mail connected)
     if (pathname==='/api/admin/requests' && !can('suppliers')) return json(res,{autoSend:false,jobs:{},orders:Object.values(state.orders).reverse(),contacts:Object.values(state.contacts).reverse(),subscriptions:Object.values(state.subscriptions),legacy:legacyRequests(legacyFolder)});
     if (pathname==='/api/admin/requests') return json(res,{autoSend:!!suppliers.settings().autoMode&&mailer.configured(),jobs:suppliers.latestJobs(),orders:Object.values(state.orders).reverse(),contacts:Object.values(state.contacts).reverse(),subscriptions:Object.values(state.subscriptions),legacy:legacyRequests(legacyFolder)});

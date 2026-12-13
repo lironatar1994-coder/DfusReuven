@@ -287,7 +287,11 @@
     // A name explicitly chosen in a homepage preview starts an editable design; saved edits keep their own text.
     const seedText = !config.state ? String(config.seedText || '').trim().slice(0, 40) : '';
     if (seedText) state.texts.push({text: seedText, font: 'suez', color: '#CC0077', size: .16, x: .5, y: .5, effect: 'none'});
+    /* the admin's view of an order line (store.js adminViewPage): the customer's own design and the print file they approved,
+       opened on the summary; it can be looked through, nothing is saved (config.view = {exported, label}) */
+    const viewOnly = !!config.view;
     let step = config.startStep || ((product.sizes?.length || product.colors.length > 1) && !config.state ? 'options' : 'design');
+    if (viewOnly && step === 'summary' && !config.view.exported) step = 'design';
     let tab = seedText ? 'text' : 'photos', selected = seedText ? {type: 'text', index: 0} : null, quantity = config.quantity || product.minQty, addons = new Set();
     let exported = null, exportKey = '', busy = false, uploadsRunning = 0, prevStep = null, reveal = null, liveQueued = false;
     let guides = [], ctxMore = '', typing = false, zoomM = 1, typeFitTimer = 0;
@@ -368,6 +372,7 @@
           <ol class="dz__steps">${steps.map(([id, label], i) => `<li data-step="${id}"><span>${i + 1}</span>${label}</li>`).join('')}</ol>
           <a class="dz__help" href="help.html#photo" target="_blank" rel="noopener" aria-label="טיפים לתמונה שתודפס יפה (נפתח בלשונית חדשה)">${icon('i-help', 'i i--sm')}<span>עזרה</span></a>
         </header>
+        ${viewOnly ? `<div class="dz-viewbar" role="note"><b>${esc(config.view.label || 'תצוגת ניהול')}</b><span>כך הלקוח ראה את העיצוב. אפשר לעבור בין השלבים; שום שינוי לא נשמר.</span></div>` : ''}
         <div class="dz__body" data-dz-body></div>
         <footer class="dz__foot" data-dz-foot></footer>
         <input type="file" accept="image/jpeg,image/png,image/webp" multiple hidden data-dz-file>`;
@@ -396,8 +401,8 @@
       }
       if (step === 'design') {
         const next = $('[data-dz="to-summary"]', root);
-        if (next) { next.disabled = !hasDesign() || busy || uploadsRunning > 0; next.querySelector('span').textContent = uploadsRunning ? 'מעלים תמונות…' : hasDesign() ? 'לתצוגה ולהזמנה' : 'הוסיפו תמונה או טקסט'; }
-        const saved = $('[data-dz-saved]', root); if (saved) saved.textContent = hasDesign() ? 'העיצוב נשמר אוטומטית' : 'אפשר להתחיל מתמונה, מטקסט או משניהם';
+        if (next) { next.disabled = !hasDesign() || busy || uploadsRunning > 0; next.querySelector('span').textContent = uploadsRunning ? 'מעלים תמונות…' : viewOnly ? 'לסיכום' : hasDesign() ? 'לתצוגה ולהזמנה' : 'הוסיפו תמונה או טקסט'; }
+        const saved = $('[data-dz-saved]', root); if (saved) saved.textContent = viewOnly ? 'תצוגת ניהול: שינויים לא נשמרים' : hasDesign() ? 'העיצוב נשמר אוטומטית' : 'אפשר להתחיל מתמונה, מטקסט או משניהם';
         const undo = $('[data-dz="undo"]', root), redo = $('[data-dz="redo"]', root);
         if (undo) undo.disabled = !history.length; if (redo) redo.disabled = !future.length;
       }
@@ -948,10 +953,10 @@
         <div class="dz-summary__preview">
           <div class="dz-views" role="group" aria-label="תצוגה">${a.wrap ? '<button type="button" data-view="mock" aria-pressed="true">מקדימה</button><button type="button" data-view="back" aria-pressed="false">מאחור</button><button type="button" data-view="flat" aria-pressed="false">קובץ ההדפסה</button>' : mockKind ? '<button type="button" data-view="mock" aria-pressed="true">על המוצר</button><button type="button" data-view="flat" aria-pressed="false">קובץ ההדפסה</button>' : ''}</div>
           <div data-dz-preview>${mockup()}</div>
-          <button type="button" class="dz-share" data-dz="share">${icon('i-whatsapp', 'i i--sm')}שליחה לחוות דעת</button>
+          ${viewOnly ? '' : `<button type="button" class="dz-share" data-dz="share">${icon('i-whatsapp', 'i i--sm')}שליחה לחוות דעת</button>`}
         </div>
         <div class="dz-summary__side">
-          <h2>בדקו את העיצוב</h2>
+          <h2>${viewOnly ? 'העיצוב שהלקוח אישר' : 'בדקו את העיצוב'}</h2>
           <ul class="dz-checks">
             <li class="${warnings.length ? 'is-warn' : 'is-ok'}">${warnings.length ? `${warnings.length === 1 ? 'תמונה אחת באיכות' : `${warnings.length} תמונות באיכות`} ${warnings.some(w => w.level === 'low') ? 'נמוכה' : 'גבולית'} לגודל ההדפסה` : 'איכות התמונות מתאימה לגודל ההדפסה'}</li>
             ${(() => { const tc = textChecks(); if (tc.some(b => b.out)) return '<li class="is-warn">חלק מהטקסט יוצא מאזור ההדפסה. חזרו לעריכה וגררו אותו פנימה</li>'; if (tc.some(b => b.shrunk)) return '<li class="is-info">הטקסט הוקטן כדי להיכנס לשטח ההדפסה. בדקו שהוא עדיין קריא</li>'; return ''; })()}
@@ -962,7 +967,9 @@
           <div class="dz-total" data-dz-total></div>
         </div>
       </div>`;
-      $('[data-dz-foot]', root).innerHTML = `<button class="dz-btn" type="button" data-dz="to-design">${icon('i-chev-right', 'i i--sm')}<span>חזרה לעריכה</span></button><span class="dz-foot__price" data-dz-foot-total></span><button class="dz-btn dz-btn--primary" type="button" data-dz="add">${icon('i-bag', 'i i--sm')}<span>${config.editing ? 'שמירת השינויים בסל' : 'הוספה לסל'}</span></button>`;
+      $('[data-dz-foot]', root).innerHTML = viewOnly
+        ? `<button class="dz-btn" type="button" data-dz="to-design">${icon('i-chev-right', 'i i--sm')}<span>לעריכה כמו שהלקוח ראה</span></button><span class="dz-foot__price" data-dz-foot-total></span><button class="dz-btn dz-btn--primary" type="button" data-dz="close">סגירה</button>`
+        : `<button class="dz-btn" type="button" data-dz="to-design">${icon('i-chev-right', 'i i--sm')}<span>חזרה לעריכה</span></button><span class="dz-foot__price" data-dz-foot-total></span><button class="dz-btn dz-btn--primary" type="button" data-dz="add">${icon('i-bag', 'i i--sm')}<span>${config.editing ? 'שמירת השינויים בסל' : 'הוספה לסל'}</span></button>`;
       totals(); mountMockup();
     }
     function totals() {
@@ -1033,7 +1040,7 @@
       if (action === 'to-design') { if (needsSize()) { config.toast?.('בחרו מידה כדי להמשיך'); $('[data-size]', root)?.focus(); return; } step = 'design'; return render(); }
       if (action === 'to-options') { step = 'options'; return render(); }
       if (action === 'to-summary') return toSummary();
-      if (action === 'add') return add();
+      if (action === 'add') return viewOnly ? undefined : add();
       if (b.dataset.size) { options.size = b.dataset.size; const n = photosInLabel(product.sizes.find(s => s.id === options.size)?.label); if (n) { state.layout = Math.min(n, layoutChoices(maxCells).at(-1)); ensureCells(); } changed(); return render(); }
       if (b.dataset.color) { options.color = b.dataset.color; changed(); return render(); }
       if (b.dataset.tab) { tab = b.dataset.tab; return renderPanel(); }
@@ -1139,6 +1146,8 @@
       config.onClose?.(step === 'added');
     }
     root.tabIndex = -1;
+    // the admin's view starts from the very file the customer approved; it is re-drawn only if something is changed here
+    if (viewOnly && config.view.exported) { exported = config.view.exported; exportKey = JSON.stringify({s: saveable(), o: options}); }
     render();
     return {close};
   }

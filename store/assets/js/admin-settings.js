@@ -5,8 +5,9 @@
   // a staff member: this device's alerts and signing out only (the email account and the logs are the owner's)
   window.DRA.me.then(who => { if (who.owner) return; const root = document.querySelector('#view-settings'); const {icon: ic, askAlerts: ask, alertsLabel: label, chime: ring, logout: out} = window.DRA;
     root.innerHTML = `<header class="page-head"><div><h1>ההגדרות שלי</h1></div></header><div class="settings__side"><section class="card settings__card"><h2>התראות במכשיר הזה</h2><div class="inline-fields"><button class="btn" type="button" id="ms-alerts">${ic('bell')}${label()}</button><button class="btn btn--quiet" type="button" id="ms-chime">השמעת הצליל</button></div><div class="alert-prefs" id="ms-prefs" hidden></div></section>
+      <section class="card settings__card"><h2>מראה</h2><div data-theme-pick></div></section>
       <section class="card settings__card"><h2>${who.name}</h2><div class="inline-fields"><button class="btn" type="button" data-logout>${ic('logout')}יציאה מהמכשיר הזה</button></div></section></div>`;
-    root.querySelector('#ms-alerts').onclick = ask; root.querySelector('#ms-chime').onclick = ring; window.DRA.alertPrefs(root.querySelector('#ms-prefs')); document.addEventListener('dr-alerts', () => window.DRA.alertPrefs(root.querySelector('#ms-prefs'))); document.addEventListener('dr-alerts', () => { const b = root.querySelector('#ms-alerts'); if (b) b.innerHTML = `${ic('bell')}${label()}`; });
+    window.DRA.drawThemePickers(); root.querySelector('#ms-alerts').onclick = ask; root.querySelector('#ms-chime').onclick = ring; window.DRA.alertPrefs(root.querySelector('#ms-prefs')); document.addEventListener('dr-alerts', () => window.DRA.alertPrefs(root.querySelector('#ms-prefs'))); document.addEventListener('dr-alerts', () => { const b = root.querySelector('#ms-alerts'); if (b) b.innerHTML = `${ic('bell')}${label()}`; });
   });
   const {$, escape, date, icon, api, toast, mailFlag, askAlerts, alertsLabel, chime, canInstall, install, logout, me} = window.DRA;
   const root = $('#view-settings');
@@ -39,11 +40,13 @@
       <section class="card settings__card"><h2>התראות במכשיר הזה</h2>
         <div class="inline-fields"><button class="btn" type="button" id="ml-alerts"></button><button class="btn btn--quiet" type="button" id="ml-chime">השמעת הצליל</button><button class="btn" type="button" id="ml-install" hidden>${icon('download')}התקנה כאפליקציה</button></div><p class="muted" id="ml-devices" hidden></p><div class="alert-prefs" id="ml-prefs" hidden></div></section>
       <section class="card settings__card"><div class="site-head"><h2>תקלות באתר</h2><button class="btn btn--quiet btn--sm" type="button" id="ml-errors-clear" hidden>ניקוי</button></div><div id="ml-errors"><div class="skeleton" role="status" aria-label="טוען"><i></i><i></i><i></i><i></i></div></div></section>
+      <section class="card settings__card"><h2>מראה</h2><p class="muted">בהיר הוא ברירת המחדל. הבחירה נשמרת במכשיר הזה.</p><div data-theme-pick></div></section>
       <section class="card settings__card"><h2>כניסה לניהול</h2><p class="muted" id="ml-signed"></p>
         <div class="inline-fields"><button class="btn" type="button" data-logout>${icon('logout')}יציאה מהמכשיר הזה</button><button class="btn btn--quiet" type="button" id="ml-logout-all">יציאה מכל המכשירים</button></div></section></div>
       <section class="card settings__card settings__log"><h2>נשלחו לאחרונה</h2><div id="ml-log"><div class="skeleton" role="status" aria-label="טוען"><i></i><i></i><i></i><i></i></div></div></section>
     </div>`;
 
+  window.DRA.drawThemePickers();
   const today = new Date().toLocaleDateString('en-CA', {timeZone: 'Asia/Jerusalem'});
   const dayOf = iso => new Date(iso).toLocaleDateString('en-CA', {timeZone: 'Asia/Jerusalem'});
   const {when} = window.DRA;

@@ -370,3 +370,9 @@ button.dz-live:focus-visible { outline: 3px solid #0A8FC4; outline-offset: 2px; 
 .dz-stage.is-mock :is(.dz-sel, .dz-ctx, .dz-tools, .dz-live, .dz-stage__note) { visibility: hidden; }
 @media (max-width: 900px) { .dz-live span { display: none; } }
 @media (prefers-reduced-motion: reduce) { .dz-mockview { animation: none; } button.dz-live { transition: none; } }
+
+/* the admin's view of a customer's design (designer.js viewOnly) */
+.dz:has(> .dz-viewbar) { grid-template-rows: auto auto minmax(0, 1fr) auto; }
+.dz-viewbar { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding: 8px 16px; background: #1B2540; color: #fff; font-size: 14px; line-height: 1.4; }
+.dz-viewbar span { color: #C9D1DC; }
+@media (max-width: 640px) { .dz-viewbar { font-size: 13px; padding: 6px 12px; } }

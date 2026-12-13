@@ -2188,3 +2188,14 @@ body[data-page="contact"] .fab { display: none; }
   .cx-foot { flex-direction: column; align-items: flex-start; }
 }
 @media (max-width: 559px) { .cx-pair { grid-template-columns: 1fr; } }
+
+/* ---------- the admin's view of an order line (store.js adminViewPage): a bar that says so, and no way to buy ---------- */
+.admin-view-bar { position: sticky; top: 0; z-index: 60; background: #1B2540; color: #fff; font-size: 14px; line-height: 1.4; }
+.admin-view-bar__in { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; max-width: 1280px; margin: 0 auto; padding: 10px 16px; }
+.admin-view-bar__in > span { color: #C9D1DC; }
+.admin-view-bar nav { display: flex; gap: 4px; }
+.admin-view-bar nav a, .admin-view-bar nav span { display: grid; place-items: center; min-width: 32px; height: 32px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, .25); color: #fff; font-weight: 600; text-decoration: none; }
+.admin-view-bar nav [aria-current] { background: #fff; color: #1B2540; }
+.admin-view-bar__back { margin-inline-start: auto; display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: 8px; background: #fff; color: #1B2540; font-weight: 600; text-decoration: none; }
+.is-admin-view [data-pp-add], .is-admin-view .sticky-buy, .is-admin-view .wishbtn { display: none !important; }
+@media (max-width: 640px) { .admin-view-bar__in > span { flex-basis: 100%; order: 3; font-size: 13px; } .admin-view-bar__back { min-height: 32px; } }

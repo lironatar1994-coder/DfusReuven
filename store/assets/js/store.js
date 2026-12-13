@@ -1404,6 +1404,7 @@
       return Promise.race([flight.finished, new Promise(r => setTimeout(r, 900))]).catch(() => {}).finally(() => ghost.remove());
     }
     async function add(button, {sample = !!editing?.sample} = {}) {
+      if (editing?.adminView) return toast('תצוגת ניהול: כאן רק רואים מה הלקוח בחר. שום דבר לא נשמר');
       previewT = ''; showError(''); button.disabled = true; const label = button.innerHTML; button.textContent = 'מכינים…';
       try {
         let files = [], print = {method: state.method}, thumbUrl = '';
@@ -1465,9 +1466,52 @@
     new ResizeObserver(() => paint()).observe(stage);
     R.loadFonts().then(refresh);
   }
-  function productPage() {
-    const product=currentProduct(params.get('id')||'mug-classic'); const editing=cart.find(l=>l.id===params.get('edit'));
-    if(product)try{write('viewed',[product.id,...read('viewed',[]).filter(id=>id!==product.id)].slice(0,12));}catch{}
+  /* ---------- "כך הלקוח ראה": the product page opened by the admin on one line of an order ----------
+     product.html?id=<product>&admin-order=<order id>&admin-line=<n> (admin.js orderViewUrl). The page and the designer
+     open with what the customer chose and made, as they saw it, and nothing is saved: no cart, no draft, no upload, no
+     visit counted. A change to how the product page or the designer reads a cart line must keep this working (see
+     README, "תצוגת ניהול"). */
+  const adminOrder = params.get('admin-order');
+  // the designer's own state, rebuilt from what the order kept (lib/store.mjs designData): the photos, where each one sits, the texts
+  async function editorStateOf(item) {
+    const d = item.design; if (!d) return null;
+    const sizeOf = f => new Promise(done => { const img = new Image(); img.onload = () => done({w: img.naturalWidth, h: img.naturalHeight}); img.onerror = () => done({w: 0, h: 0}); img.src = fileUrl(f); });
+    const photos = await Promise.all((item.files || []).map(async f => ({ref: f, key: f.id, name: f.name, ...await sizeOf(f)})));
+    return {v: 1, turned: !!d.print?.turned, layout: d.layout, bg: d.bg, texts: d.texts.map(t => ({...t})), photos,
+      cells: d.cells.map(c => ({photo: c.file, x: c.x, y: c.y, zoom: c.zoom, fit: c.fit, rotate: c.rotate}))};
+  }
+  // the print file the customer approved, as the designer's summary shows it (the same picture, not a new rendering)
+  const previewOf = item => !item.design?.preview ? Promise.resolve(null) : new Promise(done => {
+    const img = new Image(); img.onerror = () => done(null);
+    img.onload = () => { const c = document.createElement('canvas'); c.width = img.naturalWidth; c.height = img.naturalHeight; c.getContext('2d').drawImage(img, 0, 0); done({ref: item.design.preview, url: img.src, canvas: c, w: c.width, h: c.height}); };
+    img.src = fileUrl(item.design.preview);
+  });
+  // a print line (business cards, invitations…): the editor's state from what the order kept (lib/printshop.mjs line)
+  const printStateOf = item => { const p = item.print || {}, files = (item.files || []).map(f => ({ref: f, name: f.name, type: f.type}));
+    return {method: p.method || 'template', template: p.template, color: p.color, font: p.font || '', foil: p.foil ? (p.foilFrame ? 'all' : true) : false, fields: {...(p.fields || {})}, touched: true,
+      logo: p.logo ? {ref: p.logo, name: p.logo.name} : null, uploads: p.method === 'upload' ? files : [], files: p.method === 'custom' ? files : [], style: p.style || '', brief: p.brief || '',
+      addressing: !!p.addresses, addresses: p.addresses || '', options: item.options, quantity: item.quantity}; };
+  function adminViewBar(v) {
+    const bar = document.createElement('div'); bar.className = 'admin-view-bar'; bar.setAttribute('role', 'note');
+    const link = n => `product.html?${new URLSearchParams({id: v.lines[n].productId, 'admin-order': v.id, 'admin-line': n})}`;
+    bar.innerHTML = `<div class="admin-view-bar__in"><b>תצוגת ניהול · הזמנה ${v.number ? `#${escape(v.number)}` : escape(v.id)}</b><span>כך הלקוח ראה את ${escape(v.item.name)} באתר. שום שינוי כאן לא נשמר.</span>${v.count > 1 ? `<nav aria-label="פריטים בהזמנה">${v.lines.map((l, n) => n === v.line ? `<span aria-current="page">${n + 1}</span>` : `<a href="${escape(link(n))}" title="${escape(l.name)}">${n + 1}</a>`).join('')}</nav>` : ''}<a class="admin-view-bar__back" href="/admin#${encodeURIComponent(v.id)}">חזרה להזמנה</a></div>`;
+    document.body.prepend(bar); document.body.classList.add('is-admin-view');
+  }
+  async function adminViewPage() {
+    const stop = waitR($('.pdp'), 'פותחים את ההזמנה');
+    let v;
+    try { v = await api(`/api/admin/orders/view?${new URLSearchParams({id: adminOrder, line: params.get('admin-line') || '0'})}`); }
+    catch (error) { stop(); $('.pdp').innerHTML = `<div class="store-empty"><h2>${escape(error.message)}</h2><a class="btn btn--primary" href="/admin-login?next=${encodeURIComponent(location.pathname + location.search)}">כניסה לניהול</a></div>`; return; }
+    const item = v.item, view = {id: 'admin-view', adminView: v, options: item.options, quantity: item.quantity};
+    if (item.kind === 'print') Object.assign(view, {printState: printStateOf(item), ...(item.print?.sample ? {sample: true} : {})});
+    else Object.assign(view, {editorState: await editorStateOf(item), exported: await previewOf(item)});
+    stop(); adminViewBar(v);
+    productPage(view);
+  }
+  function productPage(view) {
+    if (adminOrder && !view) return adminViewPage();
+    const product=currentProduct(params.get('id')||'mug-classic'); const editing=view||cart.find(l=>l.id===params.get('edit'));
+    if(product&&!view)try{write('viewed',[product.id,...read('viewed',[]).filter(id=>id!==product.id)].slice(0,12));}catch{}
     if(product&&product.kind!=='print')markNav('gifts');
     if(product?.kind==='print'){
       const shared=!editing&&params.get('draft');
@@ -1490,7 +1534,7 @@
     const addons=(product.addons||[]).map(currentProduct).filter(Boolean);const specs=[['מספר קטלוגי',product.sku],...product.specs].filter(([,v])=>v);
     // the product's own noun on the button and in the steps ("לעיצוב הספל"), the general word for the rest
     const noun={'ספל':'הספל','מאג':'הספל','כוס':'הכוס','בקבוק':'הבקבוק','תרמוס':'התרמוס','תיק':'התיק','שעון':'השעון','מסגרת':'המסגרת','כרית':'הכרית','חולצה':'החולצה','מגבת':'המגבת','פאזל':'הפאזל','מחברת':'המחברת','סינר':'הסינר','קלמר':'הקלמר','מגנט':'המגנט','כובע':'הכובע','צלחת':'הצלחת'}[product.name.split(' ')[0]]||'המוצר';
-    const ctaLabel=()=>editing?'עריכת העיצוב':draft?'המשך העיצוב':`לעיצוב ${noun}`;
+    const ctaLabel=()=>editing?.adminView?'לעיצוב של הלקוח':editing?'עריכת העיצוב':draft?'המשך העיצוב':`לעיצוב ${noun}`;
     const qtyBlock=`<div class="gift-quantity"><div><label class="opt__label" for="product-qty">כמות</label><div class="qty" role="group" aria-label="כמות"><button type="button" data-step="+" aria-label="הוספת יחידה"><svg class="i"><use href="#i-plus"/></svg></button><input type="number" id="product-qty" min="${product.minQty}" max="999" step="1" inputmode="numeric" value="${quantity}" aria-label="כמות"><button type="button" data-step="-" aria-label="הפחתת יחידה"><svg class="i"><use href="#i-minus"/></svg></button></div></div>${product.tiers?.length?'<button type="button" class="gift-tier-link" data-show-tiers aria-controls="gift-tiers" aria-expanded="false">מחירים לפי כמות <svg class="i"><use href="#i-chev-down"/></svg></button>':''}</div>`;
     const priceBlock=`<div class="gift-price" aria-live="polite" aria-atomic="true"><strong data-unit-price></strong><span data-unit-context></span><p id="buy-total"></p></div>`;
     const favorite=`<button class="wishbtn" data-toggle aria-pressed="false" aria-label="הוספה למועדפים"><svg class="i"><use href="#i-heart"/></svg></button>`;
@@ -1521,18 +1565,21 @@
       const qty=$('#product-qty');if(qty&&!qty.reportValidity())return;
       sync();
       window.DRDesigner.open({
-        product, options:{...options}, quantity, editing:!!editing, startStep:editing?'design':undefined,
+        product, options:{...options}, quantity, editing:!!editing, startStep:editing?.adminView?'summary':editing?'design':undefined,
+        view: editing?.adminView ? {exported: editing.exported, label: `תצוגת ניהול · הזמנה ${editing.adminView.number ? '#' + editing.adminView.number : editing.adminView.id}`} : null,
         state: (params.get('photo')==='last'||params.has('name'))&&!editing ? null : editing?.editorState || draft?.state || null,
         seedText: !editing ? (params.get('name')||'').trim().slice(0,40) : '',
         // photos stay available for the next product, and "your photo on…" opens with the same photo
         recentPhotos: ()=>read('photos',[]), seedPhoto: params.get('photo')==='last'&&!editing ? read('photos',[])[0] : null,
-        rememberPhoto: ph=>{try{write('photos',[ph,...read('photos',[]).filter(x=>x?.ref?.id!==ph.ref.id)].slice(0,12));}catch{}},
+        rememberPhoto: ph=>{if(editing?.adminView)return;try{write('photos',[ph,...read('photos',[]).filter(x=>x?.ref?.id!==ph.ref.id)].slice(0,12));}catch{}},
         photoProducts: current=>['glass-wall','clock-glass-round','crystal-heart','bottle-steel','mdf-block','magic-mirror','insta-board','mug-classic','teddy','pillow-square','acrylic-photo','button-pin'].map(currentProduct).filter(x=>x&&x.category!==current.category&&x.id!==current.id).slice(0,4),
         fileUrl, currency, pricing:PRICING, toast, productById:currentProduct, related:related(),
         swatch: c=>product.optionLabel==='צבע'?swatchFor(c):null,
-        upload: file=>api('/api/uploads',undefined,{method:'POST',headers:{'Content-Type':file.type,'X-File-Name':encodeURIComponent(file.name)},body:file}),
+        // the admin's view uploads nothing: a photo tried there stays in this browser
+        upload: file=>editing?.adminView ? Promise.resolve({id:'admin-view-'+crypto.randomUUID(),token:'',name:file.name,type:file.type}) : api('/api/uploads',undefined,{method:'POST',headers:{'Content-Type':file.type,'X-File-Name':encodeURIComponent(file.name)},body:file}),
         onChange:(state,opts)=>{options={...options,...opts};if(editing)return;draft={state,options:opts,at:Date.now()};try{write(draftKey,draft);}catch{}},
         onAdd: async payload=>{
+          if(editing?.adminView)throw new Error('תצוגת ניהול: שום דבר לא נשמר');
           const line={id:editing?.id||crypto.randomUUID(),productId:product.id,quantity:payload.quantity,options:payload.options,text:payload.text,files:payload.files,design:payload.design,editorState:payload.editorState};
           const extras=payload.addons.map(currentProduct).filter(Boolean).map(a=>({id:crypto.randomUUID(),productId:a.id,quantity:line.quantity,options:{color:a.colors[0],layout:'contain'},text:'',files:[]}));
           await api('/api/quote',{items:[line,...extras],delivery:'pickup'});
@@ -1582,7 +1629,7 @@
     colors();sync();wishlist();$('.pdp').classList.remove('is-loading');
     if(sticky&&'IntersectionObserver' in window)new IntersectionObserver(([entry])=>{sticky.classList.toggle('is-product-visible',!entry.isIntersecting);}).observe($('[data-buy]',info));
     // opened straight from a product card or the cart: drop the flag so reloading shows the product page
-    if(designable&&(params.has('design')||editing)){const clean=new URLSearchParams({id:product.id});history.replaceState(null,'',`${location.pathname}?${clean}`);openDesigner();}
+    if(designable&&(params.has('design')||editing)){if(!editing?.adminView){const clean=new URLSearchParams({id:product.id});history.replaceState(null,'',`${location.pathname}?${clean}`);}openDesigner();}
   }
   // What the customer designed: the rendered print file when there is one, otherwise the catalog photo.
   const designThumb = (line, p) => read('thumbs',{})[line.id] || (p?.kind==='print' ? (line.files?.find(f=>/^image\//.test(f.type||'')) ? fileUrl(line.files.find(f=>/^image\//.test(f.type||''))) : p.image) : line.design?.preview ? fileUrl(line.design.preview) : (p ? thumb(p) : line.image || ''));
@@ -1887,7 +1934,7 @@
       const fields=formData(form);const customer={name:fields.name,phone:fields.phone,email:fields.email,notes:fields.notes,neededBy:fields.neededBy||'',address:delivery==='pickup'?'':[fields.street,fields.city].map(v=>(v||'').trim()).filter(Boolean).join(', '),city:delivery==='pickup'?'':(fields.city||'').trim()};
       try{const order=await api('/api/orders',{items:cart,delivery,coupon,customer,consent:form.elements.consent.checked,idempotencyKey:key});const orders=read('orders',[]);if(!orders.some(o=>o.id===order.id))orders.push({id:order.id,token:order.token});write('orders',orders);saveCart([]);write('checkout-key','');write('coupon','');coupon='';write('coupon-off',null);couponOff=null;
         $('.service-main h1').textContent='ההזמנה התקבלה';document.title='ההזמנה התקבלה | דפוס ראובן';
-        contsetTimeout(confetti,250);ent.innerHTML=`${steps(2)}<div class="co-done"><span class="co-done__check"><svg class="i"><use href="#i-check"/></svg></span><h2>תודה, ${escape(order.customer.name.split(' ')[0])}! ההזמנה אצלנו</h2><p>מספר הזמנה <b dir="ltr">${order.number?`#${escape(order.number)}`:escape(order.id)}</b> · סה״כ ${currency(order.total)}</p>
+        setTimeout(confetti,250);content.innerHTML=`${steps(2)}<div class="co-done"><span class="co-done__check"><svg class="i"><use href="#i-check"/></svg></span><h2>תודה, ${escape(order.customer.name.split(' ')[0])}! ההזמנה אצלנו</h2><p>מספר הזמנה <b dir="ltr">${order.number?`#${escape(order.number)}`:escape(order.id)}</b> · סה״כ ${currency(order.total)}</p>
           <ol class="co-timeline"><li class="is-done"><b>קיבלנו את ההזמנה והעיצובים</b><span>עכשיו</span></li>${order.designs?.length?`<li><b>העיצוב: הערכת שעות, ואחריה סקיצה לאישור</b><span>בקישור אישי בוואטסאפ</span></li>`:''}<li><b>בודקים את הקבצים ומאשרים איתכם</b><span>בוואטסאפ או בטלפון, ${bidi(business.hours)}</span></li><li><b>מדפיסים ומכינים</b><span>${order.customer.neededBy?`ביקשתם עד ${new Date(order.customer.neededBy+'T12:00:00').toLocaleDateString('he-IL',{weekday:'long',day:'numeric',month:'long'})}; נאשר איתכם שזה אפשרי`:'את מועד המסירה נתאם איתכם'}</span></li><li><b>${order.delivery==='pickup'?'איסוף מהדפוס':'משלוח עד הבית'}</b><span>${escape(order.delivery==='pickup'?business.address:order.customer.address)}</span></li></ol>
           <a class="btn btn--wa btn--lg" target="_blank" rel="noopener" href="${escape(whatsappUrl(order))}"><svg class="i"><use href="#i-whatsapp"/></svg>שליחה בוואטסאפ לאישור מהיר</a></div>${orderHtml(order,{actions:false})}<a class="textlink" href="orders.html">לכל ההזמנות שלי</a>`;
         coBar.remove();document.body.classList.remove('has-sticky');requestAnimationFrame(()=>scrollTo({top:0,behavior:'instant'}));}catch(error){err.hidden=false;err.textContent=error.message;}finally{btn.disabled=false;if(document.body.contains(btn))sync();}
@@ -2172,7 +2219,7 @@
     // Invalidate an old idempotency key whenever the request payload changes.
     const signature=JSON.stringify({cart,delivery,coupon});if(read('checkout-signature','')!==signature){write('checkout-key','');write('checkout-signature',signature);}
     document.body.dataset.page=page.replace('.html','');
-    track('visit');if(page==='product.html'&&params.get('id'))track('product',params.get('id'));if(page==='checkout.html')track('checkout');
+    if(!params.has('admin-order')){track('visit');if(page==='product.html'&&params.get('id'))track('product',params.get('id'));if(page==='checkout.html')track('checkout');}
     // on phones the floating buttons step aside while someone is typing
     document.addEventListener('focusin',e=>{if(e.target.matches('input:not([type=checkbox]):not([type=radio]),textarea,select'))document.body.classList.add('is-typing');});document.addEventListener('focusout',()=>document.body.classList.remove('is-typing'));
     menuDetails();
