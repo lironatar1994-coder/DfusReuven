@@ -779,8 +779,7 @@
   const PAID = {cash: 'מזומן', bit: 'ביט', card: 'אשראי', transfer: 'העברה', other: 'אחר'};
   // an order the shop took itself, and where (lib: ORDER_SOURCES)
   const SOURCE = {phone: 'בטלפון', whatsapp: 'בוואטסאפ', shop: 'בחנות'};
-  const paidSection = o => `<section class="section"><h3>תשלום</h3>${o.paid ? `<p class="paid-line">${icon('check')}<b>שולם</b> · ${PAID[o.paid.method] || ''} · ${when(o.paid.at)} <button class="link" type="button" data-paid="no">ביטול הסימון</button></p>`
-    : `<p class="muted">${money(dueOf(o))} לתשלום</p><div class="paid-choices">${['cash', 'bit', 'card', 'transfer'].map(m => `<button class="btn btn--sm" type="button" data-paid="${m}">שולם ב${PAID[m]}</button>`).join('')}</div>`}</section>`;
+  // (the old separate payment section became paidControl in the order card, 13/12/2026)
   // the customer card: every order from the same phone, what they spent, and one tap into each
   function openCustomer(key) {
     const list = data.orders.filter(o => !o.test && phoneKey(o.customer) === key).sort((a, b) => b.createdAt.localeCompare(a.createdAt));
@@ -1026,7 +1025,7 @@
      phone's share sheet or copied, shown under the line while it is open, and closed from here */
   const openShares = (order, line) => (order.viewShares || []).filter(s => s.line === line && !s.revokedAt && new Date(s.expiresAt) > new Date());
   const shareDate = iso => new Date(iso).toLocaleDateString('he-IL', {day: 'numeric', month: 'numeric'});
-  const viewAsLink = (order, item, line) => !(products[item.productId] || isPrint(item)) ? '' : `<div class="view-as-row"><a class="btn btn--sm view-as" href="${escape(orderViewUrl(order, line))}" target="_blank" rel="noopener">${icon('external')}כך הלקוח ראה את זה באתר</a><button class="btn btn--sm" type="button" data-share-line="${line}">${icon('share')}שיתוף קישור</button></div>${openShares(order, line).map(s => `<p class="share-open">${icon('share')}<span>קישור לצפייה פעיל עד ${shareDate(s.expiresAt)}</span><button class="link" type="button" data-share-copy="${escape(s.token)}">העתקה</button><button class="link link--danger" type="button" data-share-close="${escape(s.token)}">סגירת הקישור</button></p>`).join('')}`;
+  const viewAsLink = (order, item, line) => !(products[item.productId] || isPrint(item)) ? '' : `<div class="view-as-row"><a class="btn btn--sm view-as" href="${escape(orderViewUrl(order, line))}" target="_blank" rel="noopener">${icon('external')}כך הלקוח ראה באתר</a><button class="btn btn--sm" type="button" data-share-line="${line}">${icon('share')}שיתוף קישור</button></div>${openShares(order, line).map(s => `<p class="share-open">${icon('share')}<span>קישור לצפייה פעיל עד ${shareDate(s.expiresAt)}</span><button class="link" type="button" data-share-copy="${escape(s.token)}">העתקה</button><button class="link link--danger" type="button" data-share-close="${escape(s.token)}">סגירת הקישור</button></p>`).join('')}`;
   document.addEventListener('click', async event => {
     const b = event.target.closest('[data-share-line], [data-share-copy], [data-share-close]'); if (!b || !openId) return;
     const order = data.orders.find(o => o.id === openId); if (!order) return;
@@ -1041,21 +1040,58 @@
     } catch (error) { toast(error.message || 'לא ניתן ליצור קישור', true); }
     finally { b.disabled = false; }
   });
+  /* ---------- the order card (13/12/2026): the first screen answers who, how to reach them, where it stands and what's
+     next, when it is needed, how it goes out and whether it is paid; then the items, compact, each with its design as a
+     picture and its files folded away; then suppliers, messages, notes, and the history at the end ---------- */
+  const reachRow = c => !c.phone && !c.email ? '' : `<div class="reach-row">${c.phone ? `<a class="btn" href="tel:+${escape(waNumber(c.phone))}">${icon('phone')}התקשרות</a><a class="btn reach-row__wa" href="${escape(waHref(c.phone))}" target="_blank" rel="noopener">${icon('chat')}וואטסאפ</a>` : ''}${c.email ? `<a class="btn" href="mailto:${escape(c.email)}">${icon('mail')}מייל</a>` : ''}</div>`;
+  // paid, how and when (with a way back); or not yet, with the ways to mark it in one menu
+  const paidControl = o => o.paid
+    ? `<span class="paid-state paid-state--yes">${icon('check')}שולם · ${PAID[o.paid.method] || ''} · ${when(o.paid.at)}</span><button class="link" type="button" data-paid="no">ביטול</button>`
+    : `<span class="paid-state">לא שולם</span><select class="select select--sm paid-pick" data-paid-select aria-label="סימון ששולם"><option value="">סימון ששולם…</option>${['cash', 'bit', 'card', 'transfer'].map(m => `<option value="${m}">שולם ב${PAID[m]}</option>`).join('')}</select>`;
+  // when the customer needs it, in one short line (the long form is neededHtml)
+  const neededShort = o => { const level = dueLevel(o), day = date(o.customer.neededBy + 'T12:00:00', {weekday: 'long', day: 'numeric', month: 'numeric'});
+    return `<p class="needed${level === 'late' ? ' needed--late' : level === 'today' || level === 'tomorrow' ? ' needed--soon' : ''}">${icon('history')}${level === 'late' ? `באיחור · היה צריך עד ${day}` : level === 'today' ? `היום, ${day}` : level === 'tomorrow' ? `מחר, ${day}` : `עד ${day}`}</p>`; };
+  function orderHero(o) {
+    const c = o.customer, meta = metaOf(c), many = customerOrders(c).length;
+    return `<section class="ohero" aria-label="הלקוח וההזמנה">
+      <div class="ohero__who"><div><h3>${escape(c.name || 'ללא שם')}</h3>${tagChips(meta.tags)}<p class="sub"><bdi>${escape(c.phone || '')}</bdi>${c.email ? ` · <span dir="ltr">${escape(c.email)}</span>` : ''}</p>${many > 1 ? `<button class="link" type="button" data-customer="${escape(phoneKey(c))}">${icon('history')}לקוח חוזר · ${many} הזמנות</button>` : ''}</div>
+        <b class="num ohero__sum">${money(dueOf(o))}</b></div>
+      ${reachRow(c)}
+      ${meta.note ? `<p class="cnote">${icon('note')}${escape(meta.note)}</p>` : ''}
+      ${c.notes ? `<p class="ohero__msg"><b>הלקוח כתב:</b> ${escape(c.notes)}</p>` : ''}
+      <dl class="ohero__facts">
+        <div><dt>סטטוס</dt><dd>${statusSelect(o)}${assignSelect(o)}</dd></div>
+        ${c.neededBy ? `<div><dt>מתי</dt><dd>${neededShort(o)}</dd></div>` : ''}
+        <div><dt>קבלה</dt><dd>${DELIVERY[o.delivery] || ''}${c.address ? ` · ${escape(c.address)}` : ''}</dd></div>
+        <div><dt>תשלום</dt><dd>${paidControl(o)}</dd></div>
+      </dl>
+      ${o.status === 'cancelled' && o.cancelReason ? `<p class="needed needed--late">בוטלה: ${escape(o.cancelReason)}</p>` : ''}
+    </section>`;
+  }
+  function orderItem(order, item, line, options) {
+    const printImage = isPrint(item) && item.files?.find(f => /^image\//.test(f.type || ''));
+    const art = item.design?.preview || printImage, image = products[item.productId]?.image || (isPrint(item) ? item.image : '');
+    const pic = art ? `<a class="oitem__pic" href="${fileUrl(art)}" target="_blank" rel="noopener" aria-label="העיצוב של ${escape(item.name)}, בגודל מלא"><img src="${fileUrl(art)}" alt="" loading="lazy"></a>` : image ? `<span class="oitem__pic"><img src="/${escape(image)}" alt="" loading="lazy"></span>` : '';
+    const files = filesHtml(order, item, line), count = (item.files || []).length + (item.design?.preview ? 1 : 0);
+    const words = item.design?.texts?.map(t => t.text).filter(Boolean) || [];
+    return `<li class="oitem${pic ? '' : ' oitem--nopic'}">${pic}<div class="oitem__main"><b>${escape(item.name)}</b> <span class="muted">${isPrint(item) ? `· ${escape(packText(item))}` : `× ${item.quantity}`}</span><span class="sub">${options(item)}${item.quantityDiscount ? ` · הנחת כמות ${item.quantityDiscount}%` : ''}</span>${words.length ? `<span class="oitem__words">״${escape(words.join(' · '))}״</span>` : ''}</div><b class="num oitem__total">${money(item.total)}</b>
+      ${viewAsLink(order, item, line)}
+      ${files ? `<details class="oitem__files"><summary>${icon('file')}${isPrint(item) ? 'פרטי העיצוב והקבצים' : 'קובץ ההדפסה והתמונות'}${count ? ` <span class="muted">(${count})</span>` : ''}</summary>${files}</details>` : ''}
+      ${item.text && !item.design ? `<p class="text">${escape(item.text)}</p>` : ''}</li>`;
+  }
   function openOrder(order) {
     openId = order.id;
     const options = item => [item.sku ? `מק״ט ${escape(item.sku)}` : '', ...(isPrint(item) ? printOptions(item).map(bidi) : [escape(item.options?.color || ''), bidi(item.options?.sizeLabel || '')])].filter(Boolean).join(' · ');
-    const thumb = item => { const image = products[item.productId]?.image || (isPrint(item) ? item.image : ''); return !item.design?.preview && image ? `<img class="item-thumb" src="/${escape(image)}" alt="">` : ''; };
     const next = nextStep(order);
     openDrawer({
       title: `<div class="dhead"><div><h2>הזמנה <span class="order-no">${noHtml(order)}</span> <span class="muted" style="font-weight:400">· ${escape(order.customer.name || '')}</span>${order.test ? ' <span class="test-tag">בדיקה</span>' : ''}</h2><span class="sub">${when(order.createdAt)} · <button class="link id-copy" type="button" data-copy-id="${escape(order.id)}" title="${escape(order.id)}">${icon('copy')}<span>העתקת מזהה</span></button></span></div></div>`,
-      body: `<section class="section"><h3>פריטים <span class="muted">${order.items.length}</span></h3><ul class="items">${order.items.map((item, line) => `<li><div class="item-head">${thumb(item)}<div><b>${escape(item.name)}</b> <span class="muted">${isPrint(item) ? `· ${escape(packText(item))}` : `× ${item.quantity}`}</span><span class="sub">${options(item)}${item.quantityDiscount ? ` · הנחת כמות ${item.quantityDiscount}%` : ''}</span></div></div><b class="num">${money(item.total)}</b>${viewAsLink(order, item, line)}${filesHtml(order, item, line)}${item.text && !item.design ? `<p class="text">${escape(item.text)}</p>` : ''}</li>`).join('')}</ul>
-          <div class="totals" style="margin-top:8px"><div><span>פריטים</span><span class="num">${money(order.subtotal || 0)}</span></div>${order.suiteDiscount ? `<div><span>הנחת סט (כלולה)</span><span class="num">${money(order.suiteDiscount)}</span></div>` : ''}${order.discount ? `<div><span>קופון</span><span class="num">−${money(order.discount)}</span></div>` : ''}<div><span>${DELIVERY[order.delivery] || 'משלוח'}</span><span class="num">${order.shipping ? money(order.shipping) : 'ללא עלות'}</span></div>${designDue(order) ? `<div><span>עבודה גרפית</span><span class="num">${money(designDue(order))}</span></div>` : ''}<div><span>סה״כ לתשלום</span><span class="num">${money(dueOf(order))}</span></div></div></section>
-        <section class="section"><h3>סטטוס ${statusSelect(order)}${assignSelect(order)}</h3>${neededHtml(order)}<p class="muted" style="margin-top:8px">${DELIVERY[order.delivery] || ''}${order.coupon ? ` · קופון ${escape(order.coupon)}` : ''}${order.source ? ` · התקבלה ${SOURCE[order.source] || ''}` : ''}${order.status === 'cancelled' && order.cancelReason ? ` · בוטלה: ${escape(order.cancelReason)}` : ''}</p>${timeline(order, STATUS)}</section>
-        ${paidSection(order)}
-        ${customerSection(order.customer)}${customerOrders(order.customer).length > 1 ? `<p class="customer-more"><button class="btn btn--sm" type="button" data-customer="${escape(phoneKey(order.customer))}">${icon('history')}כל ההזמנות של הלקוח (${customerOrders(order.customer).length})</button></p>` : ''}
+      body: `${orderHero(order)}
+        <section class="section"><h3>פריטים <span class="muted">${order.items.length}</span></h3><ul class="oitems">${order.items.map((item, line) => orderItem(order, item, line, options)).join('')}</ul>
+          <div class="totals" style="margin-top:12px"><div><span>פריטים</span><span class="num">${money(order.subtotal || 0)}</span></div>${order.suiteDiscount ? `<div><span>הנחת סט (כלולה)</span><span class="num">${money(order.suiteDiscount)}</span></div>` : ''}${order.discount ? `<div><span>קופון</span><span class="num">−${money(order.discount)}</span></div>` : ''}<div><span>${DELIVERY[order.delivery] || 'משלוח'}</span><span class="num">${order.shipping ? money(order.shipping) : 'ללא עלות'}</span></div>${designDue(order) ? `<div><span>עבודה גרפית</span><span class="num">${money(designDue(order))}</span></div>` : ''}<div><span>סה״כ לתשלום</span><span class="num">${money(dueOf(order))}</span></div></div></section>
         ${canSuppliers ? `<section class="section" id="order-jobs">${jobsHtml(order.id)}</section>` : ''}
         ${messagesSection(order, orderMessages(order), suggested(order))}
         ${notesSection(order)}
+        <details class="section ohistory"><summary>היסטוריה${order.coupon ? ` · קופון ${escape(order.coupon)}` : ''}${order.source ? ` · התקבלה ${SOURCE[order.source] || ''}` : ''}</summary>${timeline(order, STATUS)}</details>
         <p class="test-toggle"><button class="link" type="button" data-test-order="${order.test ? 'no' : 'yes'}">${order.test ? 'זו הזמנת בדיקה · החזרה לרשימות' : 'סימון כהזמנת בדיקה'}</button></p>`,
       foot: `<button class="btn" type="button" data-print="${escape(order.id)}" aria-label="כרטיס עבודה להדפסה">${icon('printer')}<span class="btn__label">כרטיס עבודה להדפסה</span></button><span class="spacer"></span><button class="btn" type="button" data-close>סגירה</button>${next ? `<button class="btn btn--primary" type="button" data-next-status="${next[0]}">${icon('check')}${next[1]}</button>` : ''}`,
       onClose: () => { openId = null; },
@@ -1237,6 +1273,12 @@
     const select = event.target.closest('.status-select');
     if (!select) return;
     setOrderStatus([data.orders.find(o => o.id === select.dataset.order)], select.value);
+  });
+  $('#drawer').addEventListener('change', async event => {
+    const pick = event.target.closest('[data-paid-select]'); if (!pick?.value || !openId) return;
+    const order = data.orders.find(o => o.id === openId); pick.disabled = true;
+    try { const r = await api('/api/admin/orders/paid', {id: order.id, paid: true, method: pick.value}); store('orders', r.entry); toast(`הזמנה ${orderNo(order)} סומנה כשולמה ב${PAID[pick.value]}`); }
+    catch (error) { toast(error.message, true); pick.value = ''; pick.disabled = false; }
   });
   $('#drawer').addEventListener('click', async event => {
     const print = event.target.closest('[data-print]');
