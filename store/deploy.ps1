@@ -9,7 +9,9 @@ param (
     [switch]$SkipTests
 )
 
-$ErrorActionPreference = "Stop"
+# every native step is checked by its exit code: in Windows PowerShell 5.1, "Stop" turns git's ordinary progress
+# messages on stderr into a failure when the output is captured
+$ErrorActionPreference = "Continue"
 $SSH_HOST = "root@vee-app.co.il"
 $PUBLIC = "https://www.dfusreuven.co.il"
 $repo = Split-Path $PSScriptRoot -Parent
@@ -51,7 +53,7 @@ if ($LASTEXITCODE -ne 0) {
 }
 
 # ------------------------------------------------------------------ the public site answers with this release
-$health = Invoke-RestMethod "$PUBLIC/api/health?release=$release" -TimeoutSec 20
+try { $health = Invoke-RestMethod "$PUBLIC/api/health?release=$release" -TimeoutSec 20 } catch { Write-Host "Error: the public health check failed: $_" -ForegroundColor Red; exit 1 }
 if ($health.release -ne $release) { Write-Host "Error: the public site reports release '$($health.release)', not $release." -ForegroundColor Red; exit 1 }
 Remove-Item -Recurse -Force (Join-Path $PSScriptRoot ".deployment\$release") -ErrorAction SilentlyContinue
 
