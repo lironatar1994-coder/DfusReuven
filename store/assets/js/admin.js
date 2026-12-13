@@ -589,7 +589,7 @@
   function render() {
     const orders = data.orders.filter(o => !o.test), open = orders.filter(isOpen), today = orders.filter(dueToday), lateCount = orders.filter(o => dueLevel(o) === 'late').length;
     const ready = orders.filter(o => o.status === 'ready'), pickups = ready.filter(o => o.delivery === 'pickup').length, openContacts = data.contacts.filter(contactOpen).length;
-    const kpi = (label, value, hint, dot, target, {extra = false, alert = false} = {}) => `<button class="kpi${alert ? ' kpi--alert' : ''}${extra ? ' kpi--extra' : ''}" type="button" data-kpi="${target}" aria-pressed="${target === `${tab}:${status}`}"><span class="kpi__label"><span class="dot dot--${dot}"></span>${label}</span><span class="kpi__value">${value}</span><span class="kpi__hint">${hint}</span></button>`;
+    const kpi = (label, value, hint, dot, target, {extra = false, alert = false} = {}) => `<button class="kpi${alert ? ' kpi--alert' : ''}${extra ? ' kpi--extra' : ''}${value ? '' : ' kpi--zero'}" type="button" data-kpi="${target}" aria-pressed="${target === `${tab}:${status}`}"><span class="kpi__label"><span class="dot dot--${dot}"></span>${label}</span><span class="kpi__value">${value}</span><span class="kpi__hint">${hint}</span></button>`;
     $('#ib-kpis').innerHTML = [
       kpi('חדשות', orders.filter(o => o.status === 'request_saved').length, 'ממתינות לטיפול', 'request_saved', 'orders:request_saved'),
       kpi('להיום', today.length, lateCount ? `${lateCount} באיחור` : 'הלקוח צריך עד היום', 'due', 'orders:today', {alert: today.length > 0}),
@@ -597,7 +597,8 @@
       kpi('מוכנות', ready.length, ready.length ? `${pickups} לאיסוף · ${ready.length - pickups} למשלוח` : 'לאיסוף או למשלוח', 'ready', 'orders:ready'),
     ].join('');
     const tabs = [['orders', 'הזמנות', orders.length], ['contacts', 'הצעות מחיר', openContacts], ...(data.legacy.length ? [['legacy', 'מהאתר הקודם', data.legacy.length]] : []), ['subs', 'הרשמות', data.subscriptions.length]];
-    $('#ib-tabs').innerHTML = tabs.map(([id, label, n]) => `<button class="tab" type="button" role="tab" id="ib-tab-${id}" data-tab="${id}" aria-selected="${id === tab}" aria-controls="ib-table">${label}<b>${n}</b></button>`).join('');
+    const TAB_SHORT = {contacts: 'הצעות', legacy: 'אתר קודם'};
+    $('#ib-tabs').innerHTML = tabs.map(([id, label, n]) => `<button class="tab" type="button" role="tab" id="ib-tab-${id}" data-tab="${id}" aria-selected="${id === tab}" aria-controls="ib-table">${TAB_SHORT[id] ? `<span class="tab__long">${label}</span><span class="tab__short" aria-hidden="true">${TAB_SHORT[id]}</span>` : label}<b${n ? '' : ' class="tab__zero"'}>${n}</b></button>`).join('');
     $('#ib-table').setAttribute('aria-labelledby', `ib-tab-${tab}`);
     const statusEl = $('#ib-status');
     statusEl.hidden = tab !== 'orders' && tab !== 'contacts';

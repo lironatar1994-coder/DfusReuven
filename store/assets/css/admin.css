@@ -2088,3 +2088,33 @@ html.theme-dark .toast__action { background: rgba(0, 0, 0, .08); }
 .oitem__files .originals ul { grid-template-columns: repeat(auto-fill, minmax(88px, 112px)); }
 .oitem__files .originals li .btn { height: 34px; padding-inline: 8px; justify-content: center; }
 .oitem__files .design-file { background: none; border: 0; padding: 0; }
+
+/* ---------- the order list on a phone, 13/12/2026: four figures in one row (a zero stays quiet), the tabs fit the width
+   without a cut-off word, and each card leads with its number and total, its design as a picture, and its next step ---------- */
+.tab__short { display: none; }
+.kpi--zero .kpi__value { color: var(--text-3); }
+@media (max-width: 760px) {
+  #ib-kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  #ib-kpis .kpi { display: flex; flex-direction: column-reverse; align-items: center; justify-content: center; gap: 2px; min-height: 66px; padding: 8px 4px; border-radius: 12px; text-align: center; }
+  #ib-kpis .kpi__label { justify-content: center; gap: 4px; font-size: 12px; line-height: 1.2; text-align: center; }
+  #ib-kpis .kpi__label .dot { flex: none; }
+  #ib-kpis .kpi__value { font-size: var(--fs-5); line-height: 1.1; }
+  #ib-kpis .kpi--zero { background: var(--surface-2); box-shadow: none; }
+  #ib-tabs { gap: 0; padding: 0 4px; }
+  #ib-tabs .tab { flex: 1 0 auto; justify-content: center; gap: 5px; padding: 0 8px; font-size: var(--fs-3); }
+  #ib-tabs .tab__long { display: none; }
+  #ib-tabs .tab__short { display: inline; }
+  #ib-tabs .tab b { min-width: 18px; padding: 0 5px; }
+  .inbox--orders tbody tr:not(.group) { padding: 14px; }
+  .inbox--orders .row-thumb { width: 56px; height: 56px; border-radius: 8px; background: #fff; }
+  .inbox--orders td.c-wide { min-height: 64px; }
+  .inbox--orders td.c-wide .sub { display: block; }
+  .inbox--orders td.c-id .order-no { font-size: var(--fs-4); }
+  .inbox--orders td.c-total b { font-size: var(--fs-5); }
+  .inbox--orders tr.is-fresh { box-shadow: inset -4px 0 0 var(--brand); }
+}
+@media (max-width: 760px) { #ib-tabs .tab__zero { display: none; } }
+@media (max-width: 400px) {
+  #ib-tabs .tab { padding: 0 6px; font-size: var(--fs-2); }
+  .inbox-toolbar .select { flex-basis: 128px; padding-inline-end: 28px; }
+}
